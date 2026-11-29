@@ -454,6 +454,9 @@ export const GameScreen: React.FC = () => {
                 animate={{ scale: [0.3, 1.4, 1], opacity: [0, 0.85, 0] }}
                 transition={{ duration: 1.2 }}
               />
+              <span className="absolute text-6xl drop-shadow-lg">
+                {QUICK_REACTIONS.find((r) => r.codepoint === reaction.codepoint)?.emoji ?? '✨'}
+              </span>
               <img
                 src={`https://fonts.gstatic.com/s/e/notoemoji/latest/${reaction.codepoint}/512.gif`}
                 alt=""
