@@ -126,18 +126,20 @@ turn expiry → reconnect, plus the same flow through the real React UI with
 
 ## Production: katch.puto.me
 
-- Worker routes for `katch.puto.me/api/*` and `katch.puto.me/ws/*` are in
-  `wrangler.toml` but **commented out**: the `puto.me` zone is not in this
-  Cloudflare account yet. Until it is, the deployed Worker lives at
-  `https://katch-edge.kavyatiwari-me.workers.dev` and the client build sets
-  `VITE_WORKER_URL` to that origin.
-- Current deployments: Worker uploaded (Durable Object migration `v2`, SQLite
-  backend), Pages project `katch` deployed to `katch-adz.pages.dev`.
-  `katch.puto.me` is attached to the Pages project but **pending**: add a CNAME
-  record `katch → katch-adz.pages.dev` at the DNS host, then retry validation.
-- `.github/workflows/deploy-cloudflare.yml` deploys Worker then Pages on every
-  push to `main`. It needs two repository secrets:
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- DNS for `puto.me` is an A-record-only free DNS service (no CNAME). Cloudflare
+  Pages requires a CNAME for custom subdomains, so the frontend **stays on
+  GitHub Pages** at `katch.puto.me` (A records → GitHub Pages IPs).
+- The client build therefore uses `VITE_TRANSPORT=worker` with
+  `VITE_WORKER_URL=https://katch-edge.kavyatiwari-me.workers.dev` (cross-origin;
+  the Worker sends `Access-Control-Allow-Origin: *` and WebSockets are not
+  subject to CORS). This is configured in `.github/workflows/deploy.yml`.
+- The pending Cloudflare Pages custom domain was removed. The Pages project
+  remains as an optional future host if DNS ever supports CNAME.
+- Worker routes for `katch.puto.me/api/*` and `katch.puto.me/ws/*` are commented
+  out in `wrangler.toml` until `puto.me` becomes a Cloudflare zone.
+- `.github/workflows/deploy-cloudflare.yml` still deploys Worker then Pages on
+  pushes to `main`; it needs `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID` (both set as repo secrets).
 - One-time setup in the Cloudflare dashboard / CLI:
   create the Pages project (`npx wrangler pages project create katch
   --production-branch main`), add `katch.puto.me` as a custom domain on that

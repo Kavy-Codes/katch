@@ -37,6 +37,11 @@ jobs:
         run: |
           npm run build --workspace=packages/engine
           npm run build --workspace=packages/client
+        env:
+          # Frontend stays on GitHub Pages (A-record DNS); multiplayer talks to
+          # the deployed Cloudflare Worker cross-origin.
+          VITE_TRANSPORT: worker
+          VITE_WORKER_URL: https://katch-edge.kavyatiwari-me.workers.dev
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
