@@ -165,7 +165,7 @@ export const GameScreen: React.FC = () => {
                 setShowGameHistory(true);
               }}
               aria-label={`Match chain: ${gameState.wordHistory.length} words`}
-              className="shrink-0 h-8 px-3 rounded-xl sm:hidden flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
+              className="shrink-0 h-8 px-3 mb-5 rounded-xl sm:hidden flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
             >
               <Flame className="w-3.5 h-3.5 text-brand-lime fill-brand-lime/20" />
               <span className="font-mono text-brand-orange text-xs font-extrabold">{gameState.wordHistory.length}</span>

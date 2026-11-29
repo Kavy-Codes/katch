@@ -113,6 +113,19 @@ body {
   border-radius: 14px;
 }
 
+/* Small letter tiles (word ladder / chain history) match the squarish main tiles */
+.white-tile-surface.rounded-lg {
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #E5D5C0, 0 5px 10px rgba(36, 35, 43, 0.07);
+}
+.orange-tile-changed.rounded-lg {
+  border-radius: 8px;
+  box-shadow: 0 3px 0 #BF3716, 0 5px 10px rgba(255, 97, 61, 0.25);
+}
+html.dark .white-tile-surface.rounded-lg {
+  box-shadow: 0 3px 0 #121117, 0 5px 10px rgba(0, 0, 0, 0.4);
+}
+
 /* Active / Selected Tile (Electric Blue) */
 .stone-tile-active,
 .blue-tile-active {

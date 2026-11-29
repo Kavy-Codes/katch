@@ -267,7 +267,7 @@ export const PracticeScreen: React.FC = () => {
               </div>
 
               {/* Streak & personal best sit above the timer */}
-              <div className="shrink-0 flex items-center justify-center gap-2 pt-3 sm:pt-0">
+              <div className="shrink-0 flex items-center justify-center gap-2 pt-3 mb-5 sm:pt-0 sm:mb-3">
                 <button
                   type="button"
                   onClick={() => {
