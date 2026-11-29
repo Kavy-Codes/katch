@@ -19,6 +19,8 @@ import { VirtualKeyboard } from '../components/game/VirtualKeyboard.js';
 import { sounds, type TypingSoundProfile } from '../lib/sounds.js';
 
 const QUICK_REACTIONS = [
+  { codepoint: '1f602', emoji: '😂', label: 'Laugh' },
+  { codepoint: '1f620', emoji: '😡', label: 'Angry' },
   { codepoint: '1f525', emoji: '🔥', label: 'Fire' },
   { codepoint: '1f44f', emoji: '👏', label: 'Clap' },
   { codepoint: '1f3c6', emoji: '🏆', label: 'Trophy' },
@@ -429,6 +431,41 @@ export const GameScreen: React.FC = () => {
         )}
       </AnimatePresence>
 
+      {/* Big playful reaction pops — impossible to miss */}
+      <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center">
+        <AnimatePresence>
+          {reactions.map((reaction) => (
+            <motion.div
+              key={reaction.id}
+              className="absolute flex flex-col items-center"
+              initial={{ opacity: 0, scale: 0.2, y: 80, rotate: -20 }}
+              animate={{
+                opacity: [0, 1, 1, 1, 0],
+                scale: [0.2, 1.65, 1.2, 1.05, 0.9],
+                y: [80, -24, -8, 0, -30],
+                rotate: [-20, 12, -7, 0, 0],
+              }}
+              exit={{ opacity: 0, scale: 1.4 }}
+              transition={{ duration: 1.7, times: [0, 0.22, 0.42, 0.7, 1], ease: 'easeOut' }}
+            >
+              <motion.div
+                className="absolute w-36 h-36 rounded-full bg-brand-orange/25 blur-2xl"
+                initial={{ scale: 0.3, opacity: 0 }}
+                animate={{ scale: [0.3, 1.4, 1], opacity: [0, 0.85, 0] }}
+                transition={{ duration: 1.2 }}
+              />
+              <img
+                src={`https://fonts.gstatic.com/s/e/notoemoji/latest/${reaction.codepoint}/512.gif`}
+                alt=""
+                className="relative w-24 h-24 object-contain drop-shadow-[0_12px_18px_rgba(36,35,43,0.35)]"
+              />
+              <span className="relative mt-1 rounded-full bg-brand-ink/80 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-lg">
+                {reaction.playerName}
+              </span>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
     </div>
   );
 };

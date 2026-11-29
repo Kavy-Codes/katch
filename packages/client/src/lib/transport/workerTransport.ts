@@ -5,6 +5,7 @@
 // ============================================================================
 
 import type { AckHandler, EventHandler, MultiplayerTransport } from './types.js';
+import { getSavedSession } from './session.js';
 
 interface QueuedEmit {
   event: string;
@@ -24,6 +25,8 @@ class WorkerTransport implements MultiplayerTransport {
   private readonly handlers = new Map<string, Set<EventHandler>>();
   private readonly acks = new Map<string, AckHandler>();
   private queue: QueuedEmit[] = [];
+  private retryTimer: number | null = null;
+  private retries = 0;
 
   constructor() {
     const raw = String(
@@ -52,6 +55,8 @@ class WorkerTransport implements MultiplayerTransport {
   }
 
   disconnect(): void {
+    if (this.retryTimer !== null) window.clearTimeout(this.retryTimer);
+    this.retryTimer = null;
     this.ws?.close();
     this.ws = null;
     this.acks.clear();
@@ -121,17 +126,39 @@ class WorkerTransport implements MultiplayerTransport {
       this.ws = socket;
 
       socket.onopen = () => {
+        this.retries = 0;
         const queued = this.queue;
         this.queue = [];
         for (const item of queued) this.emit(item.event, item.payload, item.ack);
+        this.dispatch('connect');
         resolve();
       };
       socket.onmessage = (e) => this.receive(e.data);
       socket.onclose = () => {
         this.ws = null;
+        this.dispatch('disconnect');
+        this.scheduleRetry();
       };
       socket.onerror = () => resolve();
     });
+  }
+
+  private dispatch(event: string, payload?: any): void {
+    const set = this.handlers.get(event);
+    if (set) for (const handler of set) handler(payload);
+  }
+
+  private scheduleRetry(): void {
+    if (this.retryTimer !== null || !getSavedSession()) return;
+    if (this.retries >= 5) return;
+    const delay = Math.min(8000, 600 * 2 ** this.retries);
+    this.retries += 1;
+    this.retryTimer = window.setTimeout(() => {
+      this.retryTimer = null;
+      const saved = getSavedSession();
+      if (!saved) return;
+      void this.handshake('reconnect', { sessionToken: saved.sessionToken });
+    }, delay);
   }
 
   private receive(raw: any): void {

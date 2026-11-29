@@ -4,7 +4,7 @@
 // ============================================================================
 
 import { create } from 'zustand';
-import type { GameState, MatchStats } from '@katch/engine';
+import { computeMatchStats, type GameState, type MatchStats } from '@katch/engine';
 import { clearSession } from '../lib/transport.js';
 
 export type ScreenType =
@@ -36,6 +36,7 @@ interface GameStoreState {
   // Actions
   setScreen: (screen: ScreenType) => void;
   setRoomJoined: (data: { roomCode: string; roomId: string; playerId: string; sessionToken: string; gameState: GameState }) => void;
+  syncSession: (data: { roomCode: string; roomId: string; playerId: string; sessionToken: string; gameState: GameState }) => void;
   updateGameState: (gameState: GameState) => void;
   setCountdown: (count: number | null) => void;
   setMatchStats: (stats: MatchStats | null) => void;
@@ -82,6 +83,30 @@ export const useGameStore = create<GameStoreState>((set) => ({
       gameState: data.gameState,
       screen: data.gameState.phase === 'PLAYING' ? 'game' : 'lobby',
     }),
+
+  // Reconnect resync: restores credentials and derives the correct screen,
+  // including GAME_OVER (which setRoomJoined would incorrectly map to lobby).
+  syncSession: (data) =>
+    set((state) => ({
+      roomCode: data.roomCode,
+      roomId: data.roomId,
+      playerId: data.playerId,
+      sessionToken: data.sessionToken,
+      gameState: data.gameState,
+      screen:
+        data.gameState.phase === 'GAME_OVER'
+          ? 'results'
+          : data.gameState.phase === 'PLAYING'
+          ? 'game'
+          : data.gameState.phase === 'LOBBY'
+          ? 'lobby'
+          : state.screen,
+      matchStats:
+        data.gameState.phase === 'GAME_OVER'
+          ? state.matchStats ?? computeMatchStats(data.gameState)
+          : state.matchStats,
+      isConnecting: false,
+    })),
 
   updateGameState: (gameState) => {
     set((state) => {

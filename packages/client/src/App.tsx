@@ -3,12 +3,12 @@
 // Routes screens, orchestrates Socket.IO event listeners, and manages global modals.
 // ============================================================================
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { useGameStore } from './stores/gameStore.js';
 import { useSettingsStore } from './stores/settingsStore.js';
 import { useReactionStore } from './stores/reactionStore.js';
-import { getTransport, getSavedSession } from './lib/transport.js';
+import { getTransport, getSavedSession, clearSession } from './lib/transport.js';
 import { Header } from './components/layout/Header.js';
 import { SettingsModal } from './components/layout/SettingsModal.js';
 import { ProfileModal } from './components/layout/ProfileModal.js';
@@ -34,13 +34,13 @@ export const App: React.FC = () => {
     setCountdown,
     setMatchStats,
     setErrorToast,
-    setRoomJoined,
   } = useGameStore();
 
   const { reducedMotion } = useSettingsStore();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isRulesOpen, setIsRulesOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const reconnectAttempted = useRef(false);
 
   // Branded splash while the app mounts (shortened for reduced-motion users)
   useEffect(() => {
@@ -54,6 +54,30 @@ export const App: React.FC = () => {
   // Setup Socket Listeners
   useEffect(() => {
     const transport = getTransport();
+
+    // Resync authoritative state after any (re)connection — prevents stale UI.
+    const resync = () => {
+      const saved = getSavedSession();
+      if (!saved || reconnectAttempted.current) return;
+      reconnectAttempted.current = true;
+      transport.emit('reconnect', { sessionToken: saved.sessionToken }, (res: any) => {
+        reconnectAttempted.current = false;
+        if (!res?.success) {
+          clearSession();
+          setErrorToast(
+            res?.error === 'ROOM_CLOSED'
+              ? 'That room is closed — create a new one'
+              : 'Session expired — please join again'
+          );
+          useGameStore.getState().setIsConnecting(false);
+        }
+      });
+    };
+
+    transport.on('connect', resync);
+    transport.on('disconnect', () => {
+      useGameStore.getState().setIsConnecting(true);
+    });
 
     // 1. Lobby Update
     transport.on('lobby:update', (data) => {
@@ -117,7 +141,7 @@ export const App: React.FC = () => {
     // 9. State synchronization on reconnect
     transport.on('state:sync', (data) => {
       if (data.fullGameState) {
-        setRoomJoined({
+        useGameStore.getState().syncSession({
           roomCode: data.roomCode,
           roomId: data.roomId,
           playerId: data.playerId,
@@ -138,11 +162,8 @@ export const App: React.FC = () => {
       );
     });
 
-    // Attempt reconnection if saved session exists
-    const saved = getSavedSession();
-    if (saved) {
-      transport.emit('reconnect', { sessionToken: saved.sessionToken });
-    }
+    // Attempt reconnection if a session was saved from a previous visit
+    resync();
 
     return () => {
       transport.off('lobby:update');
@@ -155,8 +176,10 @@ export const App: React.FC = () => {
       transport.off('room:error');
       transport.off('state:sync');
       transport.off('game:reaction');
+      transport.off('connect');
+      transport.off('disconnect');
     };
-  }, [updateGameState, setCountdown, setMatchStats, setErrorToast, setRoomJoined]);
+  }, [updateGameState, setCountdown, setMatchStats, setErrorToast]);
 
   // Screen Selection
   const renderScreen = () => {

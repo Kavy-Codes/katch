@@ -10,6 +10,7 @@ import { getWorkerTransport } from './workerTransport.js';
 class SocketTransport implements MultiplayerTransport {
   readonly kind = 'socketio' as const;
   private socket: Socket | null = null;
+  private readonly appHandlers = new Map<string, Set<EventHandler>>();
 
   private get instance(): Socket {
     if (!this.socket) {
@@ -28,12 +29,15 @@ class SocketTransport implements MultiplayerTransport {
 
       this.socket.on('connect', () => {
         console.log('[Katch transport] Connected:', this.socket?.id);
+        this.dispatch('connect');
       });
       this.socket.on('disconnect', (reason) => {
         console.log('[Katch transport] Disconnected:', reason);
+        this.dispatch('disconnect', reason);
       });
       this.socket.on('connect_error', (err) => {
         console.warn('[Katch transport] Connection error:', err.message);
+        this.dispatch('connect_error', { message: err.message });
       });
     }
     return this.socket;
@@ -52,13 +56,32 @@ class SocketTransport implements MultiplayerTransport {
     return Boolean(this.socket?.connected);
   }
 
+  private dispatch(event: string, payload?: any): void {
+    // Forward connection lifecycle events to app listeners without creating
+    // a Socket.IO listener for every consumer event name.
+    const set = this.appHandlers.get(event);
+    if (set) for (const handler of set) handler(payload);
+  }
+
   on(event: string, handler: EventHandler): void {
-    this.instance.on(event, handler);
+    const set = this.appHandlers.get(event) ?? new Set<EventHandler>();
+    set.add(handler);
+    this.appHandlers.set(event, set);
+    // Lifecycle events are dispatched manually from the adapter's own listeners.
+    if (event !== 'connect' && event !== 'disconnect' && event !== 'connect_error') {
+      this.instance.on(event, handler);
+    }
   }
 
   off(event: string, handler?: EventHandler): void {
-    if (handler) this.instance.off(event, handler);
-    else this.instance.off(event);
+    const lifecycle = event === 'connect' || event === 'disconnect' || event === 'connect_error';
+    if (handler) {
+      this.appHandlers.get(event)?.delete(handler);
+      if (!lifecycle) this.instance.off(event, handler);
+    } else {
+      this.appHandlers.delete(event);
+      if (!lifecycle) this.instance.off(event);
+    }
   }
 
   emit(event: string, payload?: unknown, ack?: AckHandler): void {
