@@ -167,8 +167,8 @@ export const GameScreen: React.FC = () => {
               />
             </div>
 
-            {/* Board Area: Chain Stat + Active Word + Input */}
-            <div className="w-full flex-1 flex flex-col items-center justify-end sm:justify-center gap-2 sm:gap-4 mb-2 sm:mb-0 sm:my-auto min-h-0">
+            {/* Board Area: Chain Stat + Active Word (vertically centered) */}
+            <div className="w-full flex-1 flex flex-col items-center justify-center gap-2 sm:gap-4 sm:my-auto min-h-0">
               {/* Match chain sits just above the word on mobile */}
               <button
                 type="button"
@@ -192,17 +192,18 @@ export const GameScreen: React.FC = () => {
                 />
               </div>
 
-              {/* Input Bar — Controlled and Synced */}
-              <div className="w-full max-w-md px-1 sm:px-0">
-                <WordInput
-                  wordLength={gameState.config.wordLength}
-                  disabled={!isYourTurn}
-                  value={typedBuffer}
-                  onChange={setTypedBuffer}
-                  onSubmit={handleSubmitWord}
-                  hasError={hasInputError}
-                />
-              </div>
+            </div>
+
+            {/* Input Bar — docked directly above the keyboard */}
+            <div className="w-full shrink-0 max-w-md px-1 sm:px-0 pb-1">
+              <WordInput
+                wordLength={gameState.config.wordLength}
+                disabled={!isYourTurn}
+                value={typedBuffer}
+                onChange={setTypedBuffer}
+                onSubmit={handleSubmitWord}
+                hasError={hasInputError}
+              />
             </div>
 
             {/* On-Screen Virtual Keyboard Docked Flush at Bottom */}

@@ -277,8 +277,8 @@ export const PracticeScreen: React.FC = () => {
                 />
               </div>
 
-              {/* Center Board Area: Chain Stats + Current Word + Input */}
-              <div className="w-full flex-1 flex flex-col items-center justify-end sm:justify-center gap-2 sm:gap-4 mb-2 sm:mb-0 sm:my-auto min-h-0">
+              {/* Center Board Area: Chain Stats + Current Word (vertically centered) */}
+              <div className="w-full flex-1 flex flex-col items-center justify-center gap-2 sm:gap-4 sm:my-auto min-h-0">
                 {/* Chain & best live just above the word on mobile */}
                 <div className="flex sm:hidden items-center justify-center gap-2">
                   <button
@@ -311,17 +311,18 @@ export const PracticeScreen: React.FC = () => {
                   />
                 </div>
 
-                {/* Input Box — Fully Controlled & Synced */}
-                <div className="w-full max-w-md px-1 sm:px-0">
-                  <WordInput
-                    wordLength={WORD_LENGTH}
-                    disabled={isGameOver || !isPracticeStarted}
-                    value={typedBuffer}
-                    onChange={setTypedBuffer}
-                    onSubmit={handleSubmitWord}
-                    hasError={hasInputError}
-                  />
-                </div>
+              </div>
+
+              {/* Input Box — docked directly above the keyboard */}
+              <div className="w-full shrink-0 max-w-md px-1 sm:px-0 pb-1">
+                <WordInput
+                  wordLength={WORD_LENGTH}
+                  disabled={isGameOver || !isPracticeStarted}
+                  value={typedBuffer}
+                  onChange={setTypedBuffer}
+                  onSubmit={handleSubmitWord}
+                  hasError={hasInputError}
+                />
               </div>
 
               {/* On-Screen Keyboard — Docked Flush at Bottom */}
