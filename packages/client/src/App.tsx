@@ -1,0 +1,194 @@
+// ============================================================================
+// Katch Client — Main App Component
+// Routes screens, orchestrates Socket.IO event listeners, and manages global modals.
+// ============================================================================
+
+import React, { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useGameStore } from './stores/gameStore.js';
+import { useSettingsStore } from './stores/settingsStore.js';
+import { getSocket, getSavedSession } from './lib/socket.js';
+import { Header } from './components/layout/Header.js';
+import { SettingsModal } from './components/layout/SettingsModal.js';
+import { ProfileModal } from './components/layout/ProfileModal.js';
+import { VFXOverlay } from './components/game/VFXOverlay.js';
+import { Toast } from './components/ui/Toast.js';
+import { sounds } from './lib/sounds.js';
+
+// Screen Components
+import { HomeScreen } from './screens/HomeScreen.js';
+import { CreateRoomScreen } from './screens/CreateRoomScreen.js';
+import { JoinRoomScreen } from './screens/JoinRoomScreen.js';
+import { LobbyScreen } from './screens/LobbyScreen.js';
+import { GameScreen } from './screens/GameScreen.js';
+import { ResultsScreen } from './screens/ResultsScreen.js';
+import { PracticeScreen } from './screens/PracticeScreen.js';
+
+export const App: React.FC = () => {
+  const {
+    screen,
+    updateGameState,
+    setCountdown,
+    setMatchStats,
+    setErrorToast,
+    setRoomJoined,
+  } = useGameStore();
+
+  const { reducedMotion } = useSettingsStore();
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  // Setup Socket Listeners
+  useEffect(() => {
+    const socket = getSocket();
+
+    // 1. Lobby Update
+    socket.on('lobby:update', (data) => {
+      if (data.fullGameState) {
+        updateGameState(data.fullGameState);
+      }
+    });
+
+    // 2. Countdown tick
+    socket.on('game:countdown', ({ count }) => {
+      setCountdown(count);
+      sounds.playCountdown(count);
+      if (count === 0) {
+        setTimeout(() => setCountdown(null), 800);
+      }
+    });
+
+    // 3. Game Start
+    socket.on('game:start', ({ gameState }) => {
+      setCountdown(null);
+      updateGameState(gameState);
+      sounds.playValidWord();
+    });
+
+    // 4. Word accepted
+    socket.on('game:valid', (data) => {
+      sounds.playValidWord();
+      if (data.fullGameState) {
+        updateGameState(data.fullGameState);
+      }
+    });
+
+    // 5. Turn update
+    socket.on('game:turn', (data) => {
+      if (data.fullGameState) {
+        updateGameState(data.fullGameState);
+      }
+    });
+
+    // 6. Elimination
+    socket.on('game:elimination', ({ playerName, reason }) => {
+      sounds.playDefeat();
+      setErrorToast(`${playerName} was eliminated (${reason.toLowerCase()})`);
+    });
+
+    // 7. Game Over
+    socket.on('game:over', (data) => {
+      if (data.stats) {
+        setMatchStats(data.stats);
+      }
+      if (data.fullGameState) {
+        updateGameState(data.fullGameState);
+      }
+    });
+
+    // 8. Room Error
+    socket.on('room:error', ({ message }) => {
+      setErrorToast(message || 'A network error occurred');
+    });
+
+    // 9. State synchronization on reconnect
+    socket.on('state:sync', (data) => {
+      if (data.fullGameState) {
+        setRoomJoined({
+          roomCode: data.roomCode,
+          roomId: data.roomId,
+          playerId: data.playerId,
+          sessionToken: data.sessionToken || '',
+          gameState: data.fullGameState,
+        });
+      }
+    });
+
+    // Attempt reconnection if saved session exists
+    const saved = getSavedSession();
+    if (saved) {
+      socket.emit('reconnect', { sessionToken: saved.sessionToken });
+    }
+
+    return () => {
+      socket.off('lobby:update');
+      socket.off('game:countdown');
+      socket.off('game:start');
+      socket.off('game:valid');
+      socket.off('game:turn');
+      socket.off('game:elimination');
+      socket.off('game:over');
+      socket.off('room:error');
+      socket.off('state:sync');
+    };
+  }, [updateGameState, setCountdown, setMatchStats, setErrorToast, setRoomJoined]);
+
+  // Screen Selection
+  const renderScreen = () => {
+    switch (screen) {
+      case 'home':
+        return <HomeScreen />;
+      case 'create':
+        return <CreateRoomScreen />;
+      case 'join':
+        return <JoinRoomScreen />;
+      case 'lobby':
+        return <LobbyScreen />;
+      case 'game':
+        return <GameScreen />;
+      case 'results':
+        return <ResultsScreen />;
+      case 'practice':
+        return <PracticeScreen />;
+      default:
+        return <HomeScreen />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-transparent text-text-primary dark:text-brand-cream flex flex-col font-sans selection:bg-brand-orange selection:text-white">
+      {/* Top Navigation */}
+      <Header onOpenSettings={() => setIsSettingsOpen(true)} />
+
+      {/* Main Content Arena */}
+      <main className="flex-1 flex flex-col w-full">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={screen}
+            initial={reducedMotion ? undefined : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="flex-1 flex flex-col w-full"
+          >
+            {renderScreen()}
+          </motion.div>
+        </AnimatePresence>
+      </main>
+
+      {/* Full-Screen Hardware-Accelerated Particle VFX Canvas */}
+      <VFXOverlay />
+
+      {/* Toast Alert Notifications */}
+      <Toast />
+
+      {/* Global Settings Modal */}
+      <SettingsModal
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+      />
+
+      {/* Global Player Profile & Google Sign-In Modal */}
+      <ProfileModal />
+    </div>
+  );
+};
