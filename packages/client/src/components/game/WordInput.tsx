@@ -6,7 +6,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CornerDownLeft } from 'lucide-react';
+import { Delete } from 'lucide-react';
 import { sounds } from '../../lib/sounds.js';
 import { useSettingsStore } from '../../stores/settingsStore.js';
 
@@ -183,18 +183,22 @@ export const WordInput: React.FC<WordInputProps> = ({
           );
         })}
 
-        {/* Enter Submit Button at end of row */}
+        {/* Backspace button at end of the input dock */}
         <button
           type="button"
-          disabled={disabled || value.length !== wordLength}
+          disabled={disabled || value.length === 0}
           onClick={(e) => {
             e.stopPropagation();
-            handleSubmit();
+            if (value.length > 0) {
+              setValue(value.slice(0, -1));
+              sounds.playTypingSound(typingProfile, 'BACKSPACE');
+            }
           }}
-          className="p-3 rounded-xl bg-brand-orange text-white font-bold transition-all shadow-[0_4px_0_#BF3716] dark:shadow-[0_4px_0_#94250C,0_6px_14px_rgba(255,97,61,0.35)] hover:bg-accent-primary-hover active:translate-y-1 active:shadow-none disabled:opacity-30 disabled:bg-border-default dark:disabled:bg-white/10 disabled:text-text-disabled disabled:shadow-none"
-          title="Submit Word (Enter)"
+          aria-label="Backspace"
+          className="p-3 rounded-xl bg-brand-cream/80 dark:bg-white/10 text-brand-ink/80 dark:text-brand-cream font-bold transition-all shadow-[0_4px_0_#D5C5AE] dark:shadow-[0_4px_0_#15141D] hover:bg-brand-cream dark:hover:bg-white/20 active:translate-y-1 active:shadow-none disabled:opacity-30 disabled:shadow-none"
+          title="Backspace"
         >
-          <CornerDownLeft className="w-5 h-5" />
+          <Delete className="w-5 h-5" />
         </button>
       </div>
 
@@ -204,7 +208,7 @@ export const WordInput: React.FC<WordInputProps> = ({
           {disabled
             ? 'Waiting for opponent...'
             : value.length === wordLength
-            ? 'Press Enter ⏎ to submit'
+            ? 'Word ready!'
             : `Type ${wordLength - value.length} more letter${wordLength - value.length === 1 ? '' : 's'}`}
         </span>
         <span className="font-mono text-brand-orange font-bold">
