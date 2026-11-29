@@ -157,8 +157,22 @@ export const GameScreen: React.FC = () => {
               </h2>
             </div>
 
-            {/* Timer pinned to the top of the arena */}
-            <div className="shrink-0 pt-3 sm:pt-0">
+            {/* Match streak sits above the timer */}
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                setShowGameHistory(true);
+              }}
+              aria-label={`Match chain: ${gameState.wordHistory.length} words`}
+              className="shrink-0 h-8 px-3 rounded-xl sm:hidden flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
+            >
+              <Flame className="w-3.5 h-3.5 text-brand-lime fill-brand-lime/20" />
+              <span className="font-mono text-brand-orange text-xs font-extrabold">{gameState.wordHistory.length}</span>
+            </button>
+
+            {/* Timer pinned below the streak badge */}
+            <div className="shrink-0 pt-1 sm:pt-0">
               <Timer
                 turnStartTime={gameState.turnStartTime}
                 turnDuration={gameState.config.turnDuration}
@@ -167,22 +181,8 @@ export const GameScreen: React.FC = () => {
               />
             </div>
 
-            {/* Board Area: Chain Stat + Active Word (vertically centered) */}
+            {/* Board Area: Active Word (vertically centered) */}
             <div className="w-full flex-1 flex flex-col items-center justify-center gap-2 sm:gap-4 sm:my-auto min-h-0">
-              {/* Match chain sits just above the word on mobile */}
-              <button
-                type="button"
-                onClick={() => {
-                  sounds.playClick();
-                  setShowGameHistory(true);
-                }}
-                aria-label={`Match chain: ${gameState.wordHistory.length} words`}
-                className="h-8 px-3 rounded-xl sm:hidden flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
-              >
-                <Flame className="w-3.5 h-3.5 text-brand-lime fill-brand-lime/20" />
-                <span className="font-mono text-brand-orange text-xs font-extrabold">{gameState.wordHistory.length}</span>
-              </button>
-
               {/* Current Active Word in XL Stone Blocks */}
               <div className="py-0.5 sm:py-1">
                 <WordDisplay

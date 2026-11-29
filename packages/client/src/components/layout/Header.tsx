@@ -284,7 +284,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings, onOpenRules }) =
                     <History className="w-4 h-4 text-brand-orange" />
                   </HeaderIconButton>
                 )}
-                {muteButton('hdr-mute')}
                 {themeButton('hdr-theme')}
                 {settingsButton('hdr-settings')}
               </div>

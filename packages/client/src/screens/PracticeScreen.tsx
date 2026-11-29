@@ -266,8 +266,31 @@ export const PracticeScreen: React.FC = () => {
                 </h2>
               </div>
 
-              {/* Timer pinned to the top of the arena */}
-              <div className="shrink-0 pt-3 sm:pt-0">
+              {/* Streak & personal best sit above the timer */}
+              <div className="shrink-0 flex items-center justify-center gap-2 pt-3 sm:pt-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playClick();
+                    setShowPracticeHistory(true);
+                  }}
+                  aria-label={`Word chain: ${score}`}
+                  className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
+                >
+                  <Flame className="w-3.5 h-3.5 text-brand-lime fill-brand-lime/20" />
+                  <span className="font-mono text-brand-orange text-xs font-extrabold">{score}</span>
+                </button>
+                <div
+                  aria-label={`Personal best: ${bestScore}`}
+                  className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink/80 dark:text-brand-cream/80 shadow-sm"
+                >
+                  <Trophy className="w-3.5 h-3.5 text-brand-yellow fill-brand-yellow/20" />
+                  <span className="font-mono text-brand-ink dark:text-brand-cream text-xs font-bold">{bestScore}</span>
+                </div>
+              </div>
+
+              {/* Timer pinned below the streak badges */}
+              <div className="shrink-0">
                 <Timer
                   turnStartTime={turnStartTime}
                   turnDuration={TURN_DURATION}
@@ -277,31 +300,8 @@ export const PracticeScreen: React.FC = () => {
                 />
               </div>
 
-              {/* Center Board Area: Chain Stats + Current Word (vertically centered) */}
+              {/* Center Board Area: Current Word (vertically centered) */}
               <div className="w-full flex-1 flex flex-col items-center justify-center gap-2 sm:gap-4 sm:my-auto min-h-0">
-                {/* Chain & best live just above the word on mobile */}
-                <div className="flex sm:hidden items-center justify-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sounds.playClick();
-                      setShowPracticeHistory(true);
-                    }}
-                    aria-label={`Word chain: ${score}`}
-                    className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
-                  >
-                    <Flame className="w-3.5 h-3.5 text-brand-lime fill-brand-lime/20" />
-                    <span className="font-mono text-brand-orange text-xs font-extrabold">{score}</span>
-                  </button>
-                  <div
-                    aria-label={`Personal best: ${bestScore}`}
-                    className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink/80 dark:text-brand-cream/80 shadow-sm"
-                  >
-                    <Trophy className="w-3.5 h-3.5 text-brand-yellow fill-brand-yellow/20" />
-                    <span className="font-mono text-brand-ink dark:text-brand-cream text-xs font-bold">{bestScore}</span>
-                  </div>
-                </div>
-
                 {/* Current Word in XL Tiles */}
                 <div className="py-0.5 sm:py-1">
                   <WordDisplay
