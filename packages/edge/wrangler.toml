@@ -10,3 +10,14 @@ class_name = "RoomDO"
 [[migrations]]
 tag = "v1"
 new_classes = ["RoomDO"]
+
+# Frontend is served by Cloudflare Pages at katch.puto.me; the Worker only
+# intercepts the API and WebSocket paths. The `puto.me` zone must be in the
+# same Cloudflare account as this Worker.
+[[routes]]
+pattern = "katch.puto.me/api/*"
+zone_name = "puto.me"
+
+[[routes]]
+pattern = "katch.puto.me/ws/*"
+zone_name = "puto.me"

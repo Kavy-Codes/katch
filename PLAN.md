@@ -124,9 +124,25 @@ Verified locally: room create → join → countdown → valid move → alarm-dr
 turn expiry → reconnect, plus the same flow through the real React UI with
 `VITE_TRANSPORT=worker`.
 
+## Production: katch.puto.me
+
+- Worker routes: `katch.puto.me/api/*` and `katch.puto.me/ws/*` (see
+  `packages/edge/wrangler.toml`). The frontend is served by Cloudflare Pages on
+  the same origin, so the client needs no `VITE_WORKER_URL` override in prod
+  (the workflow sets it explicitly anyway).
+- `.github/workflows/deploy-cloudflare.yml` deploys Worker then Pages on every
+  push to `main`. It needs two repository secrets:
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- One-time setup in the Cloudflare dashboard / CLI:
+  create the Pages project (`npx wrangler pages project create katch
+  --production-branch main`), add `katch.puto.me` as a custom domain on that
+  project, and make sure `puto.me` is a zone in the same account.
+- Never paste API tokens into chat or commit them.
+
 ## Open decisions
 
 - Dictionary delivery: R2 fetch + isolate cache vs bundled compressed set.
 - Timer UX: keep a periodic 1s sync vs pure deadline + local animation.
-- Custom domain: `katch.game` on Cloudflare vs staying on GitHub Pages.
+- Custom domain: **decided — `https://katch.puto.me/`**. GitHub Pages stays as
+  a fallback mirror; Cloudflare Pages serves that domain.
 - 4-player mode: ship as a room-size option in the create screen, or later.
