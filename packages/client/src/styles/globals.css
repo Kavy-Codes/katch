@@ -31,6 +31,16 @@
   --border-emphasis: #24232B;
 }
 
+/* No sideways scroll on phones — the arena is a fixed-width stage. */
+@media (max-width: 639px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+    overscroll-behavior-x: none;
+  }
+}
+
 body {
   background-color: #FFF6E6;
   background-image: 

@@ -4,13 +4,14 @@
 // ============================================================================
 
 import React, { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { useGameStore } from './stores/gameStore.js';
 import { useSettingsStore } from './stores/settingsStore.js';
 import { getSocket, getSavedSession } from './lib/socket.js';
 import { Header } from './components/layout/Header.js';
 import { SettingsModal } from './components/layout/SettingsModal.js';
 import { ProfileModal } from './components/layout/ProfileModal.js';
+import { RulesModal } from './components/layout/RulesModal.js';
 import { VFXOverlay } from './components/game/VFXOverlay.js';
 import { Toast } from './components/ui/Toast.js';
 import { sounds } from './lib/sounds.js';
@@ -36,6 +37,7 @@ export const App: React.FC = () => {
 
   const { reducedMotion } = useSettingsStore();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isRulesOpen, setIsRulesOpen] = useState(false);
 
   // Setup Socket Listeners
   useEffect(() => {
@@ -155,40 +157,52 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-text-primary dark:text-brand-cream flex flex-col font-sans selection:bg-brand-orange selection:text-white">
-      {/* Top Navigation */}
-      <Header onOpenSettings={() => setIsSettingsOpen(true)} />
+    <LayoutGroup id="katch-shell">
+      <div className="h-[100dvh] max-h-[100dvh] overflow-hidden sm:h-auto sm:max-h-none sm:min-h-screen sm:overflow-visible bg-transparent text-text-primary dark:text-brand-cream flex flex-col font-sans selection:bg-brand-orange selection:text-white">
+        {/* Master Top Navigation — Animates smoothly between screens */}
+        <Header
+          onOpenSettings={() => setIsSettingsOpen(true)}
+          onOpenRules={() => setIsRulesOpen(true)}
+        />
 
-      {/* Main Content Arena */}
-      <main className="flex-1 flex flex-col w-full">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={screen}
-            initial={reducedMotion ? undefined : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="flex-1 flex flex-col w-full"
-          >
-            {renderScreen()}
-          </motion.div>
-        </AnimatePresence>
-      </main>
+        {/* Main Content Arena */}
+        <main className="flex-1 flex flex-col w-full min-h-0 overflow-y-auto overflow-x-hidden sm:overflow-visible">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={screen}
+              initial={reducedMotion ? undefined : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                reducedMotion
+                  ? undefined
+                  : { opacity: 0, y: -8, transition: { duration: 0.08 } }
+              }
+              transition={{ duration: 0.18 }}
+              className="flex-1 flex flex-col w-full min-h-0 h-full"
+            >
+              {renderScreen()}
+            </motion.div>
+          </AnimatePresence>
+        </main>
 
-      {/* Full-Screen Hardware-Accelerated Particle VFX Canvas */}
-      <VFXOverlay />
+        {/* Full-Screen Hardware-Accelerated Particle VFX Canvas */}
+        <VFXOverlay />
 
-      {/* Toast Alert Notifications */}
-      <Toast />
+        {/* Toast Alert Notifications */}
+        <Toast />
 
-      {/* Global Settings Modal */}
-      <SettingsModal
-        isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-      />
+        {/* Global Settings Modal */}
+        <SettingsModal
+          isOpen={isSettingsOpen}
+          onClose={() => setIsSettingsOpen(false)}
+        />
 
-      {/* Global Player Profile & Google Sign-In Modal */}
-      <ProfileModal />
-    </div>
+        {/* Global Player Profile & Google Sign-In Modal */}
+        <ProfileModal />
+
+        {/* Pre-game "How to play" briefing */}
+        <RulesModal isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} />
+      </div>
+    </LayoutGroup>
   );
 };

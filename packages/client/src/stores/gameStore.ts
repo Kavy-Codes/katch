@@ -27,6 +27,11 @@ interface GameStoreState {
   matchStats: MatchStats | null;
   errorToast: string | null;
   isConnecting: boolean;
+  practiceScore: number;
+  practiceBest: number;
+  showPracticeRules: boolean;
+  showPracticeHistory: boolean;
+  showGameHistory: boolean;
 
   // Actions
   setScreen: (screen: ScreenType) => void;
@@ -36,6 +41,11 @@ interface GameStoreState {
   setMatchStats: (stats: MatchStats | null) => void;
   setErrorToast: (msg: string | null) => void;
   setIsConnecting: (connecting: boolean) => void;
+  setPracticeScore: (score: number) => void;
+  setPracticeBest: (best: number) => void;
+  setShowPracticeRules: (show: boolean) => void;
+  setShowPracticeHistory: (show: boolean) => void;
+  setShowGameHistory: (show: boolean) => void;
   resetGame: () => void;
 }
 
@@ -50,8 +60,18 @@ export const useGameStore = create<GameStoreState>((set) => ({
   matchStats: null,
   errorToast: null,
   isConnecting: false,
+  practiceScore: 0,
+  practiceBest: typeof window !== 'undefined' ? parseInt(localStorage.getItem('katch_practice_best') || '0', 10) : 0,
+  showPracticeRules: false,
+  showPracticeHistory: false,
+  showGameHistory: false,
 
   setScreen: (screen) => set({ screen }),
+  setPracticeScore: (practiceScore) => set({ practiceScore }),
+  setPracticeBest: (practiceBest) => set({ practiceBest }),
+  setShowPracticeRules: (showPracticeRules) => set({ showPracticeRules }),
+  setShowPracticeHistory: (showPracticeHistory) => set({ showPracticeHistory }),
+  setShowGameHistory: (showGameHistory) => set({ showGameHistory }),
 
   setRoomJoined: (data) =>
     set({
@@ -95,6 +115,9 @@ export const useGameStore = create<GameStoreState>((set) => ({
       matchStats: null,
       errorToast: null,
       isConnecting: false,
+      showPracticeRules: false,
+      showPracticeHistory: false,
+      showGameHistory: false,
     });
   },
 }));

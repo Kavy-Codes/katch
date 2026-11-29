@@ -4,7 +4,8 @@
 // ============================================================================
 
 import React, { useState, useEffect } from 'react';
-import { Flag, Keyboard, Volume2, Shield, Swords, Command } from 'lucide-react';
+import { Flag, Keyboard, Volume2, Shield, Swords, Command, History, X, Flame } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useGameStore } from '../stores/gameStore.js';
 import { useSettingsStore } from '../stores/settingsStore.js';
 import { getSocket } from '../lib/socket.js';
@@ -17,11 +18,24 @@ import { VirtualKeyboard } from '../components/game/VirtualKeyboard.js';
 import { sounds, type TypingSoundProfile } from '../lib/sounds.js';
 
 export const GameScreen: React.FC = () => {
-  const { gameState, playerId, setErrorToast } = useGameStore();
+  const { gameState, playerId, setErrorToast, showGameHistory, setShowGameHistory } = useGameStore();
   const { typingProfile, setTypingProfile } = useSettingsStore();
   const [hasInputError, setHasInputError] = useState(false);
   const [showKeyboard, setShowKeyboard] = useState(true);
   const [typedBuffer, setTypedBuffer] = useState('');
+
+  // Track viewport width for responsive timer size and layout
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   if (!gameState) return null;
 
@@ -92,9 +106,9 @@ export const GameScreen: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-[1560px] mx-auto flex flex-col gap-6 py-4 px-4 sm:px-8 xl:px-12 min-h-[calc(100vh-80px)]">
+    <div className="w-full max-w-[1560px] mx-auto flex flex-col justify-between h-full p-2 sm:p-4 sm:h-auto sm:min-h-[calc(100vh-80px)] sm:gap-6 sm:py-4 sm:px-8 xl:px-12 select-none overflow-hidden sm:overflow-visible">
       {/* Top: Players Duel Strip */}
-      <div className="w-full grid grid-cols-2 gap-3 max-w-4xl mx-auto">
+      <div className="w-full grid grid-cols-2 gap-2 sm:gap-3 max-w-4xl mx-auto shrink-0 mb-1 sm:mb-0">
         {selfPlayer && (
           <PlayerIndicator
             player={selfPlayer}
@@ -112,25 +126,25 @@ export const GameScreen: React.FC = () => {
       </div>
 
       {/* Main 3-Column Desktop Layout (Left Rail + Center Arena + Right Intel Wing) */}
-      <div className="w-full flex flex-col lg:flex-row gap-6 xl:gap-8 items-start justify-center">
+      <div className="w-full flex-1 flex flex-col lg:flex-row gap-4 xl:gap-8 items-center lg:items-start justify-between sm:justify-center min-h-0">
         {/* Desktop Left Rail: Word Chain History Ladder — Wide and Expansive */}
         <aside className="hidden lg:flex flex-col w-[380px] xl:w-[420px] shrink-0 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card sticky top-20 min-h-[620px]">
           <WordHistory history={gameState.wordHistory} orientation="vertical" />
         </aside>
 
-        {/* Center Stage: The Main Arena */}
-        <div className="w-full max-w-2xl flex-1 flex flex-col items-center">
+        {/* Center Stage: The Main Arena — Vertically centered on mobile */}
+        <div className="w-full max-w-2xl flex-1 flex flex-col items-center justify-between sm:justify-start min-h-0">
           {/* Main Arena Table Surface */}
-          <div className="w-full game-surface p-6 sm:p-7 flex flex-col items-center gap-5 shadow-card rounded-3xl">
+          <div className="w-full flex-1 flex flex-col items-center justify-between sm:justify-start sm:game-surface sm:p-7 sm:shadow-card sm:rounded-3xl sm:gap-4 min-h-0">
             {/* Turn Status Heading */}
-            <div className="text-center flex flex-col items-center gap-1">
-              <div className="inline-flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 px-3 py-1 rounded-full text-xs font-mono font-bold text-brand-ink/60 dark:text-brand-cream/60 shadow-sm">
+            <div className="text-center flex flex-col items-center gap-0.5 sm:gap-1">
+              <div className="inline-flex items-center gap-1 sm:gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-mono font-bold text-brand-ink/60 dark:text-brand-cream/60 shadow-sm">
                 <span>ROUND {gameState.round}</span>
                 <span>•</span>
                 <span>{gameState.config.wordLength} LETTERS</span>
               </div>
 
-              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-brand-ink dark:text-brand-cream mt-1">
+              <h2 className="font-display font-bold text-lg sm:text-3xl tracking-tight text-brand-ink dark:text-brand-cream mt-0.5 sm:mt-1">
                 {isYourTurn ? (
                   <span className="text-brand-orange drop-shadow-[0_2px_8px_rgba(255,97,61,0.25)]">
                     It's your turn!
@@ -143,38 +157,57 @@ export const GameScreen: React.FC = () => {
               </h2>
             </div>
 
-            {/* Current Active Word in XL Stone Blocks */}
-            <div className="py-2">
-              <WordDisplay
-                word={gameState.currentWord}
-                changedIndex={changedIndex}
-                size="xl"
+            {/* Timer pinned to the top of the arena */}
+            <div className="shrink-0 pt-3 sm:pt-0">
+              <Timer
+                turnStartTime={gameState.turnStartTime}
+                turnDuration={gameState.config.turnDuration}
+                isYourTurn={isYourTurn}
+                size={isMobile ? 96 : 120}
               />
             </div>
 
-            {/* Circular Countdown Timer */}
-            <Timer
-              turnStartTime={gameState.turnStartTime}
-              turnDuration={gameState.config.turnDuration}
-              isYourTurn={isYourTurn}
-              size={120}
-            />
+            {/* Board Area: Chain Stat + Active Word + Input */}
+            <div className="w-full flex-1 flex flex-col items-center justify-end sm:justify-center gap-2 sm:gap-4 mb-2 sm:mb-0 sm:my-auto min-h-0">
+              {/* Match chain sits just above the word on mobile */}
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playClick();
+                  setShowGameHistory(true);
+                }}
+                aria-label={`Match chain: ${gameState.wordHistory.length} words`}
+                className="h-8 px-3 rounded-xl sm:hidden flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
+              >
+                <Flame className="w-3.5 h-3.5 text-brand-lime fill-brand-lime/20" />
+                <span className="font-mono text-brand-orange text-xs font-extrabold">{gameState.wordHistory.length}</span>
+              </button>
 
-            {/* Input Bar — Controlled and Synced */}
-            <div className="w-full max-w-md">
-              <WordInput
-                wordLength={gameState.config.wordLength}
-                disabled={!isYourTurn}
-                value={typedBuffer}
-                onChange={setTypedBuffer}
-                onSubmit={handleSubmitWord}
-                hasError={hasInputError}
-              />
+              {/* Current Active Word in XL Stone Blocks */}
+              <div className="py-0.5 sm:py-1">
+                <WordDisplay
+                  word={gameState.currentWord}
+                  changedIndex={changedIndex}
+                  size="xl"
+                />
+              </div>
+
+              {/* Input Bar — Controlled and Synced */}
+              <div className="w-full max-w-md px-1 sm:px-0">
+                <WordInput
+                  wordLength={gameState.config.wordLength}
+                  disabled={!isYourTurn}
+                  value={typedBuffer}
+                  onChange={setTypedBuffer}
+                  onSubmit={handleSubmitWord}
+                  hasError={hasInputError}
+                />
+              </div>
             </div>
 
-            {/* On-Screen Virtual Keyboard Toggle & View */}
+            {/* On-Screen Virtual Keyboard Docked Flush at Bottom */}
             {showKeyboard && isYourTurn && (
-              <div className="w-full pt-1">
+              <div className="w-full shrink-0 pt-1 pb-1 sm:pb-0">
                 <VirtualKeyboard
                   disabled={!isYourTurn}
                   onKeyPress={(char) => {
@@ -192,8 +225,8 @@ export const GameScreen: React.FC = () => {
               </div>
             )}
 
-            {/* Forfeit and Keyboard Toggle Options */}
-            <div className="flex items-center gap-4 text-xs font-medium text-brand-ink/50 dark:text-brand-cream/50 pt-1">
+            {/* Desktop Forfeit and Keyboard Toggle Options */}
+            <div className="hidden sm:flex items-center gap-4 text-xs font-medium text-brand-ink/50 dark:text-brand-cream/50 pt-1">
               <button
                 type="button"
                 onClick={() => setShowKeyboard(!showKeyboard)}
@@ -217,11 +250,6 @@ export const GameScreen: React.FC = () => {
                 </>
               )}
             </div>
-          </div>
-
-          {/* Mobile-Only Word History (Horizontal Strip at Bottom) */}
-          <div className="lg:hidden w-full bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-2xl p-4 shadow-card">
-            <WordHistory history={gameState.wordHistory} orientation="horizontal" />
           </div>
         </div>
 
@@ -310,6 +338,40 @@ export const GameScreen: React.FC = () => {
           </div>
         </aside>
       </div>
+
+      {/* Mobile Word History Modal Drawer for Match */}
+      <AnimatePresence>
+        {showGameHistory && (
+          <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-brand-ink/65 dark:bg-black/80 backdrop-blur-sm animate-fade-in">
+            <motion.div
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: '100%', opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+              className="w-full max-w-lg max-h-[80vh] bg-brand-white dark:bg-[#1E1D26] border-t-2 sm:border-2 border-border-default dark:border-white/15 rounded-t-3xl sm:rounded-3xl p-5 shadow-popup flex flex-col gap-4 text-brand-ink dark:text-brand-cream"
+            >
+              <div className="flex items-center justify-between border-b pb-2.5 border-border-default dark:border-white/10">
+                <div className="flex items-center gap-2">
+                  <History className="w-5 h-5 text-brand-orange" />
+                  <h3 className="font-display font-bold text-lg">Match Word History</h3>
+                  <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-brand-blue/20 text-brand-blue font-bold">
+                    Round {gameState.round}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setShowGameHistory(false)}
+                  className="p-1 rounded-lg hover:bg-brand-ink/5 dark:hover:bg-white/10"
+                >
+                  <X className="w-5 h-5 text-text-secondary dark:text-brand-cream/60" />
+                </button>
+              </div>
+              <div className="overflow-y-auto max-h-[55vh] pr-1">
+                <WordHistory history={gameState.wordHistory} orientation="vertical" />
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

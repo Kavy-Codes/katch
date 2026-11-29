@@ -114,7 +114,7 @@ export const WordInput: React.FC<WordInputProps> = ({
     <motion.div
       animate={hasError ? { x: [-12, 12, -8, 8, -4, 4, 0] } : { x: 0 }}
       transition={{ duration: 0.35 }}
-      className="w-full max-w-md mx-auto flex flex-col items-center gap-3"
+      className="w-full max-w-md mx-auto flex flex-col items-center gap-1.5 sm:gap-3"
     >
       {/* Hidden real input that captures hardware keyboard without summoning mobile OS keyboard */}
       <input
@@ -134,7 +134,7 @@ export const WordInput: React.FC<WordInputProps> = ({
       {/* Visual Interactive Letter Slots */}
       <div
         onClick={handleSlotClick}
-        className={`w-full flex items-center justify-center gap-2 sm:gap-3 p-3 rounded-2xl bg-white/90 dark:bg-[#1E1D26]/90 border-2 transition-all cursor-text select-none shadow-sm ${
+        className={`w-full flex items-center justify-center gap-1.5 sm:gap-3 p-2 sm:p-3 rounded-2xl bg-white/90 dark:bg-[#1E1D26]/90 border-2 transition-all cursor-text select-none shadow-sm ${
           disabled
             ? 'border-border-default dark:border-white/10 opacity-50 cursor-not-allowed'
             : hasError
@@ -149,9 +149,9 @@ export const WordInput: React.FC<WordInputProps> = ({
           return (
             <div
               key={i}
-              className={`relative flex-1 max-w-[56px] h-14 sm:h-16 rounded-xl flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl uppercase transition-all ${
+              className={`relative flex-1 max-w-[56px] h-12 sm:h-16 rounded-xl flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl uppercase transition-all ${
                 char
-                  ? 'bg-white dark:bg-[#FFFFFF] text-brand-ink border-2 border-brand-ink/15 dark:border-white/30 shadow-[0_4px_0_#C4B5A0] dark:shadow-[0_4px_0_#C4B5A0,0_6px_14px_rgba(0,0,0,0.55)] scale-100'
+                  ? 'bg-white dark:bg-[#FFFFFF] text-brand-ink border-2 border-brand-ink/15 dark:border-white/30 shadow-[0_3px_0_#C4B5A0] sm:shadow-[0_4px_0_#C4B5A0] dark:shadow-[0_3px_0_#C4B5A0,0_6px_14px_rgba(0,0,0,0.55)] scale-100'
                   : isCurrentCaret
                   ? 'bg-brand-cream/80 dark:bg-brand-orange/20 border-2 border-brand-orange shadow-[0_0_12px_rgba(255,97,61,0.25)]'
                   : 'bg-bg-overlay/60 dark:bg-[#1C1B24] border-2 border-dashed border-border-default dark:border-white/15 text-text-disabled shadow-inner'

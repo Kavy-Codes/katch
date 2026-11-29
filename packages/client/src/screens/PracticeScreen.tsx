@@ -37,7 +37,19 @@ import { Card } from '../components/ui/Card.js';
 import { sounds, type TypingSoundProfile } from '../lib/sounds.js';
 
 export const PracticeScreen: React.FC = () => {
-  const { setScreen, setErrorToast } = useGameStore();
+  const {
+    setScreen,
+    setErrorToast,
+    practiceScore,
+    setPracticeScore,
+    practiceBest,
+    setPracticeBest,
+    showPracticeRules,
+    setShowPracticeRules,
+    showPracticeHistory,
+    setShowPracticeHistory,
+  } = useGameStore();
+
   const { typingProfile, setTypingProfile } = useSettingsStore();
   const { recordGameResult } = useAuthStore();
 
@@ -47,7 +59,7 @@ export const PracticeScreen: React.FC = () => {
   const [currentWord, setCurrentWord] = useState('');
   const [history, setHistory] = useState<WordEntry[]>([]);
   const [score, setScore] = useState(0);
-  const [bestScore, setBestScore] = useState(0);
+  const [bestScore, setBestScore] = useState(practiceBest || 0);
   const [turnStartTime, setTurnStartTime] = useState(Date.now());
   const [isGameOver, setIsGameOver] = useState(false);
   const [hasInputError, setHasInputError] = useState(false);
@@ -56,12 +68,34 @@ export const PracticeScreen: React.FC = () => {
 
   // Pre-game briefing: timer does not run until player clicks Start Practice!
   const [isPracticeStarted, setIsPracticeStarted] = useState(false);
-  const [showRulesModal, setShowRulesModal] = useState(true);
+
+  // Track viewport width for responsive timer size and layout
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Show rules modal on first entry — let the KATCH → icon header morph play first
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowPracticeRules(true), 420);
+    return () => window.clearTimeout(timer);
+  }, [setShowPracticeRules]);
 
   // Load personal best on mount
   useEffect(() => {
     const saved = localStorage.getItem('katch_practice_best');
-    if (saved) setBestScore(parseInt(saved, 10));
+    if (saved) {
+      const b = parseInt(saved, 10);
+      setBestScore(b);
+      setPracticeBest(b);
+    }
     prepareNewPractice();
   }, []);
 
@@ -80,6 +114,7 @@ export const PracticeScreen: React.FC = () => {
       },
     ]);
     setScore(0);
+    setPracticeScore(0);
     setTurnStartTime(now);
     setIsGameOver(false);
     setTypedBuffer('');
@@ -88,20 +123,20 @@ export const PracticeScreen: React.FC = () => {
   const handleStartPractice = () => {
     sounds.playValidWord();
     setIsPracticeStarted(true);
-    setShowRulesModal(false);
+    setShowPracticeRules(false);
     setTurnStartTime(Date.now());
   };
 
   const handlePlayAgain = () => {
     prepareNewPractice();
     setIsPracticeStarted(true);
-    setShowRulesModal(false);
+    setShowPracticeRules(false);
     setTurnStartTime(Date.now());
   };
 
   // Timer Countdown Check (Only runs when practice is active and not over)
   useEffect(() => {
-    if (isGameOver || !isPracticeStarted || showRulesModal) return;
+    if (isGameOver || !isPracticeStarted || showPracticeRules) return;
 
     const interval = setInterval(() => {
       const now = Date.now();
@@ -114,7 +149,7 @@ export const PracticeScreen: React.FC = () => {
     }, 250);
 
     return () => clearInterval(interval);
-  }, [turnStartTime, isGameOver, isPracticeStarted, showRulesModal, score, recordGameResult]);
+  }, [turnStartTime, isGameOver, isPracticeStarted, showPracticeRules, score, recordGameResult]);
 
   const handleSubmitWord = (newWord: string) => {
     if (isGameOver || !isPracticeStarted) return;
@@ -169,10 +204,12 @@ export const PracticeScreen: React.FC = () => {
     setHistory((prev) => [...prev, newEntry]);
     const nextScore = score + 1;
     setScore(nextScore);
+    setPracticeScore(nextScore);
     setTypedBuffer('');
 
     if (nextScore > bestScore) {
       setBestScore(nextScore);
+      setPracticeBest(nextScore);
       localStorage.setItem('katch_practice_best', String(nextScore));
     }
 
@@ -208,57 +245,19 @@ export const PracticeScreen: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-[1560px] mx-auto flex flex-col gap-6 py-4 px-4 sm:px-8 xl:px-12 min-h-[calc(100vh-80px)]">
-      {/* Top Header Row */}
-      <div className="w-full flex items-center justify-between">
-        <button
-          onClick={() => setScreen('home')}
-          className="p-2 rounded-xl text-brand-ink/70 dark:text-brand-cream/70 hover:text-brand-ink dark:hover:text-brand-cream hover:bg-brand-ink/5 dark:hover:bg-white/5 transition-colors flex items-center gap-2 font-display font-bold text-sm"
-        >
-          <ArrowLeft className="w-5 h-5" />
-          <span>Exit Practice</span>
-        </button>
-
-        {/* Score & Streak Badges — Clean Border and shadow-sm, NO giant white shelf */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            onClick={() => {
-              sounds.playClick();
-              setShowRulesModal(true);
-            }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border-2 border-border-default dark:border-white/10 hover:border-brand-orange bg-brand-white dark:bg-[#24232B] text-brand-ink/80 dark:text-brand-cream transition-colors shadow-sm"
-            title="How to play"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-brand-orange" />
-            <span className="hidden sm:inline">Rules</span>
-          </button>
-
-          <div className="flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm text-brand-ink dark:text-brand-cream">
-            <Flame className="w-4 h-4 text-brand-lime fill-brand-lime/20" />
-            <span>Chain:</span>
-            <span className="font-mono text-brand-orange text-sm font-extrabold">{score}</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm text-brand-ink/75 dark:text-brand-cream/75">
-            <Trophy className="w-3.5 h-3.5 text-brand-yellow fill-brand-yellow/20" />
-            <span>Best:</span>
-            <span className="font-mono text-brand-ink dark:text-brand-cream font-bold">{bestScore}</span>
-          </div>
-        </div>
-      </div>
-
+    <div className="w-full max-w-[1560px] mx-auto flex flex-col justify-between h-full p-2 sm:p-4 sm:h-auto sm:min-h-[calc(100vh-80px)] sm:gap-6 sm:py-4 sm:px-8 xl:px-12 select-none overflow-hidden sm:overflow-visible">
       {/* Main 3-Column Desktop Layout (Left Rail + Center Arena + Right Intel Wing) */}
-      <div className="w-full flex flex-col lg:flex-row gap-6 xl:gap-8 items-start justify-center">
-        {/* Left Wing: Word Chain History Rail — Wide and Expansive */}
+      <div className="w-full flex-1 flex flex-col lg:flex-row gap-4 xl:gap-8 items-center lg:items-start justify-between sm:justify-center min-h-0">
+        {/* Left Wing: Word Chain History Rail — Wide and Expansive on Desktop */}
         <aside className="hidden lg:flex flex-col w-[380px] xl:w-[420px] shrink-0 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card sticky top-20 min-h-[620px]">
           <WordHistory history={history} orientation="vertical" />
         </aside>
 
-        {/* Center Stage: The Main Arena — Perfectly centered in the viewport */}
-        <div className="w-full max-w-2xl flex-1 flex flex-col items-center">
+        {/* Center Stage: The Main Arena — Vertically centered on mobile, 0 scroll */}
+        <div className="w-full max-w-2xl flex-1 flex flex-col items-center justify-between sm:justify-start min-h-0">
           {!isGameOver ? (
-            <div className="w-full game-surface p-6 sm:p-7 flex flex-col items-center gap-5 shadow-card rounded-3xl">
-              <div className="text-center">
+            <div className="w-full flex-1 flex flex-col items-center justify-between sm:justify-start sm:game-surface sm:p-7 sm:shadow-card sm:rounded-3xl sm:gap-4 min-h-0">
+              <div className="text-center hidden sm:block">
                 <span className="text-[11px] uppercase font-bold tracking-widest text-brand-orange">
                   Solo Practice Arena
                 </span>
@@ -267,39 +266,67 @@ export const PracticeScreen: React.FC = () => {
                 </h2>
               </div>
 
-              {/* Current Word in XL Tiles */}
-              <div className="py-1">
-                <WordDisplay
-                  word={currentWord}
-                  changedIndex={changedIndex}
-                  size="xl"
+              {/* Timer pinned to the top of the arena */}
+              <div className="shrink-0 pt-3 sm:pt-0">
+                <Timer
+                  turnStartTime={turnStartTime}
+                  turnDuration={TURN_DURATION}
+                  isYourTurn={true}
+                  size={isMobile ? 96 : 120}
+                  isPaused={!isPracticeStarted || showPracticeRules}
                 />
               </div>
 
-              {/* Glowing Circular Timer */}
-              <Timer
-                turnStartTime={turnStartTime}
-                turnDuration={TURN_DURATION}
-                isYourTurn={true}
-                size={120}
-                isPaused={!isPracticeStarted || showRulesModal}
-              />
+              {/* Center Board Area: Chain Stats + Current Word + Input */}
+              <div className="w-full flex-1 flex flex-col items-center justify-end sm:justify-center gap-2 sm:gap-4 mb-2 sm:mb-0 sm:my-auto min-h-0">
+                {/* Chain & best live just above the word on mobile */}
+                <div className="flex sm:hidden items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sounds.playClick();
+                      setShowPracticeHistory(true);
+                    }}
+                    aria-label={`Word chain: ${score}`}
+                    className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
+                  >
+                    <Flame className="w-3.5 h-3.5 text-brand-lime fill-brand-lime/20" />
+                    <span className="font-mono text-brand-orange text-xs font-extrabold">{score}</span>
+                  </button>
+                  <div
+                    aria-label={`Personal best: ${bestScore}`}
+                    className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink/80 dark:text-brand-cream/80 shadow-sm"
+                  >
+                    <Trophy className="w-3.5 h-3.5 text-brand-yellow fill-brand-yellow/20" />
+                    <span className="font-mono text-brand-ink dark:text-brand-cream text-xs font-bold">{bestScore}</span>
+                  </div>
+                </div>
 
-              {/* Input Box — Fully Controlled & Synced */}
-              <div className="w-full max-w-md">
-                <WordInput
-                  wordLength={WORD_LENGTH}
-                  disabled={isGameOver || !isPracticeStarted}
-                  value={typedBuffer}
-                  onChange={setTypedBuffer}
-                  onSubmit={handleSubmitWord}
-                  hasError={hasInputError}
-                />
+                {/* Current Word in XL Tiles */}
+                <div className="py-0.5 sm:py-1">
+                  <WordDisplay
+                    word={currentWord}
+                    changedIndex={changedIndex}
+                    size="xl"
+                  />
+                </div>
+
+                {/* Input Box — Fully Controlled & Synced */}
+                <div className="w-full max-w-md px-1 sm:px-0">
+                  <WordInput
+                    wordLength={WORD_LENGTH}
+                    disabled={isGameOver || !isPracticeStarted}
+                    value={typedBuffer}
+                    onChange={setTypedBuffer}
+                    onSubmit={handleSubmitWord}
+                    hasError={hasInputError}
+                  />
+                </div>
               </div>
 
-              {/* On-Screen Keyboard — Fully Wired & Responsive */}
+              {/* On-Screen Keyboard — Docked Flush at Bottom */}
               {showKeyboard && (
-                <div className="w-full pt-1">
+                <div className="w-full shrink-0 pt-1 pb-1 sm:pb-0">
                   <VirtualKeyboard
                     disabled={isGameOver || !isPracticeStarted}
                     onKeyPress={(char) => {
@@ -318,7 +345,7 @@ export const PracticeScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowKeyboard(!showKeyboard)}
-                className="text-xs text-brand-ink/50 dark:text-brand-cream/50 hover:text-brand-ink dark:hover:text-brand-cream font-semibold transition-colors flex items-center gap-1.5 pt-1"
+                className="hidden sm:flex text-xs text-brand-ink/50 dark:text-brand-cream/50 hover:text-brand-ink dark:hover:text-brand-cream font-semibold transition-colors items-center gap-1.5 pt-1"
               >
                 <Keyboard className="w-3.5 h-3.5" />
                 {showKeyboard ? 'Hide On-Screen Keyboard' : 'Show On-Screen Keyboard'}
@@ -348,11 +375,6 @@ export const PracticeScreen: React.FC = () => {
               </div>
             </Card>
           )}
-
-          {/* Mobile-Only Word History (Horizontal Strip at Bottom) */}
-          <div className="lg:hidden w-full bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-2xl p-4 shadow-card">
-            <WordHistory history={history} orientation="horizontal" />
-          </div>
         </div>
 
         {/* Right Wing: Match Intel & Pro Deck on Desktop */}
@@ -445,16 +467,50 @@ export const PracticeScreen: React.FC = () => {
         </aside>
       </div>
 
+      {/* Mobile Word History Modal Drawer */}
+      <AnimatePresence>
+        {showPracticeHistory && (
+          <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-brand-ink/65 dark:bg-black/80 backdrop-blur-sm animate-fade-in">
+            <motion.div
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: '100%', opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+              className="w-full max-w-lg max-h-[80vh] bg-brand-white dark:bg-[#1E1D26] border-t-2 sm:border-2 border-border-default dark:border-white/15 rounded-t-3xl sm:rounded-3xl p-5 shadow-popup flex flex-col gap-4 text-brand-ink dark:text-brand-cream"
+            >
+              <div className="flex items-center justify-between border-b pb-2.5 border-border-default dark:border-white/10">
+                <div className="flex items-center gap-2">
+                  <Flame className="w-5 h-5 text-brand-lime" />
+                  <h3 className="font-display font-bold text-lg">Word Chain History</h3>
+                  <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-brand-orange/20 text-brand-orange font-bold">
+                    {score} words
+                  </span>
+                </div>
+                <button
+                  onClick={() => setShowPracticeHistory(false)}
+                  className="p-1 rounded-lg hover:bg-brand-ink/5 dark:hover:bg-white/10"
+                >
+                  <X className="w-5 h-5 text-text-secondary dark:text-brand-cream/60" />
+                </button>
+              </div>
+              <div className="overflow-y-auto max-h-[55vh] pr-1">
+                <WordHistory history={history} orientation="vertical" />
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       {/* How to Play / Solo Practice Briefing Modal Pop (Timer is paused while open) */}
       <AnimatePresence>
-        {showRulesModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-ink/65 dark:bg-black/80 backdrop-blur-sm animate-fade-in">
+        {showPracticeRules && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-brand-ink/65 dark:bg-black/80 backdrop-blur-sm animate-fade-in">
             <motion.div
               initial={{ scale: 0.92, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.92, opacity: 0, y: 16 }}
               transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-              className="w-full max-w-md bg-brand-white dark:bg-[#1E1D26] border-2 border-border-default dark:border-white/15 rounded-3xl p-6 sm:p-7 shadow-popup flex flex-col gap-5 text-brand-ink dark:text-brand-cream relative"
+              className="w-full max-w-md max-h-[92dvh] overflow-y-auto bg-brand-white dark:bg-[#1E1D26] border-2 border-border-default dark:border-white/15 rounded-3xl p-5 sm:p-7 shadow-popup flex flex-col gap-4 sm:gap-5 text-brand-ink dark:text-brand-cream relative"
             >
               {/* Header */}
               <div className="flex items-center justify-between pb-3 border-b-2 border-border-default dark:border-white/10">
@@ -474,7 +530,7 @@ export const PracticeScreen: React.FC = () => {
                   <button
                     onClick={() => {
                       sounds.playClick();
-                      setShowRulesModal(false);
+                      setShowPracticeRules(false);
                     }}
                     className="p-1.5 rounded-xl hover:bg-brand-ink/5 dark:hover:bg-white/10 transition-colors"
                   >

@@ -52,7 +52,7 @@ export const Timer: React.FC<TimerProps> = ({
     return () => clearInterval(interval);
   }, [turnStartTime, turnDuration, isYourTurn]);
 
-  const strokeWidth = 8;
+  const strokeWidth = size < 90 ? 6 : 8;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const fraction = Math.max(0, Math.min(1, remainingSeconds / turnDuration));
@@ -74,7 +74,7 @@ export const Timer: React.FC<TimerProps> = ({
   const tipY = size / 2 + radius * Math.sin(angleRad);
 
   return (
-    <div className="relative flex flex-col items-center justify-center my-1 select-none">
+    <div className="relative flex flex-col items-center justify-center my-0.5 sm:my-1 select-none">
       <motion.div
         animate={isCritical ? { scale: [1, 1.07, 1] } : { scale: 1 }}
         transition={{ repeat: isCritical ? Infinity : 0, duration: 0.55 }}
@@ -92,7 +92,8 @@ export const Timer: React.FC<TimerProps> = ({
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            stroke="#EADDC9"
+            stroke="currentColor"
+            className="text-[#EADDC9] dark:text-white/10"
             strokeWidth={strokeWidth}
             fill="transparent"
           />
@@ -134,10 +135,10 @@ export const Timer: React.FC<TimerProps> = ({
               initial={{ scale: 1.25, opacity: 0.8 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 500, damping: 20 }}
-              className="text-4xl font-extrabold tracking-tight text-brand-ink"
+              className={`${size < 90 ? 'text-2xl' : 'text-4xl'} font-extrabold tracking-tight text-brand-ink dark:text-brand-cream`}
             >
               <span style={{ color }}>{remainingSeconds}</span>
-              <span className="text-base font-semibold text-text-tertiary">s</span>
+              <span className={`${size < 90 ? 'text-[11px]' : 'text-base'} font-semibold text-text-tertiary ml-0.5`}>s</span>
             </motion.span>
           </AnimatePresence>
         </div>

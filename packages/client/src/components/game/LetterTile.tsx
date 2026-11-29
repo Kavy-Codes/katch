@@ -112,9 +112,9 @@ export const LetterTile: React.FC<LetterTileProps> = ({
 
   const sizeClasses = {
     sm: 'w-7 h-9 text-sm font-extrabold rounded-lg',
-    md: 'w-12 h-12 sm:w-14 sm:h-14 text-2xl font-black rounded-xl aspect-square',
-    lg: 'w-16 h-20 sm:w-20 sm:h-24 text-3xl sm:text-4xl font-extrabold rounded-2xl',
-    xl: 'w-20 h-24 sm:w-24 sm:h-28 text-4xl sm:text-5xl font-extrabold rounded-3xl',
+    md: 'w-11 h-11 sm:w-14 sm:h-14 text-xl sm:text-2xl font-black rounded-xl aspect-square',
+    lg: 'w-14 h-[72px] sm:w-20 sm:h-24 text-2xl sm:text-3xl font-extrabold rounded-xl sm:rounded-2xl',
+    xl: 'w-16 h-20 sm:w-20 sm:h-24 md:w-24 md:h-28 text-3xl sm:text-4xl md:text-5xl font-extrabold rounded-xl sm:rounded-2xl',
   }[size];
 
   const stateClasses = isChanged

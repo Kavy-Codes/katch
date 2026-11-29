@@ -8,28 +8,16 @@ import React from 'react';
 import { Play, PlusCircle, LogIn } from 'lucide-react';
 import { useGameStore } from '../stores/gameStore.js';
 import { Button } from '../components/ui/Button.js';
-import { LetterTile } from '../components/game/LetterTile.js';
+import { KatchMark } from '../components/layout/KatchMark.js';
 
 export const HomeScreen: React.FC = () => {
   const { setScreen } = useGameStore();
 
-  const titleLetters = ['K', 'A', 'T', 'C', 'H'];
-
   return (
-    <div className="w-full max-w-xl mx-auto flex flex-col items-center gap-7 py-8 sm:py-12 px-4 text-center">
+    <div className="w-full max-w-xl mx-auto min-h-full flex flex-col items-center justify-center gap-6 sm:gap-7 py-6 sm:py-12 px-3 sm:px-4 text-center">
 
-      {/* Title Hero using Big Pure White & Electric Orange Tiles */}
-      <div className="flex items-center justify-center gap-2.5 sm:gap-3.5">
-        {titleLetters.map((char, i) => (
-          <LetterTile
-            key={i}
-            letter={char}
-            size="xl"
-            index={i}
-            isChanged={i === 2} // Electric Orange highlight on 'T'
-          />
-        ))}
-      </div>
+      {/* Title Hero — this big mark becomes the small header logo when you navigate */}
+      <KatchMark variant="big" layoutId="katch-mark" className="max-w-full" />
 
       {/* Punchy Tagline */}
       <div className="flex flex-col gap-2 max-w-md">
