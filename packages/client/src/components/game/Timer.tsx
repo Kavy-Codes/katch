@@ -68,7 +68,7 @@ export const Timer: React.FC<TimerProps> = ({
     : '#FF613D'; // Electric Orange default
 
   // Calculate tip angle for glowing comet head
-  const angle = (1 - fraction) * 360 - 90;
+  const angle = fraction * 360 - 90;
   const angleRad = (angle * Math.PI) / 180;
   const tipX = size / 2 + radius * Math.cos(angleRad);
   const tipY = size / 2 + radius * Math.sin(angleRad);
