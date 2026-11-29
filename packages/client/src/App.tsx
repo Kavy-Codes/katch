@@ -7,6 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { useGameStore } from './stores/gameStore.js';
 import { useSettingsStore } from './stores/settingsStore.js';
+import { useReactionStore } from './stores/reactionStore.js';
 import { getTransport, getSavedSession } from './lib/transport.js';
 import { Header } from './components/layout/Header.js';
 import { SettingsModal } from './components/layout/SettingsModal.js';
@@ -126,6 +127,17 @@ export const App: React.FC = () => {
       }
     });
 
+    // 10. Quick animated reactions from the other player
+    transport.on('game:reaction', (data) => {
+      const codepoint = String(data?.emoji ?? '');
+      if (!codepoint) return;
+      useReactionStore.getState().push(
+        codepoint,
+        String(data?.playerName ?? 'Player'),
+        data?.playerId === useGameStore.getState().playerId
+      );
+    });
+
     // Attempt reconnection if saved session exists
     const saved = getSavedSession();
     if (saved) {
@@ -142,6 +154,7 @@ export const App: React.FC = () => {
       transport.off('game:over');
       transport.off('room:error');
       transport.off('state:sync');
+      transport.off('game:reaction');
     };
   }, [updateGameState, setCountdown, setMatchStats, setErrorToast, setRoomJoined]);
 

@@ -327,6 +327,16 @@ export class RoomDO extends DurableObject<Env> {
         return;
       }
 
+      case 'game:reaction': {
+        this.broadcast('game:reaction', {
+          playerId: attachment.playerId,
+          playerName: session.playerName,
+          emoji: String(msg.payload?.emoji ?? ''),
+        });
+        ack(true);
+        return;
+      }
+
       default:
         ack(false, { error: 'UNKNOWN_EVENT' });
     }

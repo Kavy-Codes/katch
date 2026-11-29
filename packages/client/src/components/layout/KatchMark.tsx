@@ -1,73 +1,60 @@
 // ============================================================================
 // Katch Client — KatchMark
-// One brand mark with two forms: the big hero tiles and the compact header logo.
-// Sharing a layoutId lets the hero KATCH fly up and shrink into the header.
+// One brand mark with two forms: big hero tiles and compact header tiles.
+// Each letter shares a layoutId across the two forms, so the hero flies up
+// into the header cleanly — no overlapping glyphs during the crossfade.
 // ============================================================================
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { LetterTile } from '../game/LetterTile.js';
 
 const letters = ['K', 'A', 'T', 'C', 'H'];
 
 export interface KatchMarkProps {
   variant: 'big' | 'small';
-  layoutId?: string;
   className?: string;
 }
 
-export const KatchMark: React.FC<KatchMarkProps> = ({ variant, layoutId, className = '' }) => {
+export const KatchMark: React.FC<KatchMarkProps> = ({ variant, className = '' }) => {
   const big = variant === 'big';
 
   return (
-    <motion.div
-      layoutId={layoutId}
+    <div
       data-katch-mark={variant}
-      transition={{ layout: { type: 'spring', stiffness: 340, damping: 30, mass: 0.85 } }}
-      className={`relative flex items-center ${className}`}
+      className={`relative flex items-center ${big ? 'gap-1.5 sm:gap-3' : 'gap-0.5 sm:gap-1'} ${className}`}
     >
-      {/* Big tactile tiles — visible only in the hero */}
-      <motion.div
-        aria-hidden={!big}
-        initial={false}
-        animate={{ opacity: big ? 1 : 0, scale: big ? 1 : 0.86 }}
-        transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
-        className={`flex items-center gap-1.5 sm:gap-3 ${big ? '' : 'pointer-events-none absolute inset-0'}`}
-      >
-        {letters.map((char, i) => (
-          <LetterTile
+      {letters.map((char, i) => {
+        const highlighted = i === 2;
+        return (
+          <motion.div
             key={i}
-            letter={char}
-            size="xl"
-            index={i}
-            isChanged={i === 2}
-          />
-        ))}
-      </motion.div>
-
-      {/* Compact 3D tiles — same visual language as the hero mark */}
-      <motion.div
-        aria-hidden={big}
-        initial={false}
-        animate={{ opacity: big ? 0 : 1, scale: big ? 1.12 : 1 }}
-        transition={{ duration: 0.22, delay: big ? 0 : 0.06 }}
-        className={`flex items-center gap-0.5 sm:gap-1 ${big ? 'pointer-events-none absolute inset-0' : ''}`}
-      >
-        {letters.map((char, i) => (
-          <div
-            key={i}
-            className={`w-[18px] h-[24px] sm:w-7 sm:h-9 rounded-[6px] sm:rounded-lg flex items-center justify-center font-display font-black text-[10px] sm:text-sm border ${
-              i === 2
-                ? 'bg-brand-orange text-white border-brand-orange shadow-[0_2px_0_#BF3716]'
-                : 'bg-white text-brand-ink border-brand-ink/10 shadow-[0_2px_0_#E5D5C0] dark:bg-[#24232B] dark:text-brand-cream dark:border-white/10 dark:shadow-[0_2px_0_#121117]'
+            layoutId={`katch-letter-${i}`}
+            transition={{ layout: { type: 'spring', stiffness: 340, damping: 30, mass: 0.85 } }}
+            className={`relative inline-flex flex-col items-center justify-center font-display uppercase font-extrabold tracking-wider ${
+              big
+                ? `w-16 h-20 sm:w-20 sm:h-24 md:w-24 md:h-28 text-3xl sm:text-4xl md:text-5xl rounded-xl sm:rounded-2xl ${
+                    highlighted ? 'orange-tile-changed' : 'white-tile-surface'
+                  }`
+                : `w-[18px] h-[24px] sm:w-7 sm:h-9 rounded-[6px] sm:rounded-lg text-[10px] sm:text-sm border-2 ${
+                    highlighted
+                      ? 'bg-brand-orange text-white border-brand-orange shadow-[0_2px_0_#BF3716]'
+                      : 'bg-white text-brand-ink border-brand-ink/10 shadow-[0_2px_0_#E5D5C0] dark:bg-[#24232B] dark:text-brand-cream dark:border-white/10 dark:shadow-[0_2px_0_#121117]'
+                  }`
             }`}
           >
             {char}
-          </div>
-        ))}
-      </motion.div>
+            {big && (
+              <span
+                className={`w-3/5 h-[2.5px] rounded-full mt-0.5 ${
+                  highlighted ? 'bg-white/40' : 'bg-brand-ink/10 dark:bg-white/10'
+                }`}
+              />
+            )}
+          </motion.div>
+        );
+      })}
 
-      {/* Arrival burst: glow ring + orbiting sparks */}
+      {/* Arrival burst — only mounted with the compact header mark */}
       {!big && (
         <div className="pointer-events-none absolute inset-0 -z-10">
           <motion.div
@@ -92,6 +79,6 @@ export const KatchMark: React.FC<KatchMarkProps> = ({ variant, layoutId, classNa
           ))}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 };

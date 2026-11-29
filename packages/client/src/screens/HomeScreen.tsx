@@ -17,7 +17,7 @@ export const HomeScreen: React.FC = () => {
     <div className="w-full max-w-xl mx-auto min-h-full flex flex-col items-center justify-center gap-6 sm:gap-7 py-6 sm:py-12 px-3 sm:px-4 text-center">
 
       {/* Title Hero — this big mark becomes the small header logo when you navigate */}
-      <KatchMark variant="big" layoutId="katch-mark" className="max-w-full" />
+      <KatchMark variant="big" className="max-w-full" />
 
       {/* Punchy Tagline */}
       <h1 className="font-display font-black text-2xl sm:text-4xl tracking-tight text-brand-ink dark:text-brand-cream">

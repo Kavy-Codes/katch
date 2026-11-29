@@ -166,6 +166,19 @@ export function registerSocketHandlers(
     gameController.handleForfeit(room, session.playerId);
   });
 
+  // 7b. Quick animated reaction
+  socket.on('game:reaction', ({ emoji }: { emoji: string }) => {
+    const session = roomManager.getSessionBySocket(socket.id);
+    if (!session) return;
+    const room = roomManager.getRoomByCode(session.roomCode);
+    if (!room) return;
+    io.to(room.code).emit('game:reaction', {
+      playerId: session.playerId,
+      playerName: session.playerName,
+      emoji: String(emoji ?? ''),
+    });
+  });
+
   // 8. Rematch
   socket.on('game:rematch', () => {
     const session = roomManager.getSessionBySocket(socket.id);

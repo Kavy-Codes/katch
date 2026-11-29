@@ -8,6 +8,7 @@ import { Flag, Keyboard, Volume2, Shield, Swords, Command, History, X, Flame } f
 import { motion, AnimatePresence } from 'framer-motion';
 import { useGameStore } from '../stores/gameStore.js';
 import { useSettingsStore } from '../stores/settingsStore.js';
+import { useReactionStore } from '../stores/reactionStore.js';
 import { getTransport } from '../lib/transport.js';
 import { WordDisplay } from '../components/game/WordDisplay.js';
 import { Timer } from '../components/game/Timer.js';
@@ -17,8 +18,16 @@ import { WordInput } from '../components/game/WordInput.js';
 import { VirtualKeyboard } from '../components/game/VirtualKeyboard.js';
 import { sounds, type TypingSoundProfile } from '../lib/sounds.js';
 
+const QUICK_REACTIONS = [
+  { codepoint: '1f525', emoji: '🔥', label: 'Fire' },
+  { codepoint: '1f44f', emoji: '👏', label: 'Clap' },
+  { codepoint: '1f3c6', emoji: '🏆', label: 'Trophy' },
+  { codepoint: '2764', emoji: '❤️', label: 'Heart' },
+];
+
 export const GameScreen: React.FC = () => {
   const { gameState, playerId, setErrorToast, showGameHistory, setShowGameHistory } = useGameStore();
+  const reactions = useReactionStore((s) => s.items);
   const { typingProfile, setTypingProfile } = useSettingsStore();
   const [hasInputError, setHasInputError] = useState(false);
   const [showKeyboard, setShowKeyboard] = useState(true);
@@ -123,6 +132,28 @@ export const GameScreen: React.FC = () => {
             isSelf={false}
           />
         )}
+      </div>
+
+      {/* Quick reactions — animated emoji sent to the other player */}
+      <div className="w-full max-w-4xl mx-auto flex items-center justify-center gap-2 shrink-0 pb-1">
+        <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-widest text-text-tertiary mr-1">
+          React
+        </span>
+        {QUICK_REACTIONS.map((r) => (
+          <button
+            key={r.codepoint}
+            type="button"
+            aria-label={`React with ${r.label}`}
+            title={r.label}
+            onClick={() => {
+              sounds.playClick();
+              getTransport().emit('game:reaction', { emoji: r.codepoint });
+            }}
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 hover:border-brand-orange hover:scale-110 active:scale-95 transition-all shadow-sm"
+          >
+            {r.emoji}
+          </button>
+        ))}
       </div>
 
       {/* Main 3-Column Desktop Layout (Left Rail + Center Arena + Right Intel Wing) */}
@@ -373,6 +404,31 @@ export const GameScreen: React.FC = () => {
           </div>
         )}
       </AnimatePresence>
+
+      {/* Floating animated Noto emoji reactions */}
+      <div className="pointer-events-none fixed inset-x-0 top-28 z-40 flex flex-wrap items-center justify-center gap-3 px-6">
+        <AnimatePresence>
+          {reactions.map((reaction) => (
+            <motion.div
+              key={reaction.id}
+              initial={{ opacity: 0, scale: 0.35, y: 28, rotate: -14 }}
+              animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+              exit={{ opacity: 0, scale: 1.5, y: -70, rotate: 12 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+              className="relative flex flex-col items-center"
+            >
+              <img
+                src={`https://fonts.gstatic.com/s/e/notoemoji/latest/${reaction.codepoint}/512.gif`}
+                alt=""
+                className="w-12 h-12 object-contain drop-shadow-[0_8px_12px_rgba(36,35,43,0.25)]"
+              />
+              <span className="mt-0.5 text-[10px] font-bold text-brand-ink/60 dark:text-brand-cream/60">
+                {reaction.playerName}
+              </span>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
     </div>
   );
 };

@@ -237,11 +237,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings, onOpenRules }) =
             >
               {/* The hero KATCH lands here — dead center, where the account sat on Home */}
               <div className="absolute left-1/2 -translate-x-1/2">
-                <KatchMark
-                  variant="small"
-                  layoutId="katch-mark"
-                  className="hidden min-[360px]:flex"
-                />
+                <KatchMark variant="small" className="hidden min-[360px]:flex" />
               </div>
 
               <div className="flex items-center gap-2">
