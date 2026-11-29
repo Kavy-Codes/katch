@@ -31,6 +31,8 @@ export const ALL_VFX_STYLES: SingleVFXStyle[] = [
   'drop',
 ];
 
+export type ThemeMode = 'light' | 'dark' | 'oled';
+
 interface SettingsState {
   playerName: string;
   isMuted: boolean;
@@ -38,7 +40,7 @@ interface SettingsState {
   reducedMotion: boolean;
   vfxStyle: VFXStyleOption;
   rotationIndex: number;
-  theme: 'light' | 'dark';
+  theme: ThemeMode;
   typingProfile: TypingSoundProfile;
   setPlayerName: (name: string) => void;
   setVfxStyle: (style: VFXStyleOption) => void;
@@ -46,7 +48,7 @@ interface SettingsState {
   toggleMute: () => void;
   setVolume: (vol: number) => void;
   setReducedMotion: (reduced: boolean) => void;
-  setTheme: (theme: 'light' | 'dark') => void;
+  setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
   setTypingProfile: (profile: TypingSoundProfile) => void;
 }
@@ -58,15 +60,16 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
   const initialMotion = localStorage.getItem('katch_reduced_motion') === 'true';
   const savedVfx = localStorage.getItem('katch_vfx_style') as VFXStyleOption;
   const initialVfx = savedVfx || 'rotate'; // Default to auto-rotation!
-  const savedTheme = (localStorage.getItem('katch_theme') as 'light' | 'dark') || 'light';
+  const savedTheme = (localStorage.getItem('katch_theme') as ThemeMode) || 'light';
   const savedTyping = (localStorage.getItem('katch_typing_profile') as TypingSoundProfile) || 'thocky';
 
   // Apply initial theme to document root
   if (typeof document !== 'undefined') {
+    document.documentElement.classList.remove('dark', 'oled');
     if (savedTheme === 'dark') {
       document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    } else if (savedTheme === 'oled') {
+      document.documentElement.classList.add('dark', 'oled');
     }
   }
 
@@ -85,20 +88,23 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
       set({ typingProfile: profile });
     },
 
-    setTheme: (theme: 'light' | 'dark') => {
+    setTheme: (theme: ThemeMode) => {
       localStorage.setItem('katch_theme', theme);
       if (typeof document !== 'undefined') {
+        document.documentElement.classList.remove('dark', 'oled');
         if (theme === 'dark') {
           document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
+        } else if (theme === 'oled') {
+          document.documentElement.classList.add('dark', 'oled');
         }
       }
       set({ theme });
     },
 
     toggleTheme: () => {
-      const next = get().theme === 'dark' ? 'light' : 'dark';
+      const current = get().theme;
+      // Cycle: light -> dark -> oled -> light
+      const next: ThemeMode = current === 'light' ? 'dark' : current === 'dark' ? 'oled' : 'light';
       get().setTheme(next);
     },
 

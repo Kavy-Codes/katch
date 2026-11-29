@@ -23,6 +23,7 @@ import {
   ArrowDownCircle,
   Sun,
   Moon,
+  Contrast,
   Keyboard,
 } from 'lucide-react';
 import { useSettingsStore, type VFXStyleOption, type SingleVFXStyle } from '../../stores/settingsStore.js';
@@ -251,6 +252,51 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 <div ref={previewTileRef}>
                   <LetterTile letter={previewLetter} isChanged={true} size="md" />
                 </div>
+              </div>
+            </div>
+
+            {/* Theme Selector (Light, Dark, OLED Black) */}
+            <div className="flex flex-col gap-2 border-t-2 border-border-default dark:border-white/10 pt-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-sm font-bold text-brand-ink dark:text-brand-cream">
+                  <Contrast className="w-4 h-4 text-brand-orange" />
+                  <span>Color Theme</span>
+                </div>
+                <span className="text-[11px] text-text-secondary dark:text-brand-cream/60 capitalize font-mono font-bold">
+                  {theme === 'oled' ? 'OLED Pitch Black' : `${theme} mode`}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { id: 'light' as const, label: 'Light', desc: 'Warm Cream', icon: Sun, color: 'text-brand-orange' },
+                  { id: 'dark' as const, label: 'Dark', desc: 'Charcoal', icon: Moon, color: 'text-brand-blue' },
+                  { id: 'oled' as const, label: 'OLED', desc: '#000000 Black', icon: Contrast, color: 'text-brand-orange' },
+                ].map((t) => {
+                  const isSelected = theme === t.id;
+                  const Icon = t.icon;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => {
+                        sounds.playClick();
+                        setTheme(t.id);
+                      }}
+                      className={`py-2 px-2.5 rounded-xl border-2 text-xs font-bold flex flex-col items-center gap-1 transition-all ${
+                        isSelected
+                          ? 'bg-brand-orange text-white border-brand-orange shadow-[0_3px_0_#BF3716]'
+                          : 'bg-white dark:bg-[#1E1D26] border-border-default dark:border-white/10 text-brand-ink dark:text-brand-cream/80 hover:border-brand-ink/30 hover:bg-brand-cream/30 dark:hover:bg-white/5'
+                      }`}
+                    >
+                      <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : t.color}`} />
+                      <span>{t.label}</span>
+                      <span className={`text-[10px] ${isSelected ? 'text-white/80' : 'text-text-secondary dark:text-brand-cream/50'}`}>
+                        {t.desc}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

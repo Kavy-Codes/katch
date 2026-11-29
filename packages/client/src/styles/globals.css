@@ -59,6 +59,16 @@ body {
   background: #B8A58C;
 }
 
+.dark ::-webkit-scrollbar-track {
+  background: #1C1B24;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #3B3947;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #FF613D;
+}
+
 /* Tactile Pure White Tile Surface */
 .stone-tile-surface,
 .white-tile-surface {
@@ -213,3 +223,69 @@ html.dark ::-webkit-scrollbar-thumb {
 html.dark ::-webkit-scrollbar-thumb:hover {
   background: #504D60;
 }
+
+/* ============================================================================
+   OLED Black Mode (#000000 True Pitch Black)
+   ============================================================================ */
+html.oled body {
+  background-color: #000000 !important;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  color: #F5F3F8 !important;
+}
+
+html.oled .game-surface,
+html.oled aside,
+html.oled .bg-brand-white,
+html.oled .bg-white {
+  background-color: #09080E !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.98) !important;
+}
+
+html.oled header {
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.oled .stone-tile-surface,
+html.oled .white-tile-surface {
+  background: #FFFFFF !important;
+  border: 2px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 
+    0 6px 0 #9A8A7A,
+    0 9px 0 #000000,
+    0 18px 36px rgba(0, 0, 0, 1) !important;
+  color: #121117 !important;
+}
+
+html.oled .stone-tile-surface:hover,
+html.oled .white-tile-surface:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 0 #9A8A7A,
+    0 11px 0 #000000,
+    0 22px 42px rgba(0, 0, 0, 1) !important;
+}
+
+html.oled .stone-tile-changed,
+html.oled .orange-tile-changed {
+  background: #FF613D !important;
+  border: 2px solid #FF8164 !important;
+  box-shadow: 
+    0 6px 0 #9E2608,
+    0 9px 0 #000000,
+    0 16px 32px rgba(255, 97, 61, 0.55) !important;
+  color: #FFFFFF !important;
+}
+
+html.oled ::-webkit-scrollbar-track {
+  background: #000000 !important;
+}
+html.oled ::-webkit-scrollbar-thumb {
+  background: #25242C !important;
+}
+html.oled ::-webkit-scrollbar-thumb:hover {
+  background: #FF613D !important;
+}
+

@@ -106,12 +106,19 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
       {/* Vertical Timeline Ladder (Visible on desktop if responsive, or always if vertical) */}
       {showVertical && (
         <div
-          ref={verticalRef}
-          className={`flex-col gap-3 overflow-y-auto max-h-[500px] pr-2 py-1 scroll-smooth ${
+          className={`flex-col gap-3 ${
             orientation === 'responsive' ? 'hidden lg:flex' : 'flex'
           }`}
         >
-          <div className="relative pl-6 space-y-3 before:absolute before:top-2 before:bottom-3 before:left-2.5 before:w-0.5 before:bg-brand-ink/15 dark:before:bg-white/15">
+          {/* Scrollable Timeline List Container with custom scrollbar */}
+          <div
+            ref={verticalRef}
+            className="overflow-y-auto max-h-[380px] xl:max-h-[420px] pr-2.5 py-1 scroll-smooth space-y-3 relative"
+            style={{ scrollbarWidth: 'thin' }}
+          >
+            {/* Continuous Vertical Guide Spine Line — Runs all the way down */}
+            <div className="absolute left-[13px] top-3 bottom-6 w-0.5 bg-gradient-to-b from-brand-orange via-brand-orange/60 to-brand-ink/20 dark:to-white/20 rounded-full" />
+
             {history.map((entry, index) => {
               const isOrigin = entry.playerId === 'SYSTEM';
               const isLatest = index === history.length - 1;
@@ -120,44 +127,48 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
                 <div key={`vert-${index}-${entry.word}`} className="relative flex items-center gap-3">
                   {/* Timeline Node Marker */}
                   <div
-                    className={`absolute -left-6 w-5 h-5 rounded-full flex items-center justify-center font-mono text-[10px] font-bold border-2 transition-all ${
+                    className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black border-2 transition-all shrink-0 ${
                       isLatest
-                        ? 'bg-brand-orange text-white border-brand-orange shadow-[0_0_10px_rgba(255,97,61,0.5)] scale-110'
-                        : 'bg-brand-white dark:bg-[#24232B] text-brand-ink/60 dark:text-brand-cream/60 border-brand-ink/20 dark:border-white/20'
+                        ? 'bg-brand-orange text-white border-brand-orange shadow-[0_0_12px_rgba(255,97,61,0.6)] ring-2 ring-brand-orange/30 scale-105'
+                        : 'bg-brand-white dark:bg-[#24232B] text-brand-ink/70 dark:text-brand-cream/70 border-brand-ink/20 dark:border-white/20'
                     }`}
                   >
                     {index + 1}
                   </div>
 
-                  {/* Tile Row Card */}
+                  {/* Tile Row Card — Generous room, no text clipping */}
                   <div
-                    className={`flex-1 flex items-center justify-between p-2 rounded-xl border-2 transition-all ${
+                    className={`flex-1 flex items-center justify-between px-3 py-2 sm:py-2.5 rounded-xl border-2 transition-all min-w-0 ${
                       isLatest
-                        ? 'bg-brand-white dark:bg-[#2A2833] border-brand-orange shadow-sm ring-1 ring-brand-orange/30'
-                        : 'bg-brand-cream/50 dark:bg-[#22202A] border-brand-ink/10 dark:border-white/10'
+                        ? 'bg-brand-white dark:bg-[#2A2833] border-brand-orange shadow-md ring-1 ring-brand-orange/30'
+                        : 'bg-brand-cream/50 dark:bg-[#22202A] border-brand-ink/10 dark:border-white/10 hover:border-brand-ink/20'
                     }`}
                   >
-                    {/* Square Letter Tiles */}
-                    <div className="flex gap-1.5">
+                    {/* Letter Tiles in Tray */}
+                    <div className="flex gap-1.5 shrink-0">
                       {entry.word.split('').map((char, charIdx) => (
-                        <LetterTile
+                        <div
                           key={charIdx}
-                          letter={char}
-                          isChanged={charIdx === entry.changedIndex}
-                          size="sm"
-                        />
+                          className={`w-7.5 h-8.5 sm:w-8 sm:h-9 rounded-lg flex items-center justify-center font-display font-black text-sm select-none border transition-all ${
+                            charIdx === entry.changedIndex
+                              ? 'bg-brand-orange text-white border-brand-orange shadow-[0_2.5px_0_#BF3716]'
+                              : 'bg-white dark:bg-[#2C2A37] text-brand-ink dark:text-brand-cream border-brand-ink/15 dark:border-white/15 shadow-[0_2.5px_0_#C4B5A0] dark:shadow-[0_2.5px_0_#15141D]'
+                          }`}
+                        >
+                          {char}
+                        </div>
                       ))}
                     </div>
 
-                    {/* Metadata & Player pill */}
-                    <div className="flex items-center gap-2 pl-2">
+                    {/* Metadata & Player pill — Guaranteed no clipping */}
+                    <div className="flex items-center gap-1.5 shrink-0 pl-2">
                       {isLatest && (
-                        <span className="flex items-center gap-1 text-[10px] font-bold text-brand-orange uppercase">
+                        <span className="flex items-center gap-1 text-[10px] font-extrabold text-brand-orange uppercase whitespace-nowrap px-1.5 py-0.5 rounded bg-brand-orange/10">
                           <Sparkles className="w-3 h-3" />
                           Now
                         </span>
                       )}
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-ink/5 dark:bg-white/5 text-brand-ink/70 dark:text-brand-cream/70">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-ink/5 dark:bg-white/10 text-brand-ink/80 dark:text-brand-cream/80 whitespace-nowrap">
                         {isOrigin ? 'Origin' : entry.playerName}
                       </span>
                     </div>
@@ -165,7 +176,29 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
                 </div>
               );
             })}
+
+            {/* Anticipated Next Move Slot & Extended Spine */}
+            <div className="relative flex items-center gap-3 pt-1 opacity-70">
+              <div className="relative z-10 w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black border-2 border-dashed border-brand-orange/50 text-brand-orange bg-brand-orange/10 shrink-0">
+                {history.length + 1}
+              </div>
+              <div className="flex-1 flex items-center justify-between px-3 py-2 rounded-xl border-2 border-dashed border-brand-orange/30 dark:border-brand-orange/30 bg-brand-orange/5">
+                <span className="text-xs font-mono font-bold tracking-widest text-brand-orange/70">
+                  ● ● ● ●
+                </span>
+                <span className="text-[10px] font-bold text-brand-orange uppercase tracking-wide">
+                  Next Link
+                </span>
+              </div>
+            </div>
           </div>
+
+          {/* Scroll Cue hint when chain has 4+ words */}
+          {history.length >= 4 && (
+            <div className="text-[10px] font-semibold text-brand-ink/40 dark:text-brand-cream/40 text-center -mt-1 select-none">
+              ↕ Scroll to view full chain history
+            </div>
+          )}
 
           {/* Chain Milestones Tracker */}
           <div className="mt-3 pt-3 border-t-2 border-brand-ink/5 dark:border-white/10 flex flex-col gap-2">

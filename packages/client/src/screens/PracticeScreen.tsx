@@ -208,7 +208,7 @@ export const PracticeScreen: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto flex flex-col gap-6 py-4 px-3 sm:px-6 min-h-[calc(100vh-80px)]">
+    <div className="w-full max-w-[1560px] mx-auto flex flex-col gap-6 py-4 px-4 sm:px-8 xl:px-12 min-h-[calc(100vh-80px)]">
       {/* Top Header Row */}
       <div className="w-full flex items-center justify-between">
         <button
@@ -248,16 +248,16 @@ export const PracticeScreen: React.FC = () => {
       </div>
 
       {/* Main 3-Column Desktop Layout (Left Rail + Center Arena + Right Intel Wing) */}
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Wing: Word Chain History Rail */}
-        <aside className="hidden lg:block lg:col-span-3 xl:col-span-3 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-2xl p-4 shadow-card sticky top-20">
+      <div className="w-full flex flex-col lg:flex-row gap-6 xl:gap-8 items-start justify-center">
+        {/* Left Wing: Word Chain History Rail — Wide and Expansive */}
+        <aside className="hidden lg:flex flex-col w-[380px] xl:w-[420px] shrink-0 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card sticky top-20 min-h-[620px]">
           <WordHistory history={history} orientation="vertical" />
         </aside>
 
-        {/* Center Stage: The Main Arena */}
-        <div className="w-full lg:col-span-6 xl:col-span-6 flex flex-col items-center gap-5">
+        {/* Center Stage: The Main Arena — Perfectly centered in the viewport */}
+        <div className="w-full max-w-2xl flex-1 flex flex-col items-center">
           {!isGameOver ? (
-            <div className="w-full game-surface p-5 sm:p-6 flex flex-col items-center gap-4 shadow-card">
+            <div className="w-full game-surface p-6 sm:p-7 flex flex-col items-center gap-5 shadow-card rounded-3xl">
               <div className="text-center">
                 <span className="text-[11px] uppercase font-bold tracking-widest text-brand-orange">
                   Solo Practice Arena
@@ -356,9 +356,9 @@ export const PracticeScreen: React.FC = () => {
         </div>
 
         {/* Right Wing: Match Intel & Pro Deck on Desktop */}
-        <aside className="hidden lg:flex lg:col-span-3 xl:col-span-3 flex-col gap-4 sticky top-20">
+        <aside className="hidden xl:flex xl:col-span-3 flex-col gap-4 sticky top-20">
           {/* Card 1: Match Intel & Performance */}
-          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-2xl p-4 shadow-card flex flex-col gap-3">
+          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card flex flex-col gap-3">
             <div className="flex items-center justify-between border-b-2 border-brand-ink/5 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-brand-orange" />
@@ -388,7 +388,7 @@ export const PracticeScreen: React.FC = () => {
           </div>
 
           {/* Card 2: Typing Soundswitch */}
-          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-2xl p-4 shadow-card flex flex-col gap-3">
+          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card flex flex-col gap-3">
             <div className="flex items-center justify-between border-b-2 border-brand-ink/5 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
                 <Volume2 className="w-4 h-4 text-brand-blue" />
@@ -419,7 +419,7 @@ export const PracticeScreen: React.FC = () => {
           </div>
 
           {/* Card 3: Keyboard Controls & Tips */}
-          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-2xl p-4 shadow-card flex flex-col gap-2.5">
+          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card flex flex-col gap-2.5">
             <div className="flex items-center gap-2 border-b-2 border-brand-ink/5 dark:border-white/5 pb-2">
               <Command className="w-4 h-4 text-brand-yellow" />
               <span className="font-display font-extrabold text-xs uppercase tracking-wider text-brand-ink/80 dark:text-brand-cream/80">

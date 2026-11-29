@@ -4,7 +4,7 @@
 // ============================================================================
 
 import React from 'react';
-import { Volume2, VolumeX, Settings, LogOut, Sun, Moon, User } from 'lucide-react';
+import { Volume2, VolumeX, Settings, LogOut, Sun, Moon, Contrast, User } from 'lucide-react';
 import { useGameStore } from '../../stores/gameStore.js';
 import { useSettingsStore } from '../../stores/settingsStore.js';
 import { useAuthStore } from '../../stores/authStore.js';
@@ -29,7 +29,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings }) => {
   };
 
   return (
-    <header className="w-full max-w-4xl mx-auto flex items-center justify-between px-4 py-4 sm:py-5 border-b border-border-default dark:border-white/10">
+    <header className="w-full max-w-[1560px] mx-auto flex items-center justify-between px-4 sm:px-8 xl:px-12 py-4 sm:py-5 border-b border-border-default dark:border-white/10">
       {/* Brand Logo: The tactile orange tile IS the 'K' in KATCH */}
       <button
         onClick={handleLogoClick}
@@ -53,19 +53,32 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings }) => {
 
       {/* Right Controls */}
       <div className="flex items-center gap-1 sm:gap-2">
-        {/* Theme Toggle */}
+        {/* Theme Toggle — 3 Modes: Light -> Dark -> OLED Black */}
         <button
           onClick={() => {
             sounds.playClick();
             toggleTheme();
           }}
-          className="p-2 rounded-xl text-text-secondary hover:text-brand-ink dark:hover:text-brand-cream hover:bg-white/80 dark:hover:bg-white/10 transition-colors focus:outline-none"
-          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          className="p-2 rounded-xl text-text-secondary hover:text-brand-ink dark:hover:text-brand-cream hover:bg-white/80 dark:hover:bg-white/10 transition-colors focus:outline-none flex items-center gap-1.5"
+          title={
+            theme === 'light'
+              ? 'Switch to Dark Mode'
+              : theme === 'dark'
+              ? 'Switch to OLED Black Mode'
+              : 'Switch to Light Mode'
+          }
         >
-          {theme === 'dark' ? (
-            <Sun className="w-5 h-5 text-brand-yellow" />
-          ) : (
+          {theme === 'light' ? (
             <Moon className="w-5 h-5 text-brand-ink/80" />
+          ) : theme === 'dark' ? (
+            <Contrast className="w-5 h-5 text-brand-orange" />
+          ) : (
+            <div className="flex items-center gap-1">
+              <Sun className="w-5 h-5 text-brand-yellow" />
+              <span className="text-[9px] font-mono font-black px-1.5 py-0.5 rounded bg-brand-orange text-white">
+                OLED
+              </span>
+            </div>
           )}
         </button>
 
