@@ -141,25 +141,26 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
         })}
       </div>
 
-      {/* Row 3 with ENTER on Left and BACKSPACE on Right (Wordle standard) */}
+      {/* Row 3 with BACKSPACE on Left and ENTER on Right (physical-dock standard) */}
       <div className="flex justify-center gap-1.5 sm:gap-2 w-full">
-        {/* Enter Key */}
+        {/* Backspace */}
         {(() => {
-          const enterPressed = isKeyPressed('ENTER');
+          const backPressed = isKeyPressed('BACKSPACE');
           return (
             <button
               type="button"
               disabled={disabled}
-              onClick={handleTriggerSubmit}
+              onClick={handleBackClick}
               style={{ touchAction: 'manipulation' }}
-              className={`flex-[1.5] min-w-0 h-12 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center font-display font-black text-[11px] sm:text-sm tracking-wider uppercase transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
-                enterPressed
-                  ? 'translate-y-1 shadow-none bg-[#BF3716] border-[#BF3716] text-white'
-                  : 'bg-brand-orange hover:bg-accent-primary-hover active:translate-y-1 border-brand-orange text-white shadow-[0_3px_0_#BF3716] dark:shadow-[0_3px_0_#94250C,0_6px_14px_rgba(255,97,61,0.4)] active:shadow-none'
+              aria-label="Backspace"
+              className={`flex-[1.5] min-w-0 h-12 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
+                backPressed
+                  ? 'translate-y-1 shadow-none bg-brand-orange text-white border-brand-orange'
+                  : 'bg-brand-cream/80 dark:bg-[#24232E] hover:bg-brand-cream dark:hover:bg-[#302E3B] active:translate-y-1 border-border-default dark:border-white/20 text-brand-ink/80 dark:text-brand-cream shadow-[0_3px_0_#D5C5AE] dark:shadow-[0_3px_0_#15141D,0_4px_8px_rgba(0,0,0,0.45)] active:shadow-none'
               }`}
-              title="Submit Word"
+              title="Backspace"
             >
-              <span>ENTER</span>
+              <Delete className="w-7 h-7" />
             </button>
           );
         })()}
@@ -184,23 +185,24 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
           );
         })}
 
-        {/* Backspace */}
+        {/* Enter Key */}
         {(() => {
-          const backPressed = isKeyPressed('BACKSPACE');
+          const enterPressed = isKeyPressed('ENTER');
           return (
             <button
               type="button"
               disabled={disabled}
-              onClick={handleBackClick}
+              onClick={handleTriggerSubmit}
               style={{ touchAction: 'manipulation' }}
-              className={`flex-[1.5] min-w-0 h-12 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
-                backPressed
-                  ? 'translate-y-1 shadow-none bg-brand-orange text-white border-brand-orange'
-                  : 'bg-brand-cream/80 dark:bg-[#24232E] hover:bg-brand-cream dark:hover:bg-[#302E3B] active:translate-y-1 border-border-default dark:border-white/20 text-brand-ink/80 dark:text-brand-cream shadow-[0_3px_0_#D5C5AE] dark:shadow-[0_3px_0_#15141D,0_4px_8px_rgba(0,0,0,0.45)] active:shadow-none'
+              aria-label="Submit word"
+              className={`flex-[1.5] min-w-0 h-12 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center font-display font-black text-[11px] sm:text-sm tracking-wider uppercase transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
+                enterPressed
+                  ? 'translate-y-1 shadow-none bg-[#BF3716] border-[#BF3716] text-white'
+                  : 'bg-brand-orange hover:bg-accent-primary-hover active:translate-y-1 border-brand-orange text-white shadow-[0_3px_0_#BF3716] dark:shadow-[0_3px_0_#94250C,0_6px_14px_rgba(255,97,61,0.4)] active:shadow-none'
               }`}
-              title="Backspace"
+              title="Submit Word"
             >
-              <Delete className="w-7 h-7" />
+              <span>ENTER</span>
             </button>
           );
         })()}
