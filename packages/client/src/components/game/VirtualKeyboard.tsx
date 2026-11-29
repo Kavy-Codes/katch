@@ -92,7 +92,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
 
   return (
     <div 
-      className="w-full max-w-xl mx-auto flex flex-col gap-1.5 sm:gap-2 p-3 sm:p-4 bg-white/95 dark:bg-[#1E1D26]/95 border-2 border-border-default dark:border-white/10 rounded-3xl shadow-card backdrop-blur-sm select-none"
+      className="w-full max-w-xl mx-auto flex flex-col gap-2 sm:gap-2.5 p-3.5 sm:p-4 bg-white/95 dark:bg-[#1E1D26]/95 border-2 border-border-default dark:border-white/10 rounded-3xl shadow-card backdrop-blur-sm select-none"
       style={{ touchAction: 'manipulation' }}
     >
       {/* Row 1 */}
@@ -106,7 +106,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               disabled={disabled}
               onClick={() => handleKeyClick(k)}
               style={{ touchAction: 'manipulation' }}
-              className={`flex-1 min-w-0 h-12 sm:h-14 rounded-lg sm:rounded-xl font-display font-extrabold text-xl sm:text-2xl transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
+              className={`flex-1 min-w-0 h-[56px] sm:h-16 rounded-lg sm:rounded-xl font-display font-extrabold text-2xl sm:text-3xl transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
                 pressed
                   ? 'translate-y-1 shadow-none bg-brand-orange text-white border-brand-orange ring-2 ring-brand-orange/40'
                   : 'bg-white dark:bg-[#2C2A37] hover:bg-brand-cream/60 dark:hover:bg-[#383646] active:translate-y-1 border-brand-ink/10 dark:border-white/20 text-brand-ink dark:text-brand-cream shadow-[0_4px_0_#E5D5C0] dark:shadow-[0_4px_0_#15141D,0_6px_12px_rgba(0,0,0,0.45)] active:shadow-none'
@@ -129,7 +129,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               disabled={disabled}
               onClick={() => handleKeyClick(k)}
               style={{ touchAction: 'manipulation' }}
-              className={`flex-1 min-w-0 h-12 sm:h-14 rounded-lg sm:rounded-xl font-display font-extrabold text-xl sm:text-2xl transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
+              className={`flex-1 min-w-0 h-[56px] sm:h-16 rounded-lg sm:rounded-xl font-display font-extrabold text-2xl sm:text-3xl transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
                 pressed
                   ? 'translate-y-1 shadow-none bg-brand-orange text-white border-brand-orange ring-2 ring-brand-orange/40'
                   : 'bg-white dark:bg-[#2C2A37] hover:bg-brand-cream/60 dark:hover:bg-[#383646] active:translate-y-1 border-brand-ink/10 dark:border-white/20 text-brand-ink dark:text-brand-cream shadow-[0_4px_0_#E5D5C0] dark:shadow-[0_4px_0_#15141D,0_6px_12px_rgba(0,0,0,0.45)] active:shadow-none'
@@ -153,7 +153,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               onClick={handleBackClick}
               style={{ touchAction: 'manipulation' }}
               aria-label="Backspace"
-              className={`flex-[1.5] min-w-0 h-12 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
+              className={`flex-[1.5] min-w-0 h-[56px] sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
                 backPressed
                   ? 'translate-y-1 shadow-none bg-brand-orange text-white border-brand-orange'
                   : 'bg-brand-cream/80 dark:bg-[#24232E] hover:bg-brand-cream dark:hover:bg-[#302E3B] active:translate-y-1 border-border-default dark:border-white/20 text-brand-ink/80 dark:text-brand-cream shadow-[0_3px_0_#D5C5AE] dark:shadow-[0_3px_0_#15141D,0_4px_8px_rgba(0,0,0,0.45)] active:shadow-none'
@@ -174,7 +174,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               disabled={disabled}
               onClick={() => handleKeyClick(k)}
               style={{ touchAction: 'manipulation' }}
-              className={`flex-1 min-w-0 h-12 sm:h-14 rounded-lg sm:rounded-xl font-display font-extrabold text-xl sm:text-2xl transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
+              className={`flex-1 min-w-0 h-[56px] sm:h-16 rounded-lg sm:rounded-xl font-display font-extrabold text-2xl sm:text-3xl transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
                 pressed
                   ? 'translate-y-1 shadow-none bg-brand-orange text-white border-brand-orange ring-2 ring-brand-orange/40'
                   : 'bg-white dark:bg-[#2C2A37] hover:bg-brand-cream/60 dark:hover:bg-[#383646] active:translate-y-1 border-brand-ink/10 dark:border-white/20 text-brand-ink dark:text-brand-cream shadow-[0_4px_0_#E5D5C0] dark:shadow-[0_4px_0_#15141D,0_6px_12px_rgba(0,0,0,0.45)] active:shadow-none'
@@ -195,7 +195,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               onClick={handleTriggerSubmit}
               style={{ touchAction: 'manipulation' }}
               aria-label="Submit word"
-              className={`flex-[1.5] min-w-0 h-12 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center font-display font-black text-[11px] sm:text-sm tracking-wider uppercase transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
+              className={`flex-[1.5] min-w-0 h-[56px] sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center font-display font-black text-[11px] sm:text-sm tracking-wider uppercase transition-all duration-75 disabled:opacity-40 border-2 select-none touch-manipulation ${
                 enterPressed
                   ? 'translate-y-1 shadow-none bg-[#BF3716] border-[#BF3716] text-white'
                   : 'bg-brand-orange hover:bg-accent-primary-hover active:translate-y-1 border-brand-orange text-white shadow-[0_3px_0_#BF3716] dark:shadow-[0_3px_0_#94250C,0_6px_14px_rgba(255,97,61,0.4)] active:shadow-none'

@@ -119,9 +119,9 @@ export const Timer: React.FC<TimerProps> = ({
               cx={tipX}
               cy={tipY}
               r={strokeWidth / 1.6}
-              fill="#FFFFFF"
+              fill={color}
               stroke={color}
-              strokeWidth={1.5}
+              strokeWidth={1}
               filter="url(#timer-glow)"
             />
           )}
