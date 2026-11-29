@@ -153,16 +153,18 @@ export const GameScreen: React.FC = () => {
           >
             <AnimatePresence mode="wait" initial={false}>
               {reactions.find((item) => item.codepoint === r.codepoint) ? (
-                <motion.img
-                  key="animated"
-                  src={`https://fonts.gstatic.com/s/e/notoemoji/latest/${r.codepoint}/512.gif`}
-                  alt=""
-                  initial={{ scale: 0.4, opacity: 0, rotate: -15 }}
-                  animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                  exit={{ scale: 1.25, opacity: 0 }}
-                  transition={{ type: 'spring', stiffness: 460, damping: 20 }}
-                  className="w-6 h-6 object-contain"
-                />
+                <div key="animated" className="relative w-full h-full flex items-center justify-center">
+                  <span className="absolute text-lg">{r.emoji}</span>
+                  <motion.img
+                    src={`https://fonts.gstatic.com/s/e/notoemoji/latest/${r.codepoint}/512.gif`}
+                    alt=""
+                    initial={{ scale: 0.4, opacity: 0, rotate: -15 }}
+                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                    exit={{ scale: 1.25, opacity: 0 }}
+                    transition={{ type: 'spring', stiffness: 460, damping: 20 }}
+                    className="absolute w-6 h-6 object-contain"
+                  />
+                </div>
               ) : (
                 <motion.span
                   key="idle"
