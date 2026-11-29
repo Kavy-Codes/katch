@@ -12,6 +12,7 @@ import { Header } from './components/layout/Header.js';
 import { SettingsModal } from './components/layout/SettingsModal.js';
 import { ProfileModal } from './components/layout/ProfileModal.js';
 import { RulesModal } from './components/layout/RulesModal.js';
+import { LoadingScreen } from './components/layout/LoadingScreen.js';
 import { VFXOverlay } from './components/game/VFXOverlay.js';
 import { Toast } from './components/ui/Toast.js';
 import { sounds } from './lib/sounds.js';
@@ -38,6 +39,16 @@ export const App: React.FC = () => {
   const { reducedMotion } = useSettingsStore();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isRulesOpen, setIsRulesOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Branded splash while the app mounts (shortened for reduced-motion users)
+  useEffect(() => {
+    const reduce =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = window.setTimeout(() => setIsLoading(false), reduce ? 200 : 1100);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Setup Socket Listeners
   useEffect(() => {
@@ -158,6 +169,7 @@ export const App: React.FC = () => {
 
   return (
     <LayoutGroup id="katch-shell">
+      <AnimatePresence>{isLoading && <LoadingScreen />}</AnimatePresence>
       <div className="h-[100dvh] max-h-[100dvh] overflow-hidden sm:h-auto sm:max-h-none sm:min-h-screen sm:overflow-visible bg-transparent text-text-primary dark:text-brand-cream flex flex-col font-sans selection:bg-brand-orange selection:text-white">
         {/* Master Top Navigation — Animates smoothly between screens */}
         <Header
