@@ -52,7 +52,7 @@ jobs:
         run: npm run build --workspace=packages/client
         env:
           VITE_TRANSPORT: worker
-          VITE_WORKER_URL: https://katch.puto.me
+          VITE_WORKER_URL: https://katch-edge.kavyatiwari-me.workers.dev
 
       - name: Deploy frontend to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

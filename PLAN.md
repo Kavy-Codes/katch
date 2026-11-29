@@ -126,10 +126,15 @@ turn expiry → reconnect, plus the same flow through the real React UI with
 
 ## Production: katch.puto.me
 
-- Worker routes: `katch.puto.me/api/*` and `katch.puto.me/ws/*` (see
-  `packages/edge/wrangler.toml`). The frontend is served by Cloudflare Pages on
-  the same origin, so the client needs no `VITE_WORKER_URL` override in prod
-  (the workflow sets it explicitly anyway).
+- Worker routes for `katch.puto.me/api/*` and `katch.puto.me/ws/*` are in
+  `wrangler.toml` but **commented out**: the `puto.me` zone is not in this
+  Cloudflare account yet. Until it is, the deployed Worker lives at
+  `https://katch-edge.kavyatiwari-me.workers.dev` and the client build sets
+  `VITE_WORKER_URL` to that origin.
+- Current deployments: Worker uploaded (Durable Object migration `v2`, SQLite
+  backend), Pages project `katch` deployed to `katch-adz.pages.dev`.
+  `katch.puto.me` is attached to the Pages project but **pending**: add a CNAME
+  record `katch → katch-adz.pages.dev` at the DNS host, then retry validation.
 - `.github/workflows/deploy-cloudflare.yml` deploys Worker then Pages on every
   push to `main`. It needs two repository secrets:
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
