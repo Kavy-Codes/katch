@@ -149,9 +149,31 @@ export const GameScreen: React.FC = () => {
               sounds.playClick();
               getTransport().emit('game:reaction', { emoji: r.codepoint });
             }}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 hover:border-brand-orange hover:scale-110 active:scale-95 transition-all shadow-sm"
+            className="relative w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 hover:border-brand-orange hover:scale-110 active:scale-95 transition-all shadow-sm"
           >
-            {r.emoji}
+            <AnimatePresence mode="wait" initial={false}>
+              {reactions.find((item) => item.codepoint === r.codepoint) ? (
+                <motion.img
+                  key="animated"
+                  src={`https://fonts.gstatic.com/s/e/notoemoji/latest/${r.codepoint}/512.gif`}
+                  alt=""
+                  initial={{ scale: 0.4, opacity: 0, rotate: -15 }}
+                  animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                  exit={{ scale: 1.25, opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 460, damping: 20 }}
+                  className="w-6 h-6 object-contain"
+                />
+              ) : (
+                <motion.span
+                  key="idle"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                >
+                  {r.emoji}
+                </motion.span>
+              )}
+            </AnimatePresence>
           </button>
         ))}
       </div>
@@ -405,30 +427,6 @@ export const GameScreen: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating animated Noto emoji reactions */}
-      <div className="pointer-events-none fixed inset-x-0 top-28 z-40 flex flex-wrap items-center justify-center gap-3 px-6">
-        <AnimatePresence>
-          {reactions.map((reaction) => (
-            <motion.div
-              key={reaction.id}
-              initial={{ opacity: 0, scale: 0.35, y: 28, rotate: -14 }}
-              animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-              exit={{ opacity: 0, scale: 1.5, y: -70, rotate: 12 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-              className="relative flex flex-col items-center"
-            >
-              <img
-                src={`https://fonts.gstatic.com/s/e/notoemoji/latest/${reaction.codepoint}/512.gif`}
-                alt=""
-                className="w-12 h-12 object-contain drop-shadow-[0_8px_12px_rgba(36,35,43,0.25)]"
-              />
-              <span className="mt-0.5 text-[10px] font-bold text-brand-ink/60 dark:text-brand-cream/60">
-                {reaction.playerName}
-              </span>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
     </div>
   );
 };
