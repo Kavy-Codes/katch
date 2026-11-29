@@ -20,14 +20,9 @@ export const HomeScreen: React.FC = () => {
       <KatchMark variant="big" layoutId="katch-mark" className="max-w-full" />
 
       {/* Punchy Tagline */}
-      <div className="flex flex-col gap-2 max-w-md">
-        <h1 className="font-display font-black text-2xl sm:text-4xl tracking-tight text-brand-ink dark:text-brand-cream">
-          Turn-Based Word Duel
-        </h1>
-        <p className="text-sm sm:text-base text-text-secondary dark:text-brand-cream/70 leading-relaxed">
-          Change <strong className="text-brand-orange">one letter</strong> to form a dictionary word before your 30s timer runs out. Outsmart and outlast your friends.
-        </p>
-      </div>
+      <h1 className="font-display font-black text-2xl sm:text-4xl tracking-tight text-brand-ink dark:text-brand-cream">
+        Turn-Based Word Duel
+      </h1>
 
       {/* Main Action CTAs */}
       <div className="w-full flex flex-col gap-3 max-w-xs">
