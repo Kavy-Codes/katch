@@ -7,7 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowLeft, KeyRound, BookOpen } from 'lucide-react';
 import { useGameStore } from '../stores/gameStore.js';
 import { useSettingsStore } from '../stores/settingsStore.js';
-import { getSocket, saveSession } from '../lib/socket.js';
+import { getTransport, saveSession } from '../lib/transport.js';
 import { Button } from '../components/ui/Button.js';
 import { Card } from '../components/ui/Card.js';
 
@@ -33,9 +33,9 @@ export const JoinRoomScreen: React.FC = () => {
     }
 
     setIsConnecting(true);
-    const socket = getSocket();
+    const transport = getTransport();
 
-    socket.emit(
+    transport.emit(
       'room:join',
       {
         roomCode: cleanCode,

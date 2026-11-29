@@ -6,7 +6,7 @@
 import React, { useState } from 'react';
 import { Copy, Check, Users, Play, MessageSquare, Share2 } from 'lucide-react';
 import { useGameStore } from '../stores/gameStore.js';
-import { getSocket } from '../lib/socket.js';
+import { getTransport } from '../lib/transport.js';
 import { Button } from '../components/ui/Button.js';
 import { Card } from '../components/ui/Card.js';
 import { Badge } from '../components/ui/Badge.js';
@@ -39,14 +39,14 @@ export const LobbyScreen: React.FC = () => {
   };
 
   const handleToggleReady = () => {
-    const socket = getSocket();
-    socket.emit('lobby:ready', { isReady: !isReady });
+    const transport = getTransport();
+    transport.emit('lobby:ready', { isReady: !isReady });
   };
 
   const handleStartGame = () => {
     if (!canStart) return;
-    const socket = getSocket();
-    socket.emit('lobby:start');
+    const transport = getTransport();
+    transport.emit('lobby:start');
   };
 
   return (

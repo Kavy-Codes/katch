@@ -5,7 +5,7 @@
 
 import { create } from 'zustand';
 import type { GameState, MatchStats } from '@katch/engine';
-import { clearSession } from '../lib/socket.js';
+import { clearSession } from '../lib/transport.js';
 
 export type ScreenType =
   | 'home'

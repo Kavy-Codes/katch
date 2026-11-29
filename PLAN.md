@@ -1,0 +1,112 @@
+# Katch — Multiplayer Backend Migration Plan
+
+> Goal: replace the always-on Node/Socket.IO server with Cloudflare Workers +
+> Durable Objects **without rebuilding the game UI**. Keep room logic behind a
+> transport interface so the networking implementation is swappable.
+
+## Why
+
+- Today: `packages/server` runs Express + Socket.IO, loads a 172k-word ENABLE
+  dictionary at boot, and heartbeats every 500ms. It must stay running.
+- Target: one Durable Object per room code holds authoritative state, validates
+  moves, and broadcasts to the two connected browsers. No idle server, no Redis.
+- WebRTC was considered and rejected: it still needs signaling/TURN, and peers
+  cannot be trusted to validate each other's words. An authoritative room
+  coordinator is the right model for a word game.
+
+## Current free-tier facts (verified Nov 2026)
+
+| Platform | Free allowance | Caveat |
+| --- | --- | --- |
+| Cloudflare Durable Objects (Workers Free) | 100k requests/day, 13k GB-s/day, 5 GB SQLite storage | SQLite backend only; **connected WebSockets are billed for duration unless the Hibernation API is used** |
+| Firebase Realtime DB (Spark) | 100 simultaneous connections, 1 GB stored, 10 GB/month egress | Client-authoritative by default; needs Cloud Functions for validation |
+
+Cloudflare wins for KATCH **if** we use the WebSocket Hibernation API and avoid
+a high-frequency heartbeat.
+
+## Guiding principles
+
+1. **UI never imports a networking library.** Screens and stores talk to a
+   `MultiplayerTransport` interface only.
+2. **`@katch/engine` stays pure and unchanged.** It is zero-dependency and runs
+   in the browser, Node, and a Worker.
+3. **Offline practice stays 100% client-side.** No migration risk there.
+4. **Dual-run before cutover.** Both transports must work against the same UI.
+
+## Architecture
+
+```
+React UI (screens + gameStore)
+        │  MultiplayerTransport (interface)
+        ├── SocketTransport   (current; Node + Socket.IO)   ← Phase 0
+        └── WorkerTransport   (future; CF Worker + DO)      ← Phase 1+
+                    │
+        Worker: create/join routing, session tokens
+                    │
+        DurableObject: Room K7ATCH
+          - authoritative GameState from @katch/engine
+          - turn deadlines (not heartbeats)
+          - dictionary validation (isolate-cached)
+          - WebSocket Hibernation broadcast
+```
+
+## Phases
+
+### Phase 0 — Transport seam (start here)
+- Add `src/lib/transport/` with `types.ts`, `session.ts`, `socketTransport.ts`,
+  `index.ts`.
+- Move session persistence (`saveSession`/`getSavedSession`/`clearSession`) out
+  of `socket.ts` so it is backend-agnostic.
+- Replace every `getSocket()` import with `getTransport()`.
+- Behaviour must be identical; no UI changes.
+
+### Phase 1 — Durable Object room
+- New `packages/edge/` workspace: Worker entry + `RoomDO`.
+- Protocol parity with the current Socket.IO events
+  (`room:create`, `room:join`, `lobby:ready`, `lobby:start`, `game:submit`,
+  `game:giveup`, `game:rematch`, `reconnect`).
+- Session tokens and room codes generated in the Worker; room state in the DO.
+- Use `state.setWebSocketAutoResponse()` + Hibernation API for pings and idle.
+
+### Phase 2 — Dictionary and timers
+- Move `enable.txt` to R2 (or bundle a compressed, length-partitioned set into
+  the Worker and cache at module scope — one copy per isolate, not per room).
+- Replace the 500ms heartbeat with `turnStartTime + turnDuration` deadlines.
+  Client animates the countdown; DO rejects moves submitted after expiry.
+- Validate with `validateTransformation()` from `@katch/engine`.
+
+### Phase 3 — Dual-run / feature flag
+- `VITE_TRANSPORT=socket|worker` selects the adapter at build time.
+- Keep GitHub Pages + Node server as the fallback; deploy Worker behind a
+  custom domain (`katch.game`) with same-origin WebSocket routing.
+- Consider moving frontend to Cloudflare Pages only when the custom domain is
+  ready; keep `base: './'` working either way.
+
+### Phase 4 — Cutover
+- Default to the Worker transport, keep the legacy server for one release.
+- Add room TTL/cleanup, per-IP room limits, and abuse/rate controls.
+- Retire `packages/server` and the Render process.
+
+## Can this become 4 players?
+
+Yes — and most of the engine already supports it:
+
+- `GameConfig.maxPlayers` exists, `validateConfig()` clamps it to **2–12**, and
+  `activePlayerIds` / turn rotation / elimination already handle N players.
+- `room-manager.ts` already checks `players.length >= config.maxPlayers`.
+- What is hard-coded today is the **UI**, not the engine or server:
+  - `CreateRoomScreen.tsx` always sends `maxPlayers: 2`.
+  - `GameScreen.tsx` renders exactly two `PlayerIndicator`s
+    (`self` + `players.find(p => p.id !== playerId)`).
+
+So 4 players is a small engine/server change plus a UI change (player strip
+grid, "waiting for others", turn-order display, elimination badges). The Worker
+plan above is N-player capable by design — no architectural rework needed.
+Falling to 1 active player ends the match, exactly as today.
+
+## Open decisions
+
+- Dictionary delivery: R2 fetch + isolate cache vs bundled compressed set.
+- Timer UX: keep a periodic 1s sync vs pure deadline + local animation.
+- Custom domain: `katch.game` on Cloudflare vs staying on GitHub Pages.
+- 4-player mode: ship as a room-size option in the create screen, or later.

@@ -7,7 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { useGameStore } from './stores/gameStore.js';
 import { useSettingsStore } from './stores/settingsStore.js';
-import { getSocket, getSavedSession } from './lib/socket.js';
+import { getTransport, getSavedSession } from './lib/transport.js';
 import { Header } from './components/layout/Header.js';
 import { SettingsModal } from './components/layout/SettingsModal.js';
 import { ProfileModal } from './components/layout/ProfileModal.js';
@@ -52,17 +52,17 @@ export const App: React.FC = () => {
 
   // Setup Socket Listeners
   useEffect(() => {
-    const socket = getSocket();
+    const transport = getTransport();
 
     // 1. Lobby Update
-    socket.on('lobby:update', (data) => {
+    transport.on('lobby:update', (data) => {
       if (data.fullGameState) {
         updateGameState(data.fullGameState);
       }
     });
 
     // 2. Countdown tick
-    socket.on('game:countdown', ({ count }) => {
+    transport.on('game:countdown', ({ count }) => {
       setCountdown(count);
       sounds.playCountdown(count);
       if (count === 0) {
@@ -71,14 +71,14 @@ export const App: React.FC = () => {
     });
 
     // 3. Game Start
-    socket.on('game:start', ({ gameState }) => {
+    transport.on('game:start', ({ gameState }) => {
       setCountdown(null);
       updateGameState(gameState);
       sounds.playValidWord();
     });
 
     // 4. Word accepted
-    socket.on('game:valid', (data) => {
+    transport.on('game:valid', (data) => {
       sounds.playValidWord();
       if (data.fullGameState) {
         updateGameState(data.fullGameState);
@@ -86,20 +86,20 @@ export const App: React.FC = () => {
     });
 
     // 5. Turn update
-    socket.on('game:turn', (data) => {
+    transport.on('game:turn', (data) => {
       if (data.fullGameState) {
         updateGameState(data.fullGameState);
       }
     });
 
     // 6. Elimination
-    socket.on('game:elimination', ({ playerName, reason }) => {
+    transport.on('game:elimination', ({ playerName, reason }) => {
       sounds.playDefeat();
       setErrorToast(`${playerName} was eliminated (${reason.toLowerCase()})`);
     });
 
     // 7. Game Over
-    socket.on('game:over', (data) => {
+    transport.on('game:over', (data) => {
       if (data.stats) {
         setMatchStats(data.stats);
       }
@@ -109,12 +109,12 @@ export const App: React.FC = () => {
     });
 
     // 8. Room Error
-    socket.on('room:error', ({ message }) => {
+    transport.on('room:error', ({ message }) => {
       setErrorToast(message || 'A network error occurred');
     });
 
     // 9. State synchronization on reconnect
-    socket.on('state:sync', (data) => {
+    transport.on('state:sync', (data) => {
       if (data.fullGameState) {
         setRoomJoined({
           roomCode: data.roomCode,
@@ -129,19 +129,19 @@ export const App: React.FC = () => {
     // Attempt reconnection if saved session exists
     const saved = getSavedSession();
     if (saved) {
-      socket.emit('reconnect', { sessionToken: saved.sessionToken });
+      transport.emit('reconnect', { sessionToken: saved.sessionToken });
     }
 
     return () => {
-      socket.off('lobby:update');
-      socket.off('game:countdown');
-      socket.off('game:start');
-      socket.off('game:valid');
-      socket.off('game:turn');
-      socket.off('game:elimination');
-      socket.off('game:over');
-      socket.off('room:error');
-      socket.off('state:sync');
+      transport.off('lobby:update');
+      transport.off('game:countdown');
+      transport.off('game:start');
+      transport.off('game:valid');
+      transport.off('game:turn');
+      transport.off('game:elimination');
+      transport.off('game:over');
+      transport.off('room:error');
+      transport.off('state:sync');
     };
   }, [updateGameState, setCountdown, setMatchStats, setErrorToast, setRoomJoined]);
 

@@ -7,7 +7,7 @@ import React, { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Trophy, RotateCcw, Home, Share2, Check, Clock, Swords } from 'lucide-react';
 import { useGameStore } from '../stores/gameStore.js';
-import { getSocket } from '../lib/socket.js';
+import { getTransport } from '../lib/transport.js';
 import { Button } from '../components/ui/Button.js';
 import { Card } from '../components/ui/Card.js';
 import { WordHistory } from '../components/game/WordHistory.js';
@@ -38,8 +38,8 @@ export const ResultsScreen: React.FC = () => {
   if (!gameState) return null;
 
   const handleRematch = () => {
-    const socket = getSocket();
-    socket.emit('game:rematch');
+    const transport = getTransport();
+    transport.emit('game:rematch');
   };
 
   const handleShareResult = () => {

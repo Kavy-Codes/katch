@@ -8,7 +8,7 @@ import { Flag, Keyboard, Volume2, Shield, Swords, Command, History, X, Flame } f
 import { motion, AnimatePresence } from 'framer-motion';
 import { useGameStore } from '../stores/gameStore.js';
 import { useSettingsStore } from '../stores/settingsStore.js';
-import { getSocket } from '../lib/socket.js';
+import { getTransport } from '../lib/transport.js';
 import { WordDisplay } from '../components/game/WordDisplay.js';
 import { Timer } from '../components/game/Timer.js';
 import { PlayerIndicator } from '../components/game/PlayerIndicator.js';
@@ -62,8 +62,8 @@ export const GameScreen: React.FC = () => {
       return;
     }
 
-    const socket = getSocket();
-    socket.emit('game:submit', { word }, (res: any) => {
+    const transport = getTransport();
+    transport.emit('game:submit', { word }, (res: any) => {
       if (res && !res.success) {
         setHasInputError(true);
         setTimeout(() => setHasInputError(false), 500);
@@ -88,8 +88,8 @@ export const GameScreen: React.FC = () => {
 
   const handleGiveUp = () => {
     if (confirm('Are you sure you want to give up this match?')) {
-      const socket = getSocket();
-      socket.emit('game:giveup');
+      const transport = getTransport();
+      transport.emit('game:giveup');
     }
   };
 
