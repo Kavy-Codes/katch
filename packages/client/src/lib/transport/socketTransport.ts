@@ -5,6 +5,7 @@
 
 import { io, type Socket } from 'socket.io-client';
 import type { AckHandler, EventHandler, MultiplayerTransport } from './types.js';
+import { getWorkerTransport } from './workerTransport.js';
 
 class SocketTransport implements MultiplayerTransport {
   readonly kind = 'socketio' as const;
@@ -66,13 +67,14 @@ class SocketTransport implements MultiplayerTransport {
   }
 }
 
-let active: SocketTransport | null = null;
+let active: MultiplayerTransport | null = null;
 
-/**
- * Returns the app's transport singleton.
- * Phase 3 will select between 'socketio' and 'worker' here via VITE_TRANSPORT.
- */
+/** Selects the backend once, via VITE_TRANSPORT (defaults to the Node server). */
 export function getTransport(): MultiplayerTransport {
-  if (!active) active = new SocketTransport();
+  if (!active) {
+    const requested = String((import.meta as any).env?.VITE_TRANSPORT ?? 'socketio');
+    active = requested === 'worker' ? getWorkerTransport() : new SocketTransport();
+  }
   return active;
 }
+

@@ -4,7 +4,8 @@
   "workspaces": [
     "packages/engine",
     "packages/server",
-    "packages/client"
+    "packages/client",
+    "packages/edge"
   ],
   "scripts": {
     "dev": "npm run dev --workspace=packages/server & npm run dev --workspace=packages/client",

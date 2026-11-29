@@ -1,0 +1,12 @@
+name = "katch-edge"
+main = "src/index.ts"
+compatibility_date = "2026-11-29"
+
+# One Durable Object per 6-character room code.
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "RoomDO"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["RoomDO"]

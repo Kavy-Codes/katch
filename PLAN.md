@@ -52,7 +52,7 @@ React UI (screens + gameStore)
 
 ## Phases
 
-### Phase 0 — Transport seam (start here)
+### Phase 0 — Transport seam ✅ DONE
 - Add `src/lib/transport/` with `types.ts`, `session.ts`, `socketTransport.ts`,
   `index.ts`.
 - Move session persistence (`saveSession`/`getSavedSession`/`clearSession`) out
@@ -60,7 +60,7 @@ React UI (screens + gameStore)
 - Replace every `getSocket()` import with `getTransport()`.
 - Behaviour must be identical; no UI changes.
 
-### Phase 1 — Durable Object room
+### Phase 1 — Durable Object room ✅ PROTOTYPE DONE
 - New `packages/edge/` workspace: Worker entry + `RoomDO`.
 - Protocol parity with the current Socket.IO events
   (`room:create`, `room:join`, `lobby:ready`, `lobby:start`, `game:submit`,
@@ -68,11 +68,13 @@ React UI (screens + gameStore)
 - Session tokens and room codes generated in the Worker; room state in the DO.
 - Use `state.setWebSocketAutoResponse()` + Hibernation API for pings and idle.
 
-### Phase 2 — Dictionary and timers
-- Move `enable.txt` to R2 (or bundle a compressed, length-partitioned set into
-  the Worker and cache at module scope — one copy per isolate, not per room).
-- Replace the 500ms heartbeat with `turnStartTime + turnDuration` deadlines.
+### Phase 2 — Dictionary and timers ✅ PROTOTYPE DONE
+- Bundled a generated length-3–6 word module (28,743 words) into the Worker and
+  cache the Sets at module scope — one copy per isolate, not per room.
+  R2 remains an option if bundle size ever matters.
+- Replaced the 500ms heartbeat with `turnStartTime + turnDuration` deadlines.
   Client animates the countdown; DO rejects moves submitted after expiry.
+  Countdown, turn expiry and disconnect grace are alarm-driven.
 - Validate with `validateTransformation()` from `@katch/engine`.
 
 ### Phase 3 — Dual-run / feature flag
@@ -103,6 +105,24 @@ So 4 players is a small engine/server change plus a UI change (player strip
 grid, "waiting for others", turn-order display, elimination badges). The Worker
 plan above is N-player capable by design — no architectural rework needed.
 Falling to 1 active player ends the match, exactly as today.
+
+## Run locally
+
+```bash
+# Default (unchanged): Node server + Socket.IO
+npm run dev
+
+# Worker prototype, terminal 1:
+npm run dev --workspace=packages/edge -- --local --port 8787
+
+# Worker prototype, terminal 2 (client pointed at the Worker):
+VITE_TRANSPORT=worker VITE_WORKER_URL=http://localhost:8787 \
+  npm run dev:client -- --port 5174
+```
+
+Verified locally: room create → join → countdown → valid move → alarm-driven
+turn expiry → reconnect, plus the same flow through the real React UI with
+`VITE_TRANSPORT=worker`.
 
 ## Open decisions
 
