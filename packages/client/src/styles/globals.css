@@ -14,7 +14,7 @@
   --bg-deep: #F5F5F7;
   --bg-base: #F5F5F7;
   --bg-raised: #FFFFFF;
-  --bg-overlay: #E5E5EA;
+  --bg-overlay: #E4E4E7;
 
   --accent-primary: #FC4C02;
   --accent-primary-hover: #FF6320;
@@ -23,12 +23,17 @@
   --accent-lime: #22C55E;
 
   --text-primary: #111113;
-  --text-secondary: #636366;
-  --text-tertiary: #8E8E93;
-  --text-disabled: #AEAEB2;
+  --text-secondary: #52525B;
+  --text-tertiary: #71717A;
+  --text-disabled: #A1A1AA;
 
   --border-default: rgba(0, 0, 0, 0.1);
   --border-emphasis: #111113;
+
+  --tile-bg: #FFFFFF;
+  --tile-border: rgba(0, 0, 0, 0.12);
+  --tile-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --surface-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
 /* No sideways scroll on phones — the arena is a fixed-width stage. */
@@ -81,71 +86,70 @@ body {
   background: #FC4C02;
 }
 
-/* Crisp Tactile Tile Surface (No chunky 3D lip) */
-.stone-tile-surface,
-.white-tile-surface {
-  background: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border-radius: 14px;
-  color: #111113;
-  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, border-color 0.15s ease;
-  user-select: none;
-}
+@layer components {
+  /* Crisp Tactile Tile Surface */
+  .stone-tile-surface,
+  .white-tile-surface {
+    background: var(--tile-bg);
+    border: 1px solid var(--tile-border);
+    box-shadow: var(--tile-shadow);
+    border-radius: 14px;
+    color: var(--text-primary);
+    transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+  }
 
-.stone-tile-surface:hover,
-.white-tile-surface:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-}
+  .stone-tile-surface:hover,
+  .white-tile-surface:hover {
+    transform: translateY(-1px);
+  }
 
-/* Transformed Letter Tile (Apple System Orange) */
-.stone-tile-changed,
-.orange-tile-changed {
-  background: #FC4C02;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 4px 14px rgba(252, 76, 2, 0.22);
-  color: #FFFFFF !important;
-  border-radius: 14px;
-}
+  /* Transformed Letter Tile (Strava Vermilion) */
+  .stone-tile-changed,
+  .orange-tile-changed {
+    background: var(--accent-primary);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 4px 14px rgba(252, 76, 2, 0.22);
+    color: #FFFFFF !important;
+    border-radius: 14px;
+  }
 
-/* Small letter tiles (word ladder / chain history) */
-.white-tile-surface.rounded-lg {
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-.orange-tile-changed.rounded-lg {
-  border-radius: 10px;
-  box-shadow: 0 1px 4px rgba(252, 76, 2, 0.2);
-}
-html.dark .white-tile-surface.rounded-lg {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-}
+  /* Small letter tiles (word ladder / chain history) */
+  .white-tile-surface.rounded-lg {
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  .orange-tile-changed.rounded-lg {
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(252, 76, 2, 0.2);
+  }
 
-/* Active / Selected Tile (Apple System Blue) */
-.stone-tile-active,
-.blue-tile-active {
-  border: 2px solid #38BDF8;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
-}
+  /* Active / Selected Tile */
+  .stone-tile-active,
+  .blue-tile-active {
+    border: 2px solid var(--accent-secondary);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+  }
 
-/* Arena Card Surfaces */
-.game-surface {
-  background: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.09);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-  border-radius: 20px;
-}
+  /* Arena Card Surfaces (works with responsive prefixes like sm:game-surface) */
+  .game-surface {
+    background: var(--bg-raised);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--surface-shadow);
+    border-radius: 20px;
+    color: var(--text-primary);
+  }
 
-/* Dark Panels */
-.game-surface-dark {
-  background: #111113;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-  color: #F5F5F7;
-  border-radius: 20px;
+  /* Dark Panels */
+  .game-surface-dark {
+    background: #111113;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    color: #F5F5F7;
+    border-radius: 20px;
+  }
 }
 
 /* Tap Highlight Removal */
@@ -174,6 +178,11 @@ html.dark {
 
   --border-default: rgba(255, 255, 255, 0.12);
   --border-emphasis: #F5F5F7;
+
+  --tile-bg: #111113;
+  --tile-border: rgba(255, 255, 255, 0.14);
+  --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.45);
+  --surface-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 html.dark body {

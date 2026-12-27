@@ -162,15 +162,16 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
 
                     {/* Metadata & Player pill — Guaranteed no clipping */}
                     <div className="flex items-center gap-1.5 shrink-0 pl-2">
-                      {isLatest && (
+                      {isLatest ? (
                         <span className="flex items-center gap-1 text-[10px] font-extrabold text-brand-orange uppercase whitespace-nowrap px-1.5 py-0.5 rounded bg-brand-orange/10">
                           <Zap className="w-3 h-3" />
                           Now
                         </span>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/5 dark:bg-white/10 text-[#111113]/80 dark:text-[#F5F5F7]/80 whitespace-nowrap truncate max-w-[76px]">
+                          {isOrigin ? 'Origin' : entry.playerName}
+                        </span>
                       )}
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-ink/5 dark:bg-white/10 text-brand-ink/80 dark:text-brand-cream/80 whitespace-nowrap">
-                        {isOrigin ? 'Origin' : entry.playerName}
-                      </span>
                     </div>
                   </div>
                 </div>

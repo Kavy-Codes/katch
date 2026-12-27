@@ -190,7 +190,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings, onOpenRules }) =
                     sounds.playClick();
                     onOpenRules();
                   }}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center text-brand-ink/80 dark:text-brand-cream border-2 border-border-default dark:border-white/10 hover:border-brand-orange bg-brand-white dark:bg-[#24232B] transition-colors shadow-sm"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center text-[#111113]/80 dark:text-[#F5F5F7] border border-black/10 dark:border-white/12 hover:border-brand-orange bg-white dark:bg-[#111113] transition-colors shadow-sm"
                 >
                   <BookOpen className="w-4 h-4 text-brand-orange" />
                 </HeaderIconButton>
@@ -246,7 +246,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings, onOpenRules }) =
                   animate={animate}
                   variants={leftItem}
                   onClick={handleExitClick}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-brand-ink/80 dark:text-brand-cream/80 hover:text-brand-ink dark:hover:text-brand-cream bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 hover:border-brand-orange transition-colors shadow-sm"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-[#111113]/80 dark:text-[#F5F5F7]/80 hover:text-[#111113] dark:hover:text-white bg-white dark:bg-[#111113] border border-black/10 dark:border-white/12 hover:border-brand-orange transition-colors shadow-sm"
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </HeaderIconButton>
@@ -275,7 +275,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings, onOpenRules }) =
                       sounds.playClick();
                       setShowGameHistory(true);
                     }}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-brand-ink/80 dark:text-brand-cream border-2 border-border-default dark:border-white/10 hover:border-brand-orange bg-brand-white dark:bg-[#24232B] transition-colors shadow-sm"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-[#111113]/80 dark:text-[#F5F5F7] border border-black/10 dark:border-white/12 hover:border-brand-orange bg-white dark:bg-[#111113] transition-colors shadow-sm"
                   >
                     <History className="w-4 h-4 text-brand-orange" />
                   </HeaderIconButton>
