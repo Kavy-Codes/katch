@@ -45,7 +45,7 @@ export const LoadingScreen: React.FC = () => (
           variants={tileVariants}
           className={`w-11 h-14 sm:w-14 sm:h-[72px] rounded-xl flex items-center justify-center font-display font-black text-2xl sm:text-3xl border ${
             i === 2
-              ? 'bg-brand-orange text-black border-white/20'
+              ? 'bg-brand-orange text-white border-white/20'
               : 'bg-white text-[#1C1C1E] border-black/10 dark:bg-[#1C1C1E] dark:text-[#F5F5F7] dark:border-white/15'
           }`}
         >

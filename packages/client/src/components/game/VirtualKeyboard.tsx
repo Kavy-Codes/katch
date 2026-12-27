@@ -108,7 +108,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               style={{ touchAction: 'manipulation' }}
               className={`flex-1 min-w-0 h-[56px] sm:h-16 rounded-lg sm:rounded-xl font-display font-bold text-2xl sm:text-3xl transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 pressed
-                  ? 'scale-95 bg-brand-orange text-black border-white/20'
+                  ? 'scale-95 bg-brand-orange text-white border-white/20'
                   : 'bg-white dark:bg-[#2C2C2E] hover:bg-black/5 dark:hover:bg-[#3A3A3C] active:scale-95 border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7]'
               }`}
             >
@@ -131,7 +131,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               style={{ touchAction: 'manipulation' }}
               className={`flex-1 min-w-0 h-[56px] sm:h-16 rounded-lg sm:rounded-xl font-display font-bold text-2xl sm:text-3xl transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 pressed
-                  ? 'scale-95 bg-brand-orange text-black border-white/20'
+                  ? 'scale-95 bg-brand-orange text-white border-white/20'
                   : 'bg-white dark:bg-[#2C2C2E] hover:bg-black/5 dark:hover:bg-[#3A3A3C] active:scale-95 border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7]'
               }`}
             >
@@ -155,7 +155,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               aria-label="Backspace"
               className={`flex-[1.5] min-w-0 h-[56px] sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 backPressed
-                  ? 'scale-95 bg-brand-orange text-black border-white/20'
+                  ? 'scale-95 bg-brand-orange text-white border-white/20'
                   : 'bg-black/5 dark:bg-[#1C1C1E] hover:bg-black/10 dark:hover:bg-[#2C2C2E] active:scale-95 border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7]'
               }`}
               title="Backspace"
@@ -176,7 +176,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               style={{ touchAction: 'manipulation' }}
               className={`flex-1 min-w-0 h-[56px] sm:h-16 rounded-lg sm:rounded-xl font-display font-bold text-2xl sm:text-3xl transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 pressed
-                  ? 'scale-95 bg-brand-orange text-black border-white/20'
+                  ? 'scale-95 bg-brand-orange text-white border-white/20'
                   : 'bg-white dark:bg-[#2C2C2E] hover:bg-black/5 dark:hover:bg-[#3A3A3C] active:scale-95 border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7]'
               }`}
             >
@@ -197,8 +197,8 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               aria-label="Submit word"
               className={`flex-[1.5] min-w-0 h-[56px] sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center font-display font-bold text-[11px] sm:text-sm tracking-wider uppercase transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 enterPressed
-                  ? 'scale-95 bg-[#FFB340] border-white/20 text-black'
-                  : 'bg-brand-orange hover:bg-accent-primary-hover active:scale-95 border-white/15 text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]'
+                  ? 'scale-95 bg-[#D46239] border-white/20 text-white'
+                  : 'bg-brand-orange hover:bg-accent-primary-hover active:scale-95 border-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
               }`}
               title="Submit Word"
             >

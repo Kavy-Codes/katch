@@ -108,17 +108,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   };
 
   const EFFECTS_LIST: { id: VFXStyleOption; label: string; icon: React.ReactNode; color: string }[] = [
-    { id: 'rotate', label: 'Auto-Rotate', icon: <RotateCw className="w-3.5 h-3.5" />, color: '#FF9F0A' },
-    { id: 'pop', label: 'Pop & Reform', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FF9F0A' },
-    { id: 'eraser', label: 'Real Eraser', icon: <Eraser className="w-3.5 h-3.5" />, color: '#0A84FF' },
-    { id: 'electric', label: 'Electric Arc', icon: <Zap className="w-3.5 h-3.5" />, color: '#0A84FF' },
-    { id: 'burn', label: 'Letter Burn', icon: <Flame className="w-3.5 h-3.5" />, color: '#FF9F0A' },
-    { id: 'snap', label: 'Thanos Snap', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FFD60A' },
-    { id: 'ink', label: 'Ink Splash', icon: <Droplet className="w-3.5 h-3.5" />, color: '#30D158' },
-    { id: 'glitch', label: 'Pixel Glitch', icon: <Cpu className="w-3.5 h-3.5" />, color: '#0A84FF' },
-    { id: 'portal', label: 'Portal Swap', icon: <Compass className="w-3.5 h-3.5" />, color: '#FFD60A' },
+    { id: 'rotate', label: 'Auto-Rotate', icon: <RotateCw className="w-3.5 h-3.5" />, color: '#C2532B' },
+    { id: 'pop', label: 'Pop & Reform', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#C2532B' },
+    { id: 'eraser', label: 'Real Eraser', icon: <Eraser className="w-3.5 h-3.5" />, color: '#4A7BB7' },
+    { id: 'electric', label: 'Electric Arc', icon: <Zap className="w-3.5 h-3.5" />, color: '#4A7BB7' },
+    { id: 'burn', label: 'Letter Burn', icon: <Flame className="w-3.5 h-3.5" />, color: '#C2532B' },
+    { id: 'snap', label: 'Thanos Snap', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#C9A23F' },
+    { id: 'ink', label: 'Ink Splash', icon: <Droplet className="w-3.5 h-3.5" />, color: '#4D8B6F' },
+    { id: 'glitch', label: 'Pixel Glitch', icon: <Cpu className="w-3.5 h-3.5" />, color: '#4A7BB7' },
+    { id: 'portal', label: 'Portal Swap', icon: <Compass className="w-3.5 h-3.5" />, color: '#C9A23F' },
     { id: 'drop', label: 'Letter Drop', icon: <ArrowDownCircle className="w-3.5 h-3.5" />, color: '#8E8E93' },
-    { id: 'random', label: 'Random', icon: <Shuffle className="w-3.5 h-3.5" />, color: '#30D158' },
+    { id: 'random', label: 'Random', icon: <Shuffle className="w-3.5 h-3.5" />, color: '#4D8B6F' },
   ];
 
   return (
@@ -163,7 +163,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   }}
                   className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-colors ${
                     theme === 'light'
-                      ? 'bg-brand-orange text-black border-white/15'
+                      ? 'bg-brand-orange text-white border-white/15'
                       : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
                   }`}
                 >
@@ -179,7 +179,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   }}
                   className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-colors ${
                     theme === 'dark'
-                      ? 'bg-brand-orange text-black border-white/15'
+                      ? 'bg-brand-orange text-white border-white/15'
                       : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
                   }`}
                 >
@@ -285,13 +285,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                       }}
                       className={`py-2 px-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-colors ${
                         isSelected
-                          ? 'bg-brand-orange text-black border-white/15'
+                          ? 'bg-brand-orange text-white border-white/15'
                           : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/20'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 ${isSelected ? 'text-black' : t.color}`} />
+                      <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : t.color}`} />
                       <span>{t.label}</span>
-                      <span className={`text-[10px] ${isSelected ? 'text-black/75' : 'text-text-secondary dark:text-[#98989D]'}`}>
+                      <span className={`text-[10px] ${isSelected ? 'text-white/80' : 'text-text-secondary dark:text-[#98989D]'}`}>
                         {t.desc}
                       </span>
                     </button>
@@ -372,12 +372,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                       }}
                       className={`py-2 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-0.5 transition-colors ${
                         isSelected
-                          ? 'bg-brand-orange text-black border-white/15'
+                          ? 'bg-brand-orange text-white border-white/15'
                           : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/20'
                       }`}
                     >
                       <span>{p.label}</span>
-                      <span className={`text-[10px] ${isSelected ? 'text-black/75' : 'text-text-secondary dark:text-[#98989D]'}`}>
+                      <span className={`text-[10px] ${isSelected ? 'text-white/80' : 'text-text-secondary dark:text-[#98989D]'}`}>
                         {p.desc}
                       </span>
                     </button>

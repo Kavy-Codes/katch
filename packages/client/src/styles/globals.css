@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --color-orange: #FF9F0A;
-  --color-blue: #0A84FF;
-  --color-yellow: #FFD60A;
-  --color-lime: #30D158;
+  --color-orange: #C2532B;
+  --color-blue: #4A7BB7;
+  --color-yellow: #C9A23F;
+  --color-lime: #4D8B6F;
   --color-cream: #F5F5F7;
   --color-ink: #1C1C1E;
   --color-white: #FFFFFF;
@@ -16,11 +16,11 @@
   --bg-raised: #FFFFFF;
   --bg-overlay: #E5E5EA;
 
-  --accent-primary: #FF9F0A;
-  --accent-primary-hover: #FFB340;
-  --accent-secondary: #0A84FF;
-  --accent-yellow: #FFD60A;
-  --accent-lime: #30D158;
+  --accent-primary: #C2532B;
+  --accent-primary-hover: #D46239;
+  --accent-secondary: #4A7BB7;
+  --accent-yellow: #C9A23F;
+  --accent-lime: #4D8B6F;
 
   --text-primary: #1C1C1E;
   --text-secondary: #636366;
@@ -73,7 +73,7 @@ body {
   background: #2C2C2E;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #FF9F0A;
+  background: #C2532B;
 }
 
 /* Crisp Tactile Tile Surface (No chunky 3D lip) */
@@ -97,12 +97,12 @@ body {
 /* Transformed Letter Tile (Apple System Orange) */
 .stone-tile-changed,
 .orange-tile-changed {
-  background: #FF9F0A;
+  background: #C2532B;
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 4px 14px rgba(255, 159, 10, 0.22);
-  color: #000000 !important;
+    0 4px 14px rgba(194, 83, 43, 0.22);
+  color: #FFFFFF !important;
   border-radius: 14px;
 }
 
@@ -113,7 +113,7 @@ body {
 }
 .orange-tile-changed.rounded-lg {
   border-radius: 10px;
-  box-shadow: 0 1px 4px rgba(255, 159, 10, 0.2);
+  box-shadow: 0 1px 4px rgba(194, 83, 43, 0.2);
 }
 html.dark .white-tile-surface.rounded-lg {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
@@ -122,8 +122,8 @@ html.dark .white-tile-surface.rounded-lg {
 /* Active / Selected Tile (Apple System Blue) */
 .stone-tile-active,
 .blue-tile-active {
-  border: 2px solid #0A84FF;
-  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.22);
+  border: 2px solid #4A7BB7;
+  box-shadow: 0 0 0 3px rgba(74, 123, 183, 0.22);
 }
 
 /* Arena Card Surfaces */
@@ -203,18 +203,18 @@ html.dark .stone-tile-surface:hover {
 
 html.dark .stone-tile-changed,
 html.dark .orange-tile-changed {
-  background: #FF9F0A;
+  background: #C2532B;
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 4px 14px rgba(255, 159, 10, 0.22);
-  color: #000000 !important;
+    0 4px 14px rgba(194, 83, 43, 0.22);
+  color: #FFFFFF !important;
 }
 
 html.dark .stone-tile-active,
 html.dark .blue-tile-active {
-  border: 2px solid #0A84FF;
-  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25);
+  border: 2px solid #4A7BB7;
+  box-shadow: 0 0 0 3px rgba(74, 123, 183, 0.25);
 }
 
 html.dark ::-webkit-scrollbar-track {
@@ -224,14 +224,14 @@ html.dark ::-webkit-scrollbar-thumb {
   background: #2C2C2E;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #FF9F0A;
+  background: #C2532B;
 }
 
 /* ============================================================================
    OLED Black Mode (#000000 True Pitch Black)
    ============================================================================ */
 html.oled body {
-  background-color: #000000 !important;
+  background-color: #FFFFFF !important;
   background-image: none !important;
   color: #F5F5F7 !important;
 }
@@ -270,12 +270,12 @@ html.oled .white-tile-surface:hover {
 
 html.oled .stone-tile-changed,
 html.oled .orange-tile-changed {
-  background: #FF9F0A !important;
+  background: #C2532B !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 4px 14px rgba(255, 159, 10, 0.22) !important;
-  color: #000000 !important;
+    0 4px 14px rgba(194, 83, 43, 0.22) !important;
+  color: #FFFFFF !important;
 }
 
 html.oled ::-webkit-scrollbar-track {
@@ -285,6 +285,6 @@ html.oled ::-webkit-scrollbar-thumb {
   background: #2C2C2E !important;
 }
 html.oled ::-webkit-scrollbar-thumb:hover {
-  background: #FF9F0A !important;
+  background: #C2532B !important;
 }
 

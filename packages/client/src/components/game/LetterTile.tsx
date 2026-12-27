@@ -243,7 +243,7 @@ export const LetterTile: React.FC<LetterTileProps> = ({
               : isTransforming && activeStyle === 'glitch'
               ? 'tracking-widest'
               : isChanged
-              ? 'text-black'
+              ? 'text-white'
               : 'text-[#1C1C1E] dark:text-[#F5F5F7]'
           }`}
         >

@@ -37,7 +37,7 @@ export const KatchMark: React.FC<KatchMarkProps> = ({ variant, className = '' })
                   }`
                 : `w-[18px] h-[24px] sm:w-7 sm:h-9 rounded-[6px] sm:rounded-lg text-[10px] sm:text-sm border ${
                     highlighted
-                      ? 'bg-brand-orange text-black border-white/20'
+                      ? 'bg-brand-orange text-white border-white/20'
                       : 'bg-white text-[#1C1C1E] border-black/10 dark:bg-[#1C1C1E] dark:text-[#F5F5F7] dark:border-white/15'
                   }`
             }`}
@@ -46,7 +46,7 @@ export const KatchMark: React.FC<KatchMarkProps> = ({ variant, className = '' })
             {big && (
               <span
                 className={`w-3/5 h-[2.5px] rounded-full mt-0.5 ${
-                  highlighted ? 'bg-black/25' : 'bg-black/10 dark:bg-white/12'
+                  highlighted ? 'bg-white/35' : 'bg-black/10 dark:bg-white/12'
                 }`}
               />
             )}

@@ -35,10 +35,10 @@ export const Button: React.FC<ButtonProps> = ({
   }[size];
 
   const variantStyles = {
-    primary: 'bg-brand-orange text-black border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-accent-primary-hover',
-    secondary: 'bg-black/5 dark:bg-[#1C1C1E] text-brand-ink dark:text-[#F5F5F7] border border-black/10 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:bg-black/10 dark:hover:bg-[#2C2C2E]',
+    primary: 'bg-brand-orange text-white border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-accent-primary-hover',
+    secondary: 'bg-black/5 dark:bg-[#1C1C1E] text-brand-ink dark:text-[#F5F5F7] border border-black/10 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:bg-black/10 dark:hover:bg-[#27272A]',
     ghost: 'bg-transparent text-brand-ink dark:text-[#F5F5F7] border border-black/10 dark:border-white/12 hover:bg-black/5 dark:hover:bg-white/[0.06]',
-    danger: 'bg-[#FF453A] text-white border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:brightness-110',
+    danger: 'bg-[#C94A4A] text-white border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:brightness-110',
   }[variant];
 
   const widthStyle = fullWidth ? 'w-full' : '';
