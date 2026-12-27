@@ -16,10 +16,10 @@ export interface PlayerProfile {
 }
 
 export const DEFAULT_AVATARS = [
-  'https://api.dicebear.com/7.x/bottts/svg?seed=Katch1&backgroundColor=C2532B',
-  'https://api.dicebear.com/7.x/bottts/svg?seed=Katch2&backgroundColor=4A7BB7',
-  'https://api.dicebear.com/7.x/bottts/svg?seed=Katch3&backgroundColor=C9A23F',
-  'https://api.dicebear.com/7.x/bottts/svg?seed=Katch4&backgroundColor=4D8B6F',
+  'https://api.dicebear.com/7.x/bottts/svg?seed=Katch1&backgroundColor=3B82F6',
+  'https://api.dicebear.com/7.x/bottts/svg?seed=Katch2&backgroundColor=38BDF8',
+  'https://api.dicebear.com/7.x/bottts/svg?seed=Katch3&backgroundColor=F59E0B',
+  'https://api.dicebear.com/7.x/bottts/svg?seed=Katch4&backgroundColor=10B981',
   'https://api.dicebear.com/7.x/bottts/svg?seed=Katch5&backgroundColor=24232B',
 ];
 

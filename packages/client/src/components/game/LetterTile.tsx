@@ -244,7 +244,7 @@ export const LetterTile: React.FC<LetterTileProps> = ({
               ? 'tracking-widest'
               : isChanged
               ? 'text-white'
-              : 'text-[#1C1C1E] dark:text-[#F5F5F7]'
+              : 'text-[#111113] dark:text-[#F5F5F7]'
           }`}
         >
           {displayLetter || ' '}

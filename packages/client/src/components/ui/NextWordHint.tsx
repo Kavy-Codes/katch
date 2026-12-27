@@ -28,7 +28,7 @@ export const NextWordHint: React.FC<NextWordHintProps> = ({ stuckWord, words }) 
             {word.split('').map((letter, index) => (
               <span
                 key={`${word}-${index}`}
-                className="w-7 h-8 sm:w-8 sm:h-9 rounded-lg bg-brand-white dark:bg-[#2C2C2E] border border-black/10 dark:border-white/15 flex items-center justify-center font-mono font-bold text-sm text-[#1C1C1E] dark:text-[#F5F5F7]"
+                className="w-7 h-8 sm:w-8 sm:h-9 rounded-lg bg-brand-white dark:bg-[#18181B] border border-black/10 dark:border-white/15 flex items-center justify-center font-mono font-bold text-sm text-[#111113] dark:text-[#F5F5F7]"
               >
                 {letter}
               </span>

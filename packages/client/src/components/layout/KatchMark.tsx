@@ -38,7 +38,7 @@ export const KatchMark: React.FC<KatchMarkProps> = ({ variant, className = '' })
                 : `w-[18px] h-[24px] sm:w-7 sm:h-9 rounded-[6px] sm:rounded-lg text-[10px] sm:text-sm border ${
                     highlighted
                       ? 'bg-brand-orange text-white border-white/20'
-                      : 'bg-white text-[#1C1C1E] border-black/10 dark:bg-[#1C1C1E] dark:text-[#F5F5F7] dark:border-white/15'
+                      : 'bg-white text-[#111113] border-black/10 dark:bg-[#111113] dark:text-[#F5F5F7] dark:border-white/15'
                   }`
             }`}
           >

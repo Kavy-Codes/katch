@@ -84,7 +84,7 @@ export const CreateRoomScreen: React.FC = () => {
               className={`py-3 px-4 rounded-xl border text-sm font-bold flex flex-col items-center gap-1 transition-colors ${
                 mode === 'classic'
                   ? 'bg-brand-orange text-white border-white/15'
-                  : 'bg-white dark:bg-[#1C1C1E] border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
+                  : 'bg-white dark:bg-[#111113] border-black/10 dark:border-white/12 text-[#111113] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
               }`}
             >
               <span>Classic Duel</span>
@@ -102,7 +102,7 @@ export const CreateRoomScreen: React.FC = () => {
               className={`py-3 px-4 rounded-xl border text-sm font-bold flex flex-col items-center gap-1 transition-colors ${
                 mode === 'speed'
                   ? 'bg-brand-orange text-white border-white/15'
-                  : 'bg-white dark:bg-[#1C1C1E] border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
+                  : 'bg-white dark:bg-[#111113] border-black/10 dark:border-white/12 text-[#111113] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
               }`}
             >
               <span>Speed Duel</span>
@@ -134,7 +134,7 @@ export const CreateRoomScreen: React.FC = () => {
                 className={`py-2.5 rounded-xl border font-mono font-bold text-base transition-colors ${
                   wordLength === len
                     ? 'bg-brand-orange text-white border-white/15'
-                    : 'bg-white dark:bg-[#1C1C1E] border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
+                    : 'bg-white dark:bg-[#111113] border-black/10 dark:border-white/12 text-[#111113] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
                 }`}
               >
                 {len}
@@ -159,7 +159,7 @@ export const CreateRoomScreen: React.FC = () => {
                   className={`py-2.5 rounded-xl border font-mono font-bold text-sm transition-colors ${
                     turnDuration === sec
                       ? 'bg-brand-orange text-white border-white/15'
-                      : 'bg-white dark:bg-[#1C1C1E] border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
+                      : 'bg-white dark:bg-[#111113] border-black/10 dark:border-white/12 text-[#111113] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
                   }`}
                 >
                   {sec}s

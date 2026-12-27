@@ -130,7 +130,7 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
                     className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold border transition-all shrink-0 ${
                       isLatest
                         ? 'bg-brand-orange text-white border-white/20 scale-105'
-                        : 'bg-white dark:bg-[#1C1C1E] text-[#1C1C1E]/70 dark:text-[#98989D] border-black/15 dark:border-white/15'
+                        : 'bg-white dark:bg-[#111113] text-[#111113]/70 dark:text-[#98989D] border-black/15 dark:border-white/15'
                     }`}
                   >
                     {index + 1}
@@ -140,7 +140,7 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
                   <div
                     className={`flex-1 flex items-center justify-between px-3 py-2 sm:py-2.5 rounded-xl border transition-all min-w-0 ${
                       isLatest
-                        ? 'bg-white dark:bg-[#1C1C1E] border-brand-orange/60'
+                        ? 'bg-white dark:bg-[#111113] border-brand-orange/60'
                         : 'bg-black/[0.03] dark:bg-[#141416] border-black/10 dark:border-white/10 hover:border-white/20'
                     }`}
                   >
@@ -152,7 +152,7 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
                           className={`w-7.5 h-8.5 sm:w-8 sm:h-9 rounded-lg flex items-center justify-center font-display font-bold text-sm select-none border transition-all ${
                             charIdx === entry.changedIndex
                               ? 'bg-brand-orange text-white border-white/20'
-                              : 'bg-white dark:bg-[#2C2C2E] text-[#1C1C1E] dark:text-[#F5F5F7] border-black/10 dark:border-white/12'
+                              : 'bg-white dark:bg-[#18181B] text-[#111113] dark:text-[#F5F5F7] border-black/10 dark:border-white/12'
                           }`}
                         >
                           {char}

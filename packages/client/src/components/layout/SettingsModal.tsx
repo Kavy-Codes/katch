@@ -108,17 +108,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   };
 
   const EFFECTS_LIST: { id: VFXStyleOption; label: string; icon: React.ReactNode; color: string }[] = [
-    { id: 'rotate', label: 'Auto-Rotate', icon: <RotateCw className="w-3.5 h-3.5" />, color: '#C2532B' },
-    { id: 'pop', label: 'Pop & Reform', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#C2532B' },
-    { id: 'eraser', label: 'Real Eraser', icon: <Eraser className="w-3.5 h-3.5" />, color: '#4A7BB7' },
-    { id: 'electric', label: 'Electric Arc', icon: <Zap className="w-3.5 h-3.5" />, color: '#4A7BB7' },
-    { id: 'burn', label: 'Letter Burn', icon: <Flame className="w-3.5 h-3.5" />, color: '#C2532B' },
-    { id: 'snap', label: 'Thanos Snap', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#C9A23F' },
-    { id: 'ink', label: 'Ink Splash', icon: <Droplet className="w-3.5 h-3.5" />, color: '#4D8B6F' },
-    { id: 'glitch', label: 'Pixel Glitch', icon: <Cpu className="w-3.5 h-3.5" />, color: '#4A7BB7' },
-    { id: 'portal', label: 'Portal Swap', icon: <Compass className="w-3.5 h-3.5" />, color: '#C9A23F' },
+    { id: 'rotate', label: 'Auto-Rotate', icon: <RotateCw className="w-3.5 h-3.5" />, color: '#3B82F6' },
+    { id: 'pop', label: 'Pop & Reform', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#3B82F6' },
+    { id: 'eraser', label: 'Real Eraser', icon: <Eraser className="w-3.5 h-3.5" />, color: '#38BDF8' },
+    { id: 'electric', label: 'Electric Arc', icon: <Zap className="w-3.5 h-3.5" />, color: '#38BDF8' },
+    { id: 'burn', label: 'Letter Burn', icon: <Flame className="w-3.5 h-3.5" />, color: '#3B82F6' },
+    { id: 'snap', label: 'Thanos Snap', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#F59E0B' },
+    { id: 'ink', label: 'Ink Splash', icon: <Droplet className="w-3.5 h-3.5" />, color: '#10B981' },
+    { id: 'glitch', label: 'Pixel Glitch', icon: <Cpu className="w-3.5 h-3.5" />, color: '#38BDF8' },
+    { id: 'portal', label: 'Portal Swap', icon: <Compass className="w-3.5 h-3.5" />, color: '#F59E0B' },
     { id: 'drop', label: 'Letter Drop', icon: <ArrowDownCircle className="w-3.5 h-3.5" />, color: '#8E8E93' },
-    { id: 'random', label: 'Random', icon: <Shuffle className="w-3.5 h-3.5" />, color: '#4D8B6F' },
+    { id: 'random', label: 'Random', icon: <Shuffle className="w-3.5 h-3.5" />, color: '#10B981' },
   ];
 
   return (
@@ -129,16 +129,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="w-full max-w-lg bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/12 rounded-3xl p-6 shadow-2xl flex flex-col gap-5 text-[#1C1C1E] dark:text-[#F5F5F7] max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-lg bg-white dark:bg-[#111113] border border-black/10 dark:border-white/12 rounded-3xl p-6 shadow-2xl flex flex-col gap-5 text-[#111113] dark:text-[#F5F5F7] max-h-[90vh] overflow-y-auto"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3.5">
-              <h2 className="font-display font-bold text-2xl text-[#1C1C1E] dark:text-[#F5F5F7]">
+              <h2 className="font-display font-bold text-2xl text-[#111113] dark:text-[#F5F5F7]">
                 Game Settings
               </h2>
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl text-text-secondary hover:text-[#1C1C1E] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="p-2 rounded-xl text-text-secondary hover:text-[#111113] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -146,7 +146,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
             {/* Appearance / Theme Toggle */}
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#1C1C1E] dark:text-[#F5F5F7]">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#111113] dark:text-[#F5F5F7]">
                 {theme === 'dark' ? (
                   <Moon className="w-4 h-4 text-brand-blue" />
                 ) : (
@@ -164,7 +164,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-colors ${
                     theme === 'light'
                       ? 'bg-brand-orange text-white border-white/15'
-                      : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
+                      : 'bg-white dark:bg-[#18181B] border-black/10 dark:border-white/10 text-[#111113] dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
                   }`}
                 >
                   <Sun className="w-4 h-4" />
@@ -180,7 +180,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-colors ${
                     theme === 'dark'
                       ? 'bg-brand-orange text-white border-white/15'
-                      : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
+                      : 'bg-white dark:bg-[#18181B] border-black/10 dark:border-white/10 text-[#111113] dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
                   }`}
                 >
                   <Moon className="w-4 h-4" />
@@ -225,7 +225,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                       className={`py-2 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-colors ${
                         isSelected
                           ? 'bg-brand-orange/15 border-brand-orange text-brand-orange'
-                          : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-text-secondary dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
+                          : 'bg-white dark:bg-[#18181B] border-black/10 dark:border-white/10 text-text-secondary dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
                       }`}
                     >
                       <span style={{ color: eff.color }}>{eff.icon}</span>
@@ -286,7 +286,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                       className={`py-2 px-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-colors ${
                         isSelected
                           ? 'bg-brand-orange text-white border-white/15'
-                          : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/20'
+                          : 'bg-white dark:bg-[#18181B] border-black/10 dark:border-white/10 text-[#111113] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/20'
                       }`}
                     >
                       <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : t.color}`} />
@@ -373,7 +373,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                       className={`py-2 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-0.5 transition-colors ${
                         isSelected
                           ? 'bg-brand-orange text-white border-white/15'
-                          : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/20'
+                          : 'bg-white dark:bg-[#18181B] border-black/10 dark:border-white/10 text-[#111113] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/20'
                       }`}
                     >
                       <span>{p.label}</span>

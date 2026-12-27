@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --color-orange: #C2532B;
-  --color-blue: #4A7BB7;
-  --color-yellow: #C9A23F;
-  --color-lime: #4D8B6F;
+  --color-orange: #3B82F6;
+  --color-blue: #38BDF8;
+  --color-yellow: #F59E0B;
+  --color-lime: #10B981;
   --color-cream: #F5F5F7;
-  --color-ink: #1C1C1E;
+  --color-ink: #111113;
   --color-white: #FFFFFF;
 
   --bg-deep: #F5F5F7;
@@ -16,19 +16,19 @@
   --bg-raised: #FFFFFF;
   --bg-overlay: #E5E5EA;
 
-  --accent-primary: #C2532B;
-  --accent-primary-hover: #D46239;
-  --accent-secondary: #4A7BB7;
-  --accent-yellow: #C9A23F;
-  --accent-lime: #4D8B6F;
+  --accent-primary: #3B82F6;
+  --accent-primary-hover: #60A5FA;
+  --accent-secondary: #38BDF8;
+  --accent-yellow: #F59E0B;
+  --accent-lime: #10B981;
 
-  --text-primary: #1C1C1E;
+  --text-primary: #111113;
   --text-secondary: #636366;
   --text-tertiary: #8E8E93;
   --text-disabled: #AEAEB2;
 
   --border-default: rgba(0, 0, 0, 0.1);
-  --border-emphasis: #1C1C1E;
+  --border-emphasis: #111113;
 }
 
 /* No sideways scroll on phones — the arena is a fixed-width stage. */
@@ -45,7 +45,7 @@ body {
   background-color: #FFF6E6;
   background-image: radial-gradient(circle at 50% 20%, #FFFBF5 0%, #FFF6E6 85%);
   background-attachment: fixed;
-  color: #24232B;
+  color: #111113;
   min-height: 100vh;
 }
 
@@ -70,10 +70,10 @@ body {
   background: #0A0A0A;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #2C2C2E;
+  background: #18181B;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #C2532B;
+  background: #3B82F6;
 }
 
 /* Crisp Tactile Tile Surface (No chunky 3D lip) */
@@ -83,7 +83,7 @@ body {
   border: 1px solid rgba(0, 0, 0, 0.1);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   border-radius: 14px;
-  color: #1C1C1E;
+  color: #111113;
   transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, border-color 0.15s ease;
   user-select: none;
 }
@@ -97,11 +97,11 @@ body {
 /* Transformed Letter Tile (Apple System Orange) */
 .stone-tile-changed,
 .orange-tile-changed {
-  background: #C2532B;
+  background: #3B82F6;
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 4px 14px rgba(194, 83, 43, 0.22);
+    0 4px 14px rgba(59, 130, 246, 0.22);
   color: #FFFFFF !important;
   border-radius: 14px;
 }
@@ -113,7 +113,7 @@ body {
 }
 .orange-tile-changed.rounded-lg {
   border-radius: 10px;
-  box-shadow: 0 1px 4px rgba(194, 83, 43, 0.2);
+  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.2);
 }
 html.dark .white-tile-surface.rounded-lg {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
@@ -122,8 +122,8 @@ html.dark .white-tile-surface.rounded-lg {
 /* Active / Selected Tile (Apple System Blue) */
 .stone-tile-active,
 .blue-tile-active {
-  border: 2px solid #4A7BB7;
-  box-shadow: 0 0 0 3px rgba(74, 123, 183, 0.22);
+  border: 2px solid #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
 }
 
 /* Arena Card Surfaces */
@@ -136,7 +136,7 @@ html.dark .white-tile-surface.rounded-lg {
 
 /* Dark Panels */
 .game-surface-dark {
-  background: #1C1C1E;
+  background: #111113;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
   color: #F5F5F7;
@@ -152,13 +152,13 @@ html.dark .white-tile-surface.rounded-lg {
    Dark Mode Theme Overrides (Deep Ink Background & Surfaces)
    ========================================================================== */
 html.dark {
-  --color-cream: #1C1C1E;
+  --color-cream: #111113;
   --color-ink: #F5F5F7;
 
   --bg-deep: #000000;
   --bg-base: #0A0A0A;
-  --bg-raised: #1C1C1E;
-  --bg-overlay: #2C2C2E;
+  --bg-raised: #111113;
+  --bg-overlay: #18181B;
 
   --text-primary: #F5F5F7;
   --text-secondary: #98989D;
@@ -176,7 +176,7 @@ html.dark body {
 }
 
 html.dark .game-surface {
-  background: #1C1C1E;
+  background: #111113;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
   color: #F5F5F7;
@@ -184,7 +184,7 @@ html.dark .game-surface {
 
 html.dark .white-tile-surface,
 html.dark .stone-tile-surface {
-  background: #1C1C1E;
+  background: #111113;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -203,28 +203,28 @@ html.dark .stone-tile-surface:hover {
 
 html.dark .stone-tile-changed,
 html.dark .orange-tile-changed {
-  background: #C2532B;
+  background: #3B82F6;
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 4px 14px rgba(194, 83, 43, 0.22);
+    0 4px 14px rgba(59, 130, 246, 0.22);
   color: #FFFFFF !important;
 }
 
 html.dark .stone-tile-active,
 html.dark .blue-tile-active {
-  border: 2px solid #4A7BB7;
-  box-shadow: 0 0 0 3px rgba(74, 123, 183, 0.25);
+  border: 2px solid #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
 }
 
 html.dark ::-webkit-scrollbar-track {
   background: #000000;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #2C2C2E;
+  background: #18181B;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #C2532B;
+  background: #3B82F6;
 }
 
 /* ============================================================================
@@ -251,7 +251,7 @@ html.oled header {
 
 html.oled .stone-tile-surface,
 html.oled .white-tile-surface {
-  background: #1C1C1E !important;
+  background: #111113 !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -270,11 +270,11 @@ html.oled .white-tile-surface:hover {
 
 html.oled .stone-tile-changed,
 html.oled .orange-tile-changed {
-  background: #C2532B !important;
+  background: #3B82F6 !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 4px 14px rgba(194, 83, 43, 0.22) !important;
+    0 4px 14px rgba(59, 130, 246, 0.22) !important;
   color: #FFFFFF !important;
 }
 
@@ -282,9 +282,9 @@ html.oled ::-webkit-scrollbar-track {
   background: #000000 !important;
 }
 html.oled ::-webkit-scrollbar-thumb {
-  background: #2C2C2E !important;
+  background: #18181B !important;
 }
 html.oled ::-webkit-scrollbar-thumb:hover {
-  background: #C2532B !important;
+  background: #3B82F6 !important;
 }
 

@@ -282,15 +282,15 @@ export const PracticeScreen: React.FC = () => {
 
   return (
     <div className="w-full max-w-[1560px] mx-auto flex flex-col justify-between h-full p-2 sm:p-4 sm:h-auto sm:min-h-[calc(100vh-80px)] sm:gap-6 sm:py-4 sm:px-8 xl:px-12 select-none overflow-hidden sm:overflow-visible">
-      {/* Main 3-Column Desktop Layout (Left Rail + Center Arena + Right Intel Wing) */}
-      <div className="w-full flex-1 flex flex-col lg:flex-row gap-4 xl:gap-8 items-center lg:items-start justify-between sm:justify-center min-h-0">
-        {/* Left Wing: Word Chain History Rail — Wide and Expansive on Desktop */}
-        <aside className="hidden lg:flex flex-col w-[380px] xl:w-[420px] shrink-0 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card sticky top-20 min-h-[620px]">
+      {/* Main 3-Column Desktop Layout (Symmetric Left + Center + Right so Arena aligns under KATCH logo) */}
+      <div className="w-full flex-1 flex flex-col lg:grid lg:grid-cols-[290px_minmax(0,1fr)_290px] xl:grid-cols-[330px_minmax(0,1fr)_330px] gap-4 lg:gap-6 xl:gap-8 items-center lg:items-start min-h-0">
+        {/* Left Wing: Word Chain History Rail */}
+        <aside className="hidden lg:flex flex-col w-full bg-brand-white dark:bg-[#111113] border border-black/10 dark:border-white/10 rounded-3xl p-5 sticky top-20 min-h-[600px]">
           <WordHistory history={history} orientation="vertical" />
         </aside>
 
-        {/* Center Stage: The Main Arena — Vertically centered on mobile, 0 scroll */}
-        <div className="w-full max-w-2xl flex-1 flex flex-col items-center justify-between sm:justify-start min-h-0">
+        {/* Center Stage: The Main Arena — Aligned dead-center below KATCH */}
+        <div className="w-full max-w-2xl mx-auto flex-1 flex flex-col items-center justify-between sm:justify-start min-h-0">
           {!isGameOver ? (
             <div className="w-full flex-1 flex flex-col items-center justify-between sm:justify-start sm:game-surface sm:p-7 sm:shadow-card sm:rounded-3xl sm:gap-4 min-h-0">
               <div className="text-center hidden sm:block">
@@ -311,14 +311,14 @@ export const PracticeScreen: React.FC = () => {
                     setShowPracticeHistory(true);
                   }}
                   aria-label={`Word chain: ${score}`}
-                  className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
+                  className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#111113] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
                 >
                   <Flame className="w-3.5 h-3.5 text-brand-lime fill-brand-lime/20" />
                   <span className="font-mono text-brand-orange text-xs font-extrabold">{score}</span>
                 </button>
                 <div
                   aria-label={`Personal best: ${bestScore}`}
-                  className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink/80 dark:text-brand-cream/80 shadow-sm"
+                  className="h-8 px-3 rounded-xl flex items-center gap-1.5 bg-brand-white dark:bg-[#111113] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink/80 dark:text-brand-cream/80 shadow-sm"
                 >
                   <Trophy className="w-3.5 h-3.5 text-brand-yellow fill-brand-yellow/20" />
                   <span className="font-mono text-brand-ink dark:text-brand-cream text-xs font-bold">{bestScore}</span>
@@ -430,9 +430,9 @@ export const PracticeScreen: React.FC = () => {
         </div>
 
         {/* Right Wing: Match Intel & Pro Deck on Desktop */}
-        <aside className="hidden xl:flex xl:col-span-3 flex-col gap-4 sticky top-20">
+        <aside className="hidden lg:flex flex-col w-full gap-4 sticky top-20">
           {/* Card 1: Match Intel & Performance */}
-          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card flex flex-col gap-3">
+          <div className="bg-brand-white dark:bg-[#111113] border border-black/10 dark:border-white/10 rounded-3xl p-5 flex flex-col gap-3">
             <div className="flex items-center justify-between border-b-2 border-brand-ink/5 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-brand-orange" />
@@ -462,7 +462,7 @@ export const PracticeScreen: React.FC = () => {
           </div>
 
           {/* Card 2: Typing Soundswitch */}
-          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card flex flex-col gap-3">
+          <div className="bg-brand-white dark:bg-[#111113] border border-black/10 dark:border-white/10 rounded-3xl p-5 flex flex-col gap-3">
             <div className="flex items-center justify-between border-b-2 border-brand-ink/5 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
                 <Volume2 className="w-4 h-4 text-brand-blue" />
@@ -493,7 +493,7 @@ export const PracticeScreen: React.FC = () => {
           </div>
 
           {/* Card 3: Keyboard Controls & Tips */}
-          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card flex flex-col gap-2.5">
+          <div className="bg-brand-white dark:bg-[#111113] border border-black/10 dark:border-white/10 rounded-3xl p-5 flex flex-col gap-2.5">
             <div className="flex items-center gap-2 border-b-2 border-brand-ink/5 dark:border-white/5 pb-2">
               <Command className="w-4 h-4 text-brand-yellow" />
               <span className="font-display font-extrabold text-xs uppercase tracking-wider text-brand-ink/80 dark:text-brand-cream/80">

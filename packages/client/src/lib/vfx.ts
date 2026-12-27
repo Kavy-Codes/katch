@@ -186,7 +186,7 @@ class VFXEngine {
   // ==========================================================================
   public spawnPopAndReform(rect: DOMRect): void {
     const count = 48;
-    const colors = ['#C2532B', '#4A7BB7', '#C9A23F', '#4D8B6F', '#24232B'];
+    const colors = ['#3B82F6', '#38BDF8', '#F59E0B', '#10B981', '#111113'];
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
@@ -210,7 +210,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(centerX, centerY, '#C2532B', 80);
+    this.spawnShockwave(centerX, centerY, '#3B82F6', 80);
     this.triggerScreenShake(4);
   }
 
@@ -267,7 +267,7 @@ class VFXEngine {
         alpha: 1,
         life: 0,
         maxLife: 26,
-        color: Math.random() > 0.3 ? '#4A7BB7' : '#FFFFFF',
+        color: Math.random() > 0.3 ? '#38BDF8' : '#FFFFFF',
         rotation: 0,
         vRot: 0,
         type: 'spark',
@@ -275,7 +275,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#4A7BB7', 95);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#38BDF8', 95);
     this.triggerScreenShake(7);
   }
 
@@ -299,7 +299,7 @@ class VFXEngine {
     });
 
     // Rising embers
-    const colors = ['#FFF5B8', '#C9A23F', '#C2532B', '#E04B27', '#24232B'];
+    const colors = ['#FFF5B8', '#F59E0B', '#3B82F6', '#E04B27', '#111113'];
     for (let i = 0; i < 70; i++) {
       this.particles.push({
         x: rect.left + Math.random() * rect.width,
@@ -318,7 +318,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#C2532B', 100);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#3B82F6', 100);
     this.triggerScreenShake(8);
   }
 
@@ -332,7 +332,7 @@ class VFXEngine {
       maxLife: 38,
     });
 
-    const colors = ['#C9A23F', '#E5BA64', '#C2532B', '#5A4D41', '#24232B'];
+    const colors = ['#F59E0B', '#E5BA64', '#3B82F6', '#5A4D41', '#111113'];
     for (let i = 0; i < 90; i++) {
       this.particles.push({
         x: rect.left + Math.random() * rect.width,
@@ -351,7 +351,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#C9A23F', 110);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#F59E0B', 110);
     this.triggerScreenShake(7);
   }
 
@@ -360,7 +360,7 @@ class VFXEngine {
   // ==========================================================================
   public spawnInkSplash(rect: DOMRect): void {
     const splats: { x: number; y: number; r: number; color: string }[] = [];
-    const colors = ['#C2532B', '#4A7BB7', '#4D8B6F'];
+    const colors = ['#3B82F6', '#38BDF8', '#10B981'];
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
@@ -413,7 +413,7 @@ class VFXEngine {
       maxLife: 24,
     });
 
-    const colors = ['#4A7BB7', '#C2532B', '#4D8B6F', '#24232B'];
+    const colors = ['#38BDF8', '#3B82F6', '#10B981', '#111113'];
     for (let i = 0; i < 35; i++) {
       this.particles.push({
         x: rect.left + Math.random() * rect.width,
@@ -457,7 +457,7 @@ class VFXEngine {
         alpha: 1,
         life: 0,
         maxLife: 26,
-        color: Math.random() > 0.5 ? '#C9A23F' : '#4A7BB7',
+        color: Math.random() > 0.5 ? '#F59E0B' : '#38BDF8',
         rotation: angle,
         vRot: 0.2,
         type: 'spark',
@@ -465,7 +465,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#4A7BB7', 85);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#38BDF8', 85);
     this.triggerScreenShake(5);
   }
 
@@ -491,12 +491,12 @@ class VFXEngine {
         shape: 'circle',
       });
     }
-    this.spawnShockwave(rect.left + rect.width / 2, rect.bottom, '#24232B25', 60);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.bottom, '#11111325', 60);
     this.triggerScreenShake(6);
   }
 
   // --- Shockwaves & Popups ---
-  public spawnShockwave(x: number, y: number, color = '#C2532B', maxRadius = 90): void {
+  public spawnShockwave(x: number, y: number, color = '#3B82F6', maxRadius = 90): void {
     this.shockwaves.push({
       x,
       y,
@@ -509,7 +509,7 @@ class VFXEngine {
     });
   }
 
-  public spawnFloatingPopup(x: number, y: number, text: string, color = '#C2532B'): void {
+  public spawnFloatingPopup(x: number, y: number, text: string, color = '#3B82F6'): void {
     this.popups.push({
       x,
       y,
@@ -523,8 +523,8 @@ class VFXEngine {
   }
 
   public spawnComicImpact(x: number, y: number, text: string): void {
-    this.spawnFloatingPopup(x, y, text, '#C2532B');
-    this.spawnShockwave(x, y, '#C9A23F', 140);
+    this.spawnFloatingPopup(x, y, text, '#3B82F6');
+    this.spawnShockwave(x, y, '#F59E0B', 140);
     this.triggerScreenShake(10);
   }
 
@@ -591,13 +591,13 @@ class VFXEngine {
       this.ctx.save();
       this.ctx.translate(cx, cy);
       this.ctx.rotate(pt.life * 0.25);
-      this.ctx.strokeStyle = '#4A7BB7';
+      this.ctx.strokeStyle = '#38BDF8';
       this.ctx.lineWidth = 4;
       this.ctx.beginPath();
       this.ctx.arc(0, 0, r, 0, Math.PI * 2);
       this.ctx.stroke();
 
-      this.ctx.strokeStyle = '#C9A23F';
+      this.ctx.strokeStyle = '#F59E0B';
       this.ctx.lineWidth = 2.5;
       this.ctx.beginPath();
       this.ctx.arc(0, 0, r * 0.7, 0, Math.PI * 2);
@@ -615,8 +615,8 @@ class VFXEngine {
 
       if (p < 0.7) {
         this.ctx.save();
-        this.ctx.strokeStyle = '#4A7BB7';
-        this.ctx.shadowColor = '#4A7BB7';
+        this.ctx.strokeStyle = '#38BDF8';
+        this.ctx.shadowColor = '#38BDF8';
         this.ctx.shadowBlur = 10;
         this.ctx.lineWidth = 3;
         this.ctx.globalAlpha = Math.sin(p * Math.PI) * 0.95;
@@ -690,8 +690,8 @@ class VFXEngine {
 
       this.ctx.save();
       if (p < 0.75) {
-        this.ctx.strokeStyle = '#C9A23F';
-        this.ctx.shadowColor = '#C2532B';
+        this.ctx.strokeStyle = '#F59E0B';
+        this.ctx.shadowColor = '#3B82F6';
         this.ctx.shadowBlur = 8;
         this.ctx.lineWidth = 2.5;
         this.ctx.globalAlpha = Math.sin(p * Math.PI) * 0.9;

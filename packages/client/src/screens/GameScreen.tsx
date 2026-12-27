@@ -151,7 +151,7 @@ export const GameScreen: React.FC = () => {
               sounds.playClick();
               getTransport().emit('game:reaction', { emoji: r.codepoint });
             }}
-            className="relative w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 hover:border-brand-orange hover:scale-110 active:scale-95 transition-all shadow-sm"
+            className="relative w-9 h-9 rounded-xl flex items-center justify-center text-lg bg-brand-white dark:bg-[#111113] border-2 border-brand-ink/10 dark:border-white/10 hover:border-brand-orange hover:scale-110 active:scale-95 transition-all shadow-sm"
           >
             <AnimatePresence mode="wait" initial={false}>
               {reactions.find((item) => item.codepoint === r.codepoint) ? (
@@ -182,10 +182,10 @@ export const GameScreen: React.FC = () => {
         ))}
       </div>
 
-      {/* Main 3-Column Desktop Layout (Left Rail + Center Arena + Right Intel Wing) */}
-      <div className="w-full flex-1 flex flex-col lg:flex-row gap-4 xl:gap-8 items-center lg:items-start justify-between sm:justify-center min-h-0">
-        {/* Desktop Left Rail: Word Chain History Ladder — Wide and Expansive */}
-        <aside className="hidden lg:flex flex-col w-[380px] xl:w-[420px] shrink-0 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card sticky top-20 min-h-[620px]">
+      {/* Main 3-Column Desktop Layout (Symmetric Left + Center + Right so Arena aligns under KATCH logo) */}
+      <div className="w-full flex-1 flex flex-col lg:grid lg:grid-cols-[290px_minmax(0,1fr)_290px] xl:grid-cols-[330px_minmax(0,1fr)_330px] gap-4 lg:gap-6 xl:gap-8 items-center lg:items-start min-h-0">
+        {/* Desktop Left Rail: Word Chain History Ladder */}
+        <aside className="hidden lg:flex flex-col w-full bg-brand-white dark:bg-[#111113] border border-black/10 dark:border-white/10 rounded-3xl p-5 sticky top-20 min-h-[600px]">
           <WordHistory history={gameState.wordHistory} orientation="vertical" />
         </aside>
 
@@ -195,7 +195,7 @@ export const GameScreen: React.FC = () => {
           <div className="w-full flex-1 flex flex-col items-center justify-between sm:justify-start sm:game-surface sm:p-7 sm:shadow-card sm:rounded-3xl sm:gap-4 min-h-0">
             {/* Turn Status Heading */}
             <div className="text-center flex flex-col items-center gap-0.5 sm:gap-1">
-              <div className="inline-flex items-center gap-1 sm:gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-mono font-bold text-brand-ink/60 dark:text-brand-cream/60 shadow-sm">
+              <div className="inline-flex items-center gap-1 sm:gap-1.5 bg-brand-white dark:bg-[#111113] border-2 border-brand-ink/10 dark:border-white/10 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-mono font-bold text-brand-ink/60 dark:text-brand-cream/60 shadow-sm">
                 <span>ROUND {gameState.round}</span>
                 <span>•</span>
                 <span>{gameState.config.wordLength} LETTERS</span>
@@ -222,7 +222,7 @@ export const GameScreen: React.FC = () => {
                 setShowGameHistory(true);
               }}
               aria-label={`Match chain: ${gameState.wordHistory.length} words`}
-              className="shrink-0 h-8 px-3 mb-5 rounded-xl sm:hidden flex items-center gap-1.5 bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
+              className="shrink-0 h-8 px-3 mb-5 rounded-xl sm:hidden flex items-center gap-1.5 bg-brand-white dark:bg-[#111113] border-2 border-brand-ink/10 dark:border-white/10 text-brand-ink dark:text-brand-cream shadow-sm focus:outline-none"
             >
               <Flame className="w-3.5 h-3.5 text-brand-lime fill-brand-lime/20" />
               <span className="font-mono text-brand-orange text-xs font-extrabold">{gameState.wordHistory.length}</span>
@@ -312,9 +312,9 @@ export const GameScreen: React.FC = () => {
         </div>
 
         {/* Right Wing: Match Intel Deck on Desktop */}
-        <aside className="hidden xl:flex flex-col w-[330px] xl:w-[350px] shrink-0 gap-4 sticky top-20">
+        <aside className="hidden lg:flex flex-col w-full gap-4 sticky top-20">
           {/* Card 1: Match Intel */}
-          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card flex flex-col gap-3">
+          <div className="bg-brand-white dark:bg-[#111113] border border-black/10 dark:border-white/10 rounded-3xl p-5 flex flex-col gap-3">
             <div className="flex items-center gap-2 border-b-2 border-brand-ink/5 dark:border-white/5 pb-2.5">
               <Swords className="w-4 h-4 text-brand-blue" />
               <span className="font-display font-extrabold text-xs uppercase tracking-wider text-brand-ink/80 dark:text-brand-cream/80">
@@ -340,7 +340,7 @@ export const GameScreen: React.FC = () => {
           </div>
 
           {/* Card 2: Quick Sound Switcher */}
-          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-3xl p-5 shadow-card flex flex-col gap-3">
+          <div className="bg-brand-white dark:bg-[#111113] border border-black/10 dark:border-white/10 rounded-3xl p-5 flex flex-col gap-3">
             <div className="flex items-center justify-between border-b-2 border-brand-ink/5 dark:border-white/5 pb-2.5">
               <div className="flex items-center gap-2">
                 <Volume2 className="w-4 h-4 text-brand-orange" />
@@ -371,7 +371,7 @@ export const GameScreen: React.FC = () => {
           </div>
 
           {/* Card 3: Shortcuts */}
-          <div className="bg-brand-white dark:bg-[#24232B] border-2 border-brand-ink/10 dark:border-white/10 rounded-2xl p-4 shadow-card flex flex-col gap-2.5">
+          <div className="bg-brand-white dark:bg-[#111113] border-2 border-brand-ink/10 dark:border-white/10 rounded-2xl p-4 shadow-card flex flex-col gap-2.5">
             <div className="flex items-center gap-2 border-b-2 border-brand-ink/5 dark:border-white/5 pb-2">
               <Command className="w-4 h-4 text-brand-yellow" />
               <span className="font-display font-extrabold text-xs uppercase tracking-wider text-brand-ink/80 dark:text-brand-cream/80">

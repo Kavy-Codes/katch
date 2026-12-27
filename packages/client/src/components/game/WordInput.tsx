@@ -151,10 +151,10 @@ export const WordInput: React.FC<WordInputProps> = ({
               key={i}
               className={`relative flex-1 max-w-[56px] h-12 sm:h-16 rounded-xl flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl uppercase transition-all ${
                 char
-                  ? 'bg-white dark:bg-[#2C2C2E] text-[#1C1C1E] dark:text-[#F5F5F7] border border-black/10 dark:border-white/15 shadow-sm scale-100'
+                  ? 'bg-white dark:bg-[#18181B] text-[#111113] dark:text-[#F5F5F7] border border-black/10 dark:border-white/15 shadow-sm scale-100'
                   : isCurrentCaret
                   ? 'bg-brand-orange/10 dark:bg-brand-orange/15 border-2 border-brand-orange'
-                  : 'bg-black/5 dark:bg-[#1C1C1E] border border-dashed border-black/15 dark:border-white/15 text-text-disabled'
+                  : 'bg-black/5 dark:bg-[#111113] border border-dashed border-black/15 dark:border-white/15 text-text-disabled'
               }`}
             >
               <AnimatePresence mode="popLayout">
@@ -195,7 +195,7 @@ export const WordInput: React.FC<WordInputProps> = ({
             }
           }}
           aria-label="Backspace"
-          className="p-3 rounded-xl bg-black/5 dark:bg-[#1C1C1E] border border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] font-bold transition-all hover:bg-black/10 dark:hover:bg-[#2C2C2E] active:scale-95 disabled:opacity-30"
+          className="p-3 rounded-xl bg-black/5 dark:bg-[#111113] border border-black/10 dark:border-white/12 text-[#111113] dark:text-[#F5F5F7] font-bold transition-all hover:bg-black/10 dark:hover:bg-[#18181B] active:scale-95 disabled:opacity-30"
           title="Backspace"
         >
           <Delete className="w-5 h-5" />
