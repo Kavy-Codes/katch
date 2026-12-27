@@ -186,7 +186,7 @@ class VFXEngine {
   // ==========================================================================
   public spawnPopAndReform(rect: DOMRect): void {
     const count = 48;
-    const colors = ['#3B82F6', '#38BDF8', '#F59E0B', '#10B981', '#111113'];
+    const colors = ['#FC4C02', '#38BDF8', '#FACC15', '#22C55E', '#111113'];
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
@@ -210,7 +210,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(centerX, centerY, '#3B82F6', 80);
+    this.spawnShockwave(centerX, centerY, '#FC4C02', 80);
     this.triggerScreenShake(4);
   }
 
@@ -299,7 +299,7 @@ class VFXEngine {
     });
 
     // Rising embers
-    const colors = ['#FFF5B8', '#F59E0B', '#3B82F6', '#E04B27', '#111113'];
+    const colors = ['#FFF5B8', '#FACC15', '#FC4C02', '#E04B27', '#111113'];
     for (let i = 0; i < 70; i++) {
       this.particles.push({
         x: rect.left + Math.random() * rect.width,
@@ -318,7 +318,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#3B82F6', 100);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FC4C02', 100);
     this.triggerScreenShake(8);
   }
 
@@ -332,7 +332,7 @@ class VFXEngine {
       maxLife: 38,
     });
 
-    const colors = ['#F59E0B', '#E5BA64', '#3B82F6', '#5A4D41', '#111113'];
+    const colors = ['#FACC15', '#E5BA64', '#FC4C02', '#5A4D41', '#111113'];
     for (let i = 0; i < 90; i++) {
       this.particles.push({
         x: rect.left + Math.random() * rect.width,
@@ -351,7 +351,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#F59E0B', 110);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FACC15', 110);
     this.triggerScreenShake(7);
   }
 
@@ -360,7 +360,7 @@ class VFXEngine {
   // ==========================================================================
   public spawnInkSplash(rect: DOMRect): void {
     const splats: { x: number; y: number; r: number; color: string }[] = [];
-    const colors = ['#3B82F6', '#38BDF8', '#10B981'];
+    const colors = ['#FC4C02', '#38BDF8', '#22C55E'];
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
@@ -413,7 +413,7 @@ class VFXEngine {
       maxLife: 24,
     });
 
-    const colors = ['#38BDF8', '#3B82F6', '#10B981', '#111113'];
+    const colors = ['#38BDF8', '#FC4C02', '#22C55E', '#111113'];
     for (let i = 0; i < 35; i++) {
       this.particles.push({
         x: rect.left + Math.random() * rect.width,
@@ -457,7 +457,7 @@ class VFXEngine {
         alpha: 1,
         life: 0,
         maxLife: 26,
-        color: Math.random() > 0.5 ? '#F59E0B' : '#38BDF8',
+        color: Math.random() > 0.5 ? '#FACC15' : '#38BDF8',
         rotation: angle,
         vRot: 0.2,
         type: 'spark',
@@ -496,7 +496,7 @@ class VFXEngine {
   }
 
   // --- Shockwaves & Popups ---
-  public spawnShockwave(x: number, y: number, color = '#3B82F6', maxRadius = 90): void {
+  public spawnShockwave(x: number, y: number, color = '#FC4C02', maxRadius = 90): void {
     this.shockwaves.push({
       x,
       y,
@@ -509,7 +509,7 @@ class VFXEngine {
     });
   }
 
-  public spawnFloatingPopup(x: number, y: number, text: string, color = '#3B82F6'): void {
+  public spawnFloatingPopup(x: number, y: number, text: string, color = '#FC4C02'): void {
     this.popups.push({
       x,
       y,
@@ -523,8 +523,8 @@ class VFXEngine {
   }
 
   public spawnComicImpact(x: number, y: number, text: string): void {
-    this.spawnFloatingPopup(x, y, text, '#3B82F6');
-    this.spawnShockwave(x, y, '#F59E0B', 140);
+    this.spawnFloatingPopup(x, y, text, '#FC4C02');
+    this.spawnShockwave(x, y, '#FACC15', 140);
     this.triggerScreenShake(10);
   }
 
@@ -597,7 +597,7 @@ class VFXEngine {
       this.ctx.arc(0, 0, r, 0, Math.PI * 2);
       this.ctx.stroke();
 
-      this.ctx.strokeStyle = '#F59E0B';
+      this.ctx.strokeStyle = '#FACC15';
       this.ctx.lineWidth = 2.5;
       this.ctx.beginPath();
       this.ctx.arc(0, 0, r * 0.7, 0, Math.PI * 2);
@@ -690,8 +690,8 @@ class VFXEngine {
 
       this.ctx.save();
       if (p < 0.75) {
-        this.ctx.strokeStyle = '#F59E0B';
-        this.ctx.shadowColor = '#3B82F6';
+        this.ctx.strokeStyle = '#FACC15';
+        this.ctx.shadowColor = '#FC4C02';
         this.ctx.shadowBlur = 8;
         this.ctx.lineWidth = 2.5;
         this.ctx.globalAlpha = Math.sin(p * Math.PI) * 0.9;

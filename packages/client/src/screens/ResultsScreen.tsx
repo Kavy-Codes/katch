@@ -32,7 +32,7 @@ export const ResultsScreen: React.FC = () => {
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#3B82F6', '#F59E0B', '#10B981', '#38BDF8', '#FFFFFF'],
+        colors: ['#FC4C02', '#FACC15', '#22C55E', '#38BDF8', '#FFFFFF'],
       });
     } else {
       sounds.playDefeat();

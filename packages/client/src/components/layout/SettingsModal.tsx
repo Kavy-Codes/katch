@@ -108,17 +108,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   };
 
   const EFFECTS_LIST: { id: VFXStyleOption; label: string; icon: React.ReactNode; color: string }[] = [
-    { id: 'rotate', label: 'Auto-Rotate', icon: <RotateCw className="w-3.5 h-3.5" />, color: '#3B82F6' },
-    { id: 'pop', label: 'Pop & Reform', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#3B82F6' },
+    { id: 'rotate', label: 'Auto-Rotate', icon: <RotateCw className="w-3.5 h-3.5" />, color: '#FC4C02' },
+    { id: 'pop', label: 'Pop & Reform', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FC4C02' },
     { id: 'eraser', label: 'Real Eraser', icon: <Eraser className="w-3.5 h-3.5" />, color: '#38BDF8' },
     { id: 'electric', label: 'Electric Arc', icon: <Zap className="w-3.5 h-3.5" />, color: '#38BDF8' },
-    { id: 'burn', label: 'Letter Burn', icon: <Flame className="w-3.5 h-3.5" />, color: '#3B82F6' },
-    { id: 'snap', label: 'Thanos Snap', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#F59E0B' },
-    { id: 'ink', label: 'Ink Splash', icon: <Droplet className="w-3.5 h-3.5" />, color: '#10B981' },
+    { id: 'burn', label: 'Letter Burn', icon: <Flame className="w-3.5 h-3.5" />, color: '#FC4C02' },
+    { id: 'snap', label: 'Thanos Snap', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FACC15' },
+    { id: 'ink', label: 'Ink Splash', icon: <Droplet className="w-3.5 h-3.5" />, color: '#22C55E' },
     { id: 'glitch', label: 'Pixel Glitch', icon: <Cpu className="w-3.5 h-3.5" />, color: '#38BDF8' },
-    { id: 'portal', label: 'Portal Swap', icon: <Compass className="w-3.5 h-3.5" />, color: '#F59E0B' },
+    { id: 'portal', label: 'Portal Swap', icon: <Compass className="w-3.5 h-3.5" />, color: '#FACC15' },
     { id: 'drop', label: 'Letter Drop', icon: <ArrowDownCircle className="w-3.5 h-3.5" />, color: '#8E8E93' },
-    { id: 'random', label: 'Random', icon: <Shuffle className="w-3.5 h-3.5" />, color: '#10B981' },
+    { id: 'random', label: 'Random', icon: <Shuffle className="w-3.5 h-3.5" />, color: '#22C55E' },
   ];
 
   return (

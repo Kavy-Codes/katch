@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --color-orange: #3B82F6;
+  --color-orange: #FC4C02;
   --color-blue: #38BDF8;
-  --color-yellow: #F59E0B;
-  --color-lime: #10B981;
+  --color-yellow: #FACC15;
+  --color-lime: #22C55E;
   --color-cream: #F5F5F7;
   --color-ink: #111113;
   --color-white: #FFFFFF;
@@ -16,11 +16,11 @@
   --bg-raised: #FFFFFF;
   --bg-overlay: #E5E5EA;
 
-  --accent-primary: #3B82F6;
-  --accent-primary-hover: #60A5FA;
+  --accent-primary: #FC4C02;
+  --accent-primary-hover: #FF6320;
   --accent-secondary: #38BDF8;
-  --accent-yellow: #F59E0B;
-  --accent-lime: #10B981;
+  --accent-yellow: #FACC15;
+  --accent-lime: #22C55E;
 
   --text-primary: #111113;
   --text-secondary: #636366;
@@ -73,7 +73,7 @@ body {
   background: #18181B;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #3B82F6;
+  background: #FC4C02;
 }
 
 /* Crisp Tactile Tile Surface (No chunky 3D lip) */
@@ -97,11 +97,11 @@ body {
 /* Transformed Letter Tile (Apple System Orange) */
 .stone-tile-changed,
 .orange-tile-changed {
-  background: #3B82F6;
+  background: #FC4C02;
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 4px 14px rgba(59, 130, 246, 0.22);
+    0 4px 14px rgba(252, 76, 2, 0.22);
   color: #FFFFFF !important;
   border-radius: 14px;
 }
@@ -113,7 +113,7 @@ body {
 }
 .orange-tile-changed.rounded-lg {
   border-radius: 10px;
-  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 1px 4px rgba(252, 76, 2, 0.2);
 }
 html.dark .white-tile-surface.rounded-lg {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
@@ -203,11 +203,11 @@ html.dark .stone-tile-surface:hover {
 
 html.dark .stone-tile-changed,
 html.dark .orange-tile-changed {
-  background: #3B82F6;
+  background: #FC4C02;
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 4px 14px rgba(59, 130, 246, 0.22);
+    0 4px 14px rgba(252, 76, 2, 0.22);
   color: #FFFFFF !important;
 }
 
@@ -224,7 +224,7 @@ html.dark ::-webkit-scrollbar-thumb {
   background: #18181B;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #3B82F6;
+  background: #FC4C02;
 }
 
 /* ============================================================================
@@ -270,11 +270,11 @@ html.oled .white-tile-surface:hover {
 
 html.oled .stone-tile-changed,
 html.oled .orange-tile-changed {
-  background: #3B82F6 !important;
+  background: #FC4C02 !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 4px 14px rgba(59, 130, 246, 0.22) !important;
+    0 4px 14px rgba(252, 76, 2, 0.22) !important;
   color: #FFFFFF !important;
 }
 
@@ -285,6 +285,6 @@ html.oled ::-webkit-scrollbar-thumb {
   background: #18181B !important;
 }
 html.oled ::-webkit-scrollbar-thumb:hover {
-  background: #3B82F6 !important;
+  background: #FC4C02 !important;
 }
 
