@@ -2,18 +2,139 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect y='8' width='100' height='92' rx='20' fill='%23BF3716'/><rect width='100' height='92' rx='20' fill='%23FF613D'/><text x='50' y='67' font-size='62' font-family='sans-serif' font-weight='900' fill='white' text-anchor='middle'>K</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Katch</title>
-    <meta name="description" content="Change one letter. Beat the clock. Outlast your opponent. The browser-based multiplayer word battle game." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23FF9F0A'/><text x='50' y='69' font-size='60' font-family='sans-serif' font-weight='800' fill='%23000000' text-anchor='middle'>K</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Katch — Free Multiplayer Word Game</title>
+    <meta name="description" content="Change one letter, beat the clock, outlast your opponent. Katch is a free browser word game for solo play or timed duels with friends. No download." />
+    <link rel="canonical" href="https://katch.puto.me/" />
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Katch" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://katch.puto.me/" />
+    <meta property="og:title" content="Katch — Free Multiplayer Word Game" />
+    <meta property="og:description" content="Change one letter, beat the clock, outlast your opponent. Play a free word game solo or against a friend, right in your browser." />
+    <meta property="og:image" content="https://katch.puto.me/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tactile letter tiles spelling KATCH on a dark tabletop" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Katch — Free Multiplayer Word Game" />
+    <meta name="twitter:description" content="Change one letter, beat the clock, outlast your opponent. Play free in your browser." />
+    <meta name="twitter:image" content="https://katch.puto.me/og-image.png" />
+    <meta name="twitter:image:alt" content="Tactile letter tiles spelling KATCH on a dark tabletop" />
+
+    <link rel="alternate" type="text/markdown" href="./index.md" />
+    <link rel="describedby" href="./llms.txt" />
 
     <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://katch.puto.me/#organization",
+          "name": "Katch",
+          "url": "https://katch.puto.me/",
+          "sameAs": [
+            "https://github.com/Kavy-Codes/katch",
+            "https://kavy-codes.github.io/katch/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://katch.puto.me/#website",
+          "name": "Katch",
+          "url": "https://katch.puto.me/",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://katch.puto.me/#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://katch.puto.me/#webpage",
+          "url": "https://katch.puto.me/",
+          "name": "Katch — Free Multiplayer Word Game",
+          "description": "Change one letter, beat the clock, outlast your opponent. A free browser word game for solo play or timed duels.",
+          "isPartOf": { "@id": "https://katch.puto.me/#website" },
+          "mainEntity": { "@id": "https://katch.puto.me/#game" },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://katch.puto.me/og-image.png",
+            "width": 1200,
+            "height": 630
+          }
+        },
+        {
+          "@type": "VideoGame",
+          "@id": "https://katch.puto.me/#game",
+          "name": "Katch",
+          "alternateName": "Katch word game",
+          "description": "A turn-based word ladder game. Change exactly one letter of the current word to make another valid word before a 30-second (or 15-second speed) timer expires. Play a duel with a friend using a six-character room code, or build a streak in offline Solo Practice.",
+          "url": "https://katch.puto.me/",
+          "image": "https://katch.puto.me/og-image.png",
+          "applicationCategory": "Game",
+          "applicationSubCategory": "Word Game",
+          "operatingSystem": "Any modern web browser on desktop or mobile",
+          "gamePlatform": ["Web browser", "iOS", "Android"],
+          "playMode": ["https://schema.org/MultiPlayer", "https://schema.org/SinglePlayer"],
+          "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2 },
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://katch.puto.me/"
+          },
+          "featureList": "Classic Duel 30-second turns, Speed Duel 15-second turns, offline Solo Practice, six-character room codes, nine word-change visual effects, four keyboard sound profiles, light/dark/OLED themes",
+          "keywords": "word game, word ladder, multiplayer word game, one letter word game, free browser game, word battle",
+          "author": { "@id": "https://katch.puto.me/#organization" },
+          "publisher": { "@id": "https://katch.puto.me/#organization" },
+          "sameAs": "https://github.com/Kavy-Codes/katch",
+          "mainEntityOfPage": { "@id": "https://katch.puto.me/#webpage" }
+        }
+      ]
+    }
+    </script>
+    <style>
+      .seo-shell { max-width: 720px; margin: 0 auto; padding: 48px 22px 72px; font-family: Inter, system-ui, sans-serif; line-height: 1.65; }
+      .seo-shell h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 14px; }
+      .seo-shell h2 { font-size: 1.3rem; margin: 34px 0 10px; }
+      .seo-shell a { color: #ff8a68; }
+      .seo-shell li { margin-bottom: 8px; }
+    </style>
   </head>
   <body class="bg-bg-deep text-text-primary antialiased selection:bg-accent-primary selection:text-bg-deep overflow-x-hidden">
-    <div id="root"></div>
+    <div id="root">
+      <div class="seo-shell">
+        <h1>Katch is a free word game you can play right now</h1>
+        <p>Change one letter, beat the clock, outlast your opponent. Katch is a browser word game built on the word ladder mechanic. Open it on desktop or mobile, alone or with a friend. No download or account.</p>
+        <p><a href="./how-to-play.html">Read the full rules for Katch</a>.</p>
+        <h2>How to play Katch</h2>
+        <ol>
+          <li>You get a starting word, for example CAST.</li>
+          <li>Change exactly one letter to make another real word, such as FAST.</li>
+          <li>The word must appear in the ENABLE tournament word list, and it cannot repeat a word from the match.</li>
+          <li>Each turn has a timer. If your clock reaches zero, you are eliminated. The last player standing wins.</li>
+        </ol>
+        <h2>Game modes</h2>
+        <p>Classic Duel gives you 30 seconds per turn. Speed Duel cuts that to 15 seconds. Solo Practice is an endless offline chain with a streak counter and personal best.</p>
+        <h2>Playing a friend</h2>
+        <p>Create a room, share the six-character room code, and play a timed duel. The server validates each word and owns the clock. A saved session token restores your seat after a dropped connection.</p>
+        <h2>Where to play</h2>
+        <p>Katch runs in any modern browser. Solo Practice works offline after the page loads.</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

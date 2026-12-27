@@ -60,7 +60,7 @@ katch/
 │           │   │   └── PlayerIndicator.tsx # Avatar badges, active reticles, elimination tags
 │           │   ├── layout/
 │           │   │   ├── Header.tsx          # Tactile [K]ATCH branding, theme switcher, profile trigger
-│           │   │   ├── ProfileModal.tsx    # Google Login & profile card with career statistics
+│           │   │   ├── ProfileModal.tsx    # Local profile card with personal records
 │           │   │   └── SettingsModal.tsx   # VFX picker, Theme switcher, audio sliders, typing profiles
 │           │   └── ui/                     # Button, Input, Card, Badge, Toast
 │           ├── screens/
@@ -74,7 +74,7 @@ katch/
 │           ├── stores/
 │           │   ├── gameStore.ts            # Socket state, current room, match status, notifications
 │           │   ├── settingsStore.ts        # Theme (Light/Dark/OLED), Audio, VFX style, Typing profile
-│           │   └── authStore.ts            # Google profile, career matches, wins, streak records
+│           │   └── profileStore.ts         # Local name, avatar, personal records (no accounts)
 │           ├── lib/
 │           │   ├── offline-dictionary.ts   # 3,903 4-letter tournament words bundled for offline play
 │           │   ├── sounds.ts               # Procedural Web Audio (14 game SFX + 4 mechanical typing profiles)

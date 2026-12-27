@@ -1,0 +1,50 @@
+# Katch: complete reference
+
+Katch is a free, browser-based word game built on the word ladder mechanic. You get a word and change exactly one letter to make another valid word before a countdown ends. It is designed for quick sessions on desktop and mobile. There is no download, no account, and no sign-up.
+
+Official site: https://katch.puto.me/
+Mirror: https://kavy-codes.github.io/katch/
+Source: https://github.com/Kavy-Codes/katch
+
+## Core rules
+
+1. Both players see the same starting word, for example CAST.
+2. On your turn you submit a real word that differs from the current word by exactly one letter. FAST is a valid move from CAST.
+3. The word must appear in the ENABLE tournament word list.
+4. You cannot play a word that has already appeared in the current match.
+5. Each turn has a countdown. Classic Duel gives 30 seconds, Speed Duel gives 15 seconds.
+6. If your timer reaches zero, you are eliminated. The last player standing wins.
+
+## Game modes
+
+Classic Duel: a two-player match with a 30-second turn timer. Rooms can be set to 3, 4, 5, or 6 letter words.
+
+Speed Duel: the same rules with a 15-second turn timer.
+
+Solo Practice: an endless offline chain. A valid word refills the timer, and the game tracks your current streak and personal best. It uses a bundled 4-letter word list and works without a network connection after the page has loaded.
+
+## Playing online
+
+Create a room and share the six-character room code. A friend enters the code on the join screen. The server owns the timer and validates every move, so neither player can cheat by changing their local clock or word list. Reconnecting with the saved session token restores your seat after a drop.
+
+## Platforms and access
+
+Katch runs in any modern browser on Windows, macOS, Linux, iOS, and Android. Physical keyboards and the on-screen keyboard both work. The game has light, dark, and OLED themes, nine word-change visual effects, procedural sound effects, and four mechanical typing sound profiles.
+
+## Frequently asked questions
+
+What is Katch? A free browser word game where you change one letter at a time to make new words against a clock.
+
+How do you play Katch? Change exactly one letter of the current word to make another real word before the timer expires. The last player left wins.
+
+Can you play Katch alone? Yes. Solo Practice is offline and tracks your streak and personal best.
+
+Is Katch free? Yes. There is no download, account, or paywall.
+
+Do you need to download Katch? No. Open the site in a browser.
+
+How long is a turn? 30 seconds in Classic Duel and 15 seconds in Speed Duel.
+
+Can you play Katch on a phone? Yes. The game supports touch input through an on-screen keyboard and works in a mobile browser.
+
+Which words count? Words in the ENABLE tournament word list, with exactly one letter changed from the previous word and no repeats within the match.

@@ -18,19 +18,25 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = process.env.PORT || 3001;
-const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+const ALLOWED_ORIGINS = new Set([
+  process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  'https://katch.puto.me',
+  'https://kavy-codes.github.io',
+  'http://localhost:5173',
+]);
+
+const corsOrigin = (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+  callback(null, !origin || ALLOWED_ORIGINS.has(origin));
+};
 
 const app = express();
-app.use(cors({ origin: '*' }));
+app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 
 const server = http.createServer(app);
 
 const io = new SocketIOServer(server, {
-  cors: {
-    origin: '*',
-    methods: ['GET', 'POST'],
-  },
+  cors: { origin: corsOrigin, methods: ['GET', 'POST'] },
   pingInterval: 10000,
   pingTimeout: 5000,
 });
@@ -53,13 +59,6 @@ app.get('/api/health', (_req, res) => {
     game: 'katch',
     timestamp: Date.now(),
     dictionaryReady: dictionaryService.isReady(),
-  });
-});
-
-app.get('/api/stats', (_req, res) => {
-  res.json({
-    activeRooms: (roomManager as any).roomsByCode?.size ?? 0,
-    timestamp: Date.now(),
   });
 });
 

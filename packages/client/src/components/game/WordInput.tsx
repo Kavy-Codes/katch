@@ -151,10 +151,10 @@ export const WordInput: React.FC<WordInputProps> = ({
               key={i}
               className={`relative flex-1 max-w-[56px] h-12 sm:h-16 rounded-xl flex items-center justify-center font-display font-extrabold text-2xl sm:text-3xl uppercase transition-all ${
                 char
-                  ? 'bg-white dark:bg-[#FFFFFF] text-brand-ink border-2 border-brand-ink/15 dark:border-white/30 shadow-[0_3px_0_#C4B5A0] sm:shadow-[0_4px_0_#C4B5A0] dark:shadow-[0_3px_0_#C4B5A0,0_6px_14px_rgba(0,0,0,0.55)] scale-100'
+                  ? 'bg-white dark:bg-[#2C2C2E] text-[#1C1C1E] dark:text-[#F5F5F7] border border-black/10 dark:border-white/15 shadow-sm scale-100'
                   : isCurrentCaret
-                  ? 'bg-brand-cream/80 dark:bg-brand-orange/20 border-2 border-brand-orange shadow-[0_0_12px_rgba(255,97,61,0.25)]'
-                  : 'bg-bg-overlay/60 dark:bg-[#1C1B24] border-2 border-dashed border-border-default dark:border-white/15 text-text-disabled shadow-inner'
+                  ? 'bg-brand-orange/10 dark:bg-brand-orange/15 border-2 border-brand-orange'
+                  : 'bg-black/5 dark:bg-[#1C1C1E] border border-dashed border-black/15 dark:border-white/15 text-text-disabled'
               }`}
             >
               <AnimatePresence mode="popLayout">
@@ -195,7 +195,7 @@ export const WordInput: React.FC<WordInputProps> = ({
             }
           }}
           aria-label="Backspace"
-          className="p-3 rounded-xl bg-brand-cream/80 dark:bg-white/10 text-brand-ink/80 dark:text-brand-cream font-bold transition-all shadow-[0_4px_0_#D5C5AE] dark:shadow-[0_4px_0_#15141D] hover:bg-brand-cream dark:hover:bg-white/20 active:translate-y-1 active:shadow-none disabled:opacity-30 disabled:shadow-none"
+          className="p-3 rounded-xl bg-black/5 dark:bg-[#1C1C1E] border border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] font-bold transition-all hover:bg-black/10 dark:hover:bg-[#2C2C2E] active:scale-95 disabled:opacity-30"
           title="Backspace"
         >
           <Delete className="w-5 h-5" />

@@ -108,37 +108,37 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   };
 
   const EFFECTS_LIST: { id: VFXStyleOption; label: string; icon: React.ReactNode; color: string }[] = [
-    { id: 'rotate', label: 'Auto-Rotate', icon: <RotateCw className="w-3.5 h-3.5" />, color: '#FF613D' },
-    { id: 'pop', label: 'Pop & Reform', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FF613D' },
-    { id: 'eraser', label: 'Real Eraser', icon: <Eraser className="w-3.5 h-3.5" />, color: '#405CFF' },
-    { id: 'electric', label: 'Electric Arc', icon: <Zap className="w-3.5 h-3.5" />, color: '#405CFF' },
-    { id: 'burn', label: 'Letter Burn', icon: <Flame className="w-3.5 h-3.5" />, color: '#FF613D' },
-    { id: 'snap', label: 'Thanos Snap', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FFD84D' },
-    { id: 'ink', label: 'Ink Splash', icon: <Droplet className="w-3.5 h-3.5" />, color: '#B8E66B' },
-    { id: 'glitch', label: 'Pixel Glitch', icon: <Cpu className="w-3.5 h-3.5" />, color: '#405CFF' },
-    { id: 'portal', label: 'Portal Swap', icon: <Compass className="w-3.5 h-3.5" />, color: '#FFD84D' },
-    { id: 'drop', label: 'Letter Drop', icon: <ArrowDownCircle className="w-3.5 h-3.5" />, color: '#24232B' },
-    { id: 'random', label: 'Random', icon: <Shuffle className="w-3.5 h-3.5" />, color: '#B8E66B' },
+    { id: 'rotate', label: 'Auto-Rotate', icon: <RotateCw className="w-3.5 h-3.5" />, color: '#FF9F0A' },
+    { id: 'pop', label: 'Pop & Reform', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FF9F0A' },
+    { id: 'eraser', label: 'Real Eraser', icon: <Eraser className="w-3.5 h-3.5" />, color: '#0A84FF' },
+    { id: 'electric', label: 'Electric Arc', icon: <Zap className="w-3.5 h-3.5" />, color: '#0A84FF' },
+    { id: 'burn', label: 'Letter Burn', icon: <Flame className="w-3.5 h-3.5" />, color: '#FF9F0A' },
+    { id: 'snap', label: 'Thanos Snap', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FFD60A' },
+    { id: 'ink', label: 'Ink Splash', icon: <Droplet className="w-3.5 h-3.5" />, color: '#30D158' },
+    { id: 'glitch', label: 'Pixel Glitch', icon: <Cpu className="w-3.5 h-3.5" />, color: '#0A84FF' },
+    { id: 'portal', label: 'Portal Swap', icon: <Compass className="w-3.5 h-3.5" />, color: '#FFD60A' },
+    { id: 'drop', label: 'Letter Drop', icon: <ArrowDownCircle className="w-3.5 h-3.5" />, color: '#8E8E93' },
+    { id: 'random', label: 'Random', icon: <Shuffle className="w-3.5 h-3.5" />, color: '#30D158' },
   ];
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-ink/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="w-full max-w-lg bg-white dark:bg-[#24232B] border-2 border-border-default dark:border-white/15 rounded-3xl p-6 shadow-2xl flex flex-col gap-5 text-brand-ink dark:text-brand-cream max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-lg bg-white dark:bg-[#1C1C1E] border border-black/10 dark:border-white/12 rounded-3xl p-6 shadow-2xl flex flex-col gap-5 text-[#1C1C1E] dark:text-[#F5F5F7] max-h-[90vh] overflow-y-auto"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b-2 border-border-default dark:border-white/10 pb-3.5">
-              <h2 className="font-display font-extrabold text-2xl text-brand-ink dark:text-brand-cream">
+            <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3.5">
+              <h2 className="font-display font-bold text-2xl text-[#1C1C1E] dark:text-[#F5F5F7]">
                 Game Settings
               </h2>
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl text-text-secondary hover:text-brand-ink dark:hover:text-brand-cream hover:bg-brand-cream/60 dark:hover:bg-white/10 transition-colors"
+                className="p-2 rounded-xl text-text-secondary hover:text-[#1C1C1E] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -146,11 +146,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
             {/* Appearance / Theme Toggle */}
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-brand-ink dark:text-brand-cream">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#1C1C1E] dark:text-[#F5F5F7]">
                 {theme === 'dark' ? (
                   <Moon className="w-4 h-4 text-brand-blue" />
                 ) : (
-                  <Sun className="w-4 h-4 text-brand-yellow" />
+                  <Sun className="w-4 h-4 text-brand-orange" />
                 )}
                 <span>Theme Appearance</span>
               </div>
@@ -161,14 +161,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                     sounds.playClick();
                     setTheme('light');
                   }}
-                  className={`py-2.5 px-3 rounded-xl border-2 text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                  className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-colors ${
                     theme === 'light'
-                      ? 'bg-brand-orange text-white border-brand-orange shadow-[0_3px_0_#BF3716]'
-                      : 'bg-white dark:bg-[#1E1D26] border-border-default dark:border-white/10 text-brand-ink dark:text-brand-cream/70 hover:border-brand-ink/30'
+                      ? 'bg-brand-orange text-black border-white/15'
+                      : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
                   }`}
                 >
                   <Sun className="w-4 h-4" />
-                  <span>Warm Cream (Light)</span>
+                  <span>Light</span>
                 </button>
 
                 <button
@@ -177,14 +177,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                     sounds.playClick();
                     setTheme('dark');
                   }}
-                  className={`py-2.5 px-3 rounded-xl border-2 text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                  className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-colors ${
                     theme === 'dark'
-                      ? 'bg-brand-orange text-white border-brand-orange shadow-[0_3px_0_#BF3716]'
-                      : 'bg-white dark:bg-[#1E1D26] border-border-default dark:border-white/10 text-brand-ink dark:text-brand-cream/70 hover:border-brand-ink/30'
+                      ? 'bg-brand-orange text-black border-white/15'
+                      : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
                   }`}
                 >
                   <Moon className="w-4 h-4" />
-                  <span>Deep Ink (Dark)</span>
+                  <span>Pure Black (Dark)</span>
                 </button>
               </div>
             </div>
@@ -222,10 +222,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                       key={eff.id}
                       type="button"
                       onClick={() => triggerLivePreview(eff.id)}
-                      className={`py-2 px-2 rounded-xl border-2 text-xs font-bold flex flex-col items-center gap-1 transition-all ${
+                      className={`py-2 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-colors ${
                         isSelected
-                          ? 'bg-brand-cream/80 dark:bg-brand-orange/20 border-brand-orange text-brand-orange shadow-[0_3px_0_#BF3716]'
-                          : 'bg-white dark:bg-[#1E1D26] border-border-default dark:border-white/10 text-text-secondary dark:text-brand-cream/70 hover:border-brand-ink/30 hover:bg-brand-cream/30 dark:hover:bg-white/5'
+                          ? 'bg-brand-orange/15 border-brand-orange text-brand-orange'
+                          : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-text-secondary dark:text-[#98989D] hover:border-black/25 dark:hover:border-white/20'
                       }`}
                     >
                       <span style={{ color: eff.color }}>{eff.icon}</span>
@@ -283,15 +283,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                         sounds.playClick();
                         setTheme(t.id);
                       }}
-                      className={`py-2 px-2.5 rounded-xl border-2 text-xs font-bold flex flex-col items-center gap-1 transition-all ${
+                      className={`py-2 px-2.5 rounded-xl border text-xs font-bold flex flex-col items-center gap-1 transition-colors ${
                         isSelected
-                          ? 'bg-brand-orange text-white border-brand-orange shadow-[0_3px_0_#BF3716]'
-                          : 'bg-white dark:bg-[#1E1D26] border-border-default dark:border-white/10 text-brand-ink dark:text-brand-cream/80 hover:border-brand-ink/30 hover:bg-brand-cream/30 dark:hover:bg-white/5'
+                          ? 'bg-brand-orange text-black border-white/15'
+                          : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/20'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 ${isSelected ? 'text-white' : t.color}`} />
+                      <Icon className={`w-4 h-4 ${isSelected ? 'text-black' : t.color}`} />
                       <span>{t.label}</span>
-                      <span className={`text-[10px] ${isSelected ? 'text-white/80' : 'text-text-secondary dark:text-brand-cream/50'}`}>
+                      <span className={`text-[10px] ${isSelected ? 'text-black/75' : 'text-text-secondary dark:text-[#98989D]'}`}>
                         {t.desc}
                       </span>
                     </button>
@@ -370,14 +370,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                         setTypingProfile(p.id);
                         sounds.playTypingSound(p.id);
                       }}
-                      className={`py-2 px-2 rounded-xl border-2 text-xs font-bold flex flex-col items-center gap-0.5 transition-all ${
+                      className={`py-2 px-2 rounded-xl border text-xs font-bold flex flex-col items-center gap-0.5 transition-colors ${
                         isSelected
-                          ? 'bg-brand-orange text-white border-brand-orange shadow-[0_3px_0_#BF3716]'
-                          : 'bg-white dark:bg-[#1E1D26] border-border-default dark:border-white/10 text-brand-ink dark:text-brand-cream/70 hover:border-brand-ink/30 hover:bg-brand-cream/30 dark:hover:bg-white/5'
+                          ? 'bg-brand-orange text-black border-white/15'
+                          : 'bg-white dark:bg-[#2C2C2E] border-black/10 dark:border-white/10 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/20'
                       }`}
                     >
                       <span>{p.label}</span>
-                      <span className={`text-[10px] ${isSelected ? 'text-white/80' : 'text-text-secondary dark:text-brand-cream/50'}`}>
+                      <span className={`text-[10px] ${isSelected ? 'text-black/75' : 'text-text-secondary dark:text-[#98989D]'}`}>
                         {p.desc}
                       </span>
                     </button>

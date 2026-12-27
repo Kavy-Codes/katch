@@ -6,7 +6,7 @@
 
 import { DurableObject } from 'cloudflare:workers';
 import type { GameConfig, GameState, Player } from '@katch/engine';
-import { createGame, startGame, submitMove, expireTurn, computeMatchStats } from '@katch/engine';
+import { createGame, startGame, submitMove, expireTurn, computeMatchStats, validateConfig } from '@katch/engine';
 import { dictionaryFor, randomStartingWord } from './dictionary.js';
 import type {
   AckMessage,
@@ -26,6 +26,7 @@ interface PendingAlarm {
 interface RoomSession {
   playerId: string;
   playerName: string;
+  issuedAt: number;
 }
 
 interface RoomState {
@@ -47,6 +48,7 @@ export interface Env {
 export class RoomDO extends DurableObject<Env> {
   private state: RoomState | null = null;
   private readonly ready: Promise<void>;
+  private readonly eventHits = new Map<string, { count: number; resetAt: number }>();
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -81,7 +83,7 @@ export class RoomDO extends DurableObject<Env> {
     await this.ready;
     const host: Player = {
       id: input.hostId,
-      name: input.playerName || 'Player 1',
+      name: input.playerName.slice(0, 15) || 'Player 1',
       isHost: true,
       isReady: true,
       isConnected: true,
@@ -97,7 +99,7 @@ export class RoomDO extends DurableObject<Env> {
       hostId: input.hostId,
       gameState: createGame(input.roomId, input.config, [host]),
       sessions: {
-        [input.sessionToken]: { playerId: input.hostId, playerName: host.name },
+        [input.sessionToken]: { playerId: input.hostId, playerName: host.name, issuedAt: Date.now() },
       },
       lastActiveAt: Date.now(),
       countdown: null,
@@ -119,7 +121,7 @@ export class RoomDO extends DurableObject<Env> {
     }
 
     const playerId = crypto.randomUUID();
-    const name = input.playerName.trim() || `Player ${state.gameState.players.length + 1}`;
+    const name = input.playerName.trim().slice(0, 15) || `Player ${state.gameState.players.length + 1}`;
     const player: Player = {
       id: playerId,
       name,
@@ -134,7 +136,7 @@ export class RoomDO extends DurableObject<Env> {
 
     state.gameState.players.push(player);
     state.gameState.activePlayerIds.push(playerId);
-    state.sessions[input.sessionToken] = { playerId, playerName: name };
+    state.sessions[input.sessionToken] = { playerId, playerName: name, issuedAt: Date.now() };
     state.lastActiveAt = Date.now();
     await this.persist();
 
@@ -150,6 +152,11 @@ export class RoomDO extends DurableObject<Env> {
     const state = await this.room();
     const session = state.sessions[token];
     if (!session) return null;
+    if (Date.now() - session.issuedAt > 24 * 60 * 60 * 1000) {
+      delete state.sessions[token];
+      await this.persist();
+      return null;
+    }
     return { ...session, gameState: state.gameState };
   }
 
@@ -192,6 +199,18 @@ export class RoomDO extends DurableObject<Env> {
     return new Response(null, { status: 101, webSocket: client });
   }
 
+  private allowEvent(playerId: string): boolean {
+    const now = Date.now();
+    const entry = this.eventHits.get(playerId);
+    if (!entry || now >= entry.resetAt) {
+      if (this.eventHits.size > 100) this.eventHits.clear();
+      this.eventHits.set(playerId, { count: 1, resetAt: now + 60_000 });
+      return true;
+    }
+    entry.count += 1;
+    return entry.count <= 60;
+  }
+
   async webSocketMessage(ws: WebSocket, message: string | ArrayBuffer): Promise<void> {
     let msg: ClientMessage;
     try {
@@ -214,6 +233,11 @@ export class RoomDO extends DurableObject<Env> {
       if (msg.id) this.send(ws, 'ack', { ackId: msg.id, ok, response } satisfies AckMessage);
     };
 
+    if (!this.allowEvent(attachment.playerId)) {
+      ack(false, { error: 'RATE_LIMITED' });
+      return;
+    }
+
     switch (msg.event) {
       case 'lobby:ready': {
         if (state.gameState.phase !== 'LOBBY') return;
@@ -229,10 +253,16 @@ export class RoomDO extends DurableObject<Env> {
 
       case 'lobby:config': {
         if (state.hostId !== attachment.playerId || state.gameState.phase !== 'LOBBY') return;
-        const partial = msg.payload as Partial<GameConfig>;
-        if (partial?.turnDuration) state.gameState.config.turnDuration = partial.turnDuration;
-        if (partial?.wordLength) state.gameState.config.wordLength = partial.wordLength;
-        if (partial?.mode) state.gameState.config.mode = partial.mode;
+        const partial = msg.payload as Partial<GameConfig> | null;
+        if (!partial || typeof partial !== 'object') {
+          ack(false, { error: 'INVALID_CONFIG' });
+          return;
+        }
+        const next: Partial<GameConfig> = { ...state.gameState.config };
+        if (typeof partial.turnDuration === 'number') next.turnDuration = partial.turnDuration;
+        if (typeof partial.wordLength === 'number') next.wordLength = partial.wordLength;
+        if (typeof partial.mode === 'string') next.mode = partial.mode;
+        state.gameState.config = validateConfig(next);
         await this.persist();
         this.broadcast('lobby:update', this.lobbyPayload(state));
         ack(true);
@@ -328,10 +358,15 @@ export class RoomDO extends DurableObject<Env> {
       }
 
       case 'game:reaction': {
+        const emoji = msg.payload?.emoji;
+        if (typeof emoji !== 'string' || !/^[0-9a-f]{3,16}$/.test(emoji)) {
+          ack(false, { error: 'INVALID_REACTION' });
+          return;
+        }
         this.broadcast('game:reaction', {
           playerId: attachment.playerId,
           playerName: session.playerName,
-          emoji: String(msg.payload?.emoji ?? ''),
+          emoji,
         });
         ack(true);
         return;

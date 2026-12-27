@@ -62,10 +62,10 @@ export const Timer: React.FC<TimerProps> = ({
   const isWarning = remainingSeconds > 5 && remainingSeconds <= 10;
 
   const color = isCritical
-    ? '#FF613D' // Electric Orange pulse
+    ? '#FF453A' // Apple System Red pulse
     : isWarning
-    ? '#FFD84D' // Citrus Yellow
-    : '#FF613D'; // Electric Orange default
+    ? '#FFD60A' // Apple System Yellow
+    : '#FF9F0A'; // Apple System Orange default
 
   // Calculate tip angle for glowing comet head
   const angle = fraction * 360 - 90;

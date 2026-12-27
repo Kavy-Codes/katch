@@ -186,7 +186,7 @@ class VFXEngine {
   // ==========================================================================
   public spawnPopAndReform(rect: DOMRect): void {
     const count = 48;
-    const colors = ['#FF613D', '#405CFF', '#FFD84D', '#B8E66B', '#24232B'];
+    const colors = ['#FF9F0A', '#0A84FF', '#FFD60A', '#30D158', '#24232B'];
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
@@ -210,7 +210,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(centerX, centerY, '#FF613D', 80);
+    this.spawnShockwave(centerX, centerY, '#FF9F0A', 80);
     this.triggerScreenShake(4);
   }
 
@@ -267,7 +267,7 @@ class VFXEngine {
         alpha: 1,
         life: 0,
         maxLife: 26,
-        color: Math.random() > 0.3 ? '#405CFF' : '#FFFFFF',
+        color: Math.random() > 0.3 ? '#0A84FF' : '#FFFFFF',
         rotation: 0,
         vRot: 0,
         type: 'spark',
@@ -275,7 +275,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#405CFF', 95);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#0A84FF', 95);
     this.triggerScreenShake(7);
   }
 
@@ -299,7 +299,7 @@ class VFXEngine {
     });
 
     // Rising embers
-    const colors = ['#FFF5B8', '#FFD84D', '#FF613D', '#E04B27', '#24232B'];
+    const colors = ['#FFF5B8', '#FFD60A', '#FF9F0A', '#E04B27', '#24232B'];
     for (let i = 0; i < 70; i++) {
       this.particles.push({
         x: rect.left + Math.random() * rect.width,
@@ -318,7 +318,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FF613D', 100);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FF9F0A', 100);
     this.triggerScreenShake(8);
   }
 
@@ -332,7 +332,7 @@ class VFXEngine {
       maxLife: 38,
     });
 
-    const colors = ['#FFD84D', '#E5BA64', '#FF613D', '#5A4D41', '#24232B'];
+    const colors = ['#FFD60A', '#E5BA64', '#FF9F0A', '#5A4D41', '#24232B'];
     for (let i = 0; i < 90; i++) {
       this.particles.push({
         x: rect.left + Math.random() * rect.width,
@@ -351,7 +351,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FFD84D', 110);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#FFD60A', 110);
     this.triggerScreenShake(7);
   }
 
@@ -360,7 +360,7 @@ class VFXEngine {
   // ==========================================================================
   public spawnInkSplash(rect: DOMRect): void {
     const splats: { x: number; y: number; r: number; color: string }[] = [];
-    const colors = ['#FF613D', '#405CFF', '#B8E66B'];
+    const colors = ['#FF9F0A', '#0A84FF', '#30D158'];
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
@@ -413,7 +413,7 @@ class VFXEngine {
       maxLife: 24,
     });
 
-    const colors = ['#405CFF', '#FF613D', '#B8E66B', '#24232B'];
+    const colors = ['#0A84FF', '#FF9F0A', '#30D158', '#24232B'];
     for (let i = 0; i < 35; i++) {
       this.particles.push({
         x: rect.left + Math.random() * rect.width,
@@ -457,7 +457,7 @@ class VFXEngine {
         alpha: 1,
         life: 0,
         maxLife: 26,
-        color: Math.random() > 0.5 ? '#FFD84D' : '#405CFF',
+        color: Math.random() > 0.5 ? '#FFD60A' : '#0A84FF',
         rotation: angle,
         vRot: 0.2,
         type: 'spark',
@@ -465,7 +465,7 @@ class VFXEngine {
       });
     }
 
-    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#405CFF', 85);
+    this.spawnShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, '#0A84FF', 85);
     this.triggerScreenShake(5);
   }
 
@@ -496,7 +496,7 @@ class VFXEngine {
   }
 
   // --- Shockwaves & Popups ---
-  public spawnShockwave(x: number, y: number, color = '#FF613D', maxRadius = 90): void {
+  public spawnShockwave(x: number, y: number, color = '#FF9F0A', maxRadius = 90): void {
     this.shockwaves.push({
       x,
       y,
@@ -509,7 +509,7 @@ class VFXEngine {
     });
   }
 
-  public spawnFloatingPopup(x: number, y: number, text: string, color = '#FF613D'): void {
+  public spawnFloatingPopup(x: number, y: number, text: string, color = '#FF9F0A'): void {
     this.popups.push({
       x,
       y,
@@ -523,8 +523,8 @@ class VFXEngine {
   }
 
   public spawnComicImpact(x: number, y: number, text: string): void {
-    this.spawnFloatingPopup(x, y, text, '#FF613D');
-    this.spawnShockwave(x, y, '#FFD84D', 140);
+    this.spawnFloatingPopup(x, y, text, '#FF9F0A');
+    this.spawnShockwave(x, y, '#FFD60A', 140);
     this.triggerScreenShake(10);
   }
 
@@ -591,13 +591,13 @@ class VFXEngine {
       this.ctx.save();
       this.ctx.translate(cx, cy);
       this.ctx.rotate(pt.life * 0.25);
-      this.ctx.strokeStyle = '#405CFF';
+      this.ctx.strokeStyle = '#0A84FF';
       this.ctx.lineWidth = 4;
       this.ctx.beginPath();
       this.ctx.arc(0, 0, r, 0, Math.PI * 2);
       this.ctx.stroke();
 
-      this.ctx.strokeStyle = '#FFD84D';
+      this.ctx.strokeStyle = '#FFD60A';
       this.ctx.lineWidth = 2.5;
       this.ctx.beginPath();
       this.ctx.arc(0, 0, r * 0.7, 0, Math.PI * 2);
@@ -615,8 +615,8 @@ class VFXEngine {
 
       if (p < 0.7) {
         this.ctx.save();
-        this.ctx.strokeStyle = '#405CFF';
-        this.ctx.shadowColor = '#405CFF';
+        this.ctx.strokeStyle = '#0A84FF';
+        this.ctx.shadowColor = '#0A84FF';
         this.ctx.shadowBlur = 10;
         this.ctx.lineWidth = 3;
         this.ctx.globalAlpha = Math.sin(p * Math.PI) * 0.95;
@@ -690,8 +690,8 @@ class VFXEngine {
 
       this.ctx.save();
       if (p < 0.75) {
-        this.ctx.strokeStyle = '#FFD84D';
-        this.ctx.shadowColor = '#FF613D';
+        this.ctx.strokeStyle = '#FFD60A';
+        this.ctx.shadowColor = '#FF9F0A';
         this.ctx.shadowBlur = 8;
         this.ctx.lineWidth = 2.5;
         this.ctx.globalAlpha = Math.sin(p * Math.PI) * 0.9;

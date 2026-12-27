@@ -81,14 +81,14 @@ export const CreateRoomScreen: React.FC = () => {
                 setMode('classic');
                 setTurnDuration(30);
               }}
-              className={`py-3 px-4 rounded-xl border-2 text-sm font-bold flex flex-col items-center gap-1 transition-all ${
+              className={`py-3 px-4 rounded-xl border text-sm font-bold flex flex-col items-center gap-1 transition-colors ${
                 mode === 'classic'
-                  ? 'bg-brand-orange text-brand-white border-brand-orange shadow-[0_3px_0_#BF3716]'
-                  : 'bg-brand-white border-brand-ink/10 text-brand-ink hover:border-brand-ink/25'
+                  ? 'bg-brand-orange text-black border-white/15'
+                  : 'bg-white dark:bg-[#1C1C1E] border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
               }`}
             >
               <span>Classic Duel</span>
-              <span className={`text-[11px] ${mode === 'classic' ? 'text-brand-white/80' : 'text-brand-ink/50'}`}>
+              <span className={`text-[11px] ${mode === 'classic' ? 'text-black/75' : 'text-[#8E8E93]'}`}>
                 30s standard turn
               </span>
             </button>
@@ -99,14 +99,14 @@ export const CreateRoomScreen: React.FC = () => {
                 setMode('speed');
                 setTurnDuration(15);
               }}
-              className={`py-3 px-4 rounded-xl border-2 text-sm font-bold flex flex-col items-center gap-1 transition-all ${
+              className={`py-3 px-4 rounded-xl border text-sm font-bold flex flex-col items-center gap-1 transition-colors ${
                 mode === 'speed'
-                  ? 'bg-brand-orange text-brand-white border-brand-orange shadow-[0_3px_0_#BF3716]'
-                  : 'bg-brand-white border-brand-ink/10 text-brand-ink hover:border-brand-ink/25'
+                  ? 'bg-brand-orange text-black border-white/15'
+                  : 'bg-white dark:bg-[#1C1C1E] border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
               }`}
             >
               <span>Speed Duel</span>
-              <span className={`text-[11px] ${mode === 'speed' ? 'text-brand-white/80' : 'text-brand-ink/50'}`}>
+              <span className={`text-[11px] ${mode === 'speed' ? 'text-black/75' : 'text-[#8E8E93]'}`}>
                 15s fast & intense
               </span>
             </button>
@@ -131,10 +131,10 @@ export const CreateRoomScreen: React.FC = () => {
                 key={len}
                 type="button"
                 onClick={() => setWordLength(len)}
-                className={`py-2.5 rounded-xl border-2 font-mono font-bold text-base transition-all ${
+                className={`py-2.5 rounded-xl border font-mono font-bold text-base transition-colors ${
                   wordLength === len
-                    ? 'bg-brand-orange text-brand-white border-brand-orange shadow-[0_3px_0_#BF3716]'
-                    : 'bg-brand-white border-brand-ink/10 text-brand-ink hover:border-brand-ink/30'
+                    ? 'bg-brand-orange text-black border-white/15'
+                    : 'bg-white dark:bg-[#1C1C1E] border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
                 }`}
               >
                 {len}
@@ -156,10 +156,10 @@ export const CreateRoomScreen: React.FC = () => {
                   key={sec}
                   type="button"
                   onClick={() => setTurnDuration(sec)}
-                  className={`py-2.5 rounded-xl border-2 font-mono font-bold text-sm transition-all ${
+                  className={`py-2.5 rounded-xl border font-mono font-bold text-sm transition-colors ${
                     turnDuration === sec
-                      ? 'bg-brand-orange text-brand-white border-brand-orange shadow-[0_3px_0_#BF3716]'
-                      : 'bg-brand-white border-brand-ink/10 text-brand-ink hover:border-brand-ink/30'
+                      ? 'bg-brand-orange text-black border-white/15'
+                      : 'bg-white dark:bg-[#1C1C1E] border-black/10 dark:border-white/12 text-[#1C1C1E] dark:text-[#F5F5F7] hover:border-black/25 dark:hover:border-white/25'
                   }`}
                 >
                   {sec}s

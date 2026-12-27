@@ -47,7 +47,7 @@ export const App: React.FC = () => {
     const reduce =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = window.setTimeout(() => setIsLoading(false), reduce ? 200 : 1100);
+    const timer = window.setTimeout(() => setIsLoading(false), reduce ? 80 : 350);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -245,7 +245,7 @@ export const App: React.FC = () => {
           onClose={() => setIsSettingsOpen(false)}
         />
 
-        {/* Global Player Profile & Google Sign-In Modal */}
+        {/* Local player profile (no account or sign-in) */}
         <ProfileModal />
 
         {/* Pre-game "How to play" briefing */}

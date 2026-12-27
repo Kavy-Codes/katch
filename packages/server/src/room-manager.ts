@@ -11,6 +11,14 @@ import type { Room, ClientSession } from './types.js';
 // Alphabet without confusing characters (O, 0, I, 1, L)
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
+const cleanName = (value: unknown, fallback: string): string => {
+  const name = String(value ?? '')
+    .replace(/[\u0000-\u001f\u007f]/g, '')
+    .trim()
+    .slice(0, 15);
+  return name || fallback;
+};
+
 export class RoomManager {
   private roomsByCode = new Map<string, Room>();
   private roomsById = new Map<string, Room>();
@@ -30,7 +38,7 @@ export class RoomManager {
 
     const hostPlayer: Player = {
       id: hostPlayerId,
-      name: hostName.trim() || 'Player 1',
+      name: cleanName(hostName, 'Player 1'),
       isHost: true,
       isReady: true,
       isConnected: true,
@@ -59,6 +67,7 @@ export class RoomManager {
       sessionToken,
       socketId: '',
       playerName: hostPlayer.name,
+      issuedAt: Date.now(),
     };
 
     this.roomsByCode.set(code, room);
@@ -89,7 +98,7 @@ export class RoomManager {
 
     const newPlayer: Player = {
       id: playerId,
-      name: playerName.trim() || `Player ${room.gameState.players.length + 1}`,
+      name: cleanName(playerName, `Player ${room.gameState.players.length + 1}`),
       isHost: false,
       isReady: false,
       isConnected: true,
@@ -109,6 +118,7 @@ export class RoomManager {
       sessionToken,
       socketId: '',
       playerName: newPlayer.name,
+      issuedAt: Date.now(),
     };
 
     this.sessionsByToken.set(sessionToken, session);
@@ -125,7 +135,14 @@ export class RoomManager {
   }
 
   public getSessionByToken(token: string): ClientSession | undefined {
-    return this.sessionsByToken.get(token);
+    const session = this.sessionsByToken.get(token);
+    if (!session) return undefined;
+    if (Date.now() - session.issuedAt > 24 * 60 * 60 * 1000) {
+      this.sessionsByToken.delete(token);
+      this.sessionsBySocket.delete(session.socketId);
+      return undefined;
+    }
+    return session;
   }
 
   public getSessionBySocket(socketId: string): ClientSession | undefined {
@@ -197,9 +214,11 @@ export class RoomManager {
     let attempts = 0;
     do {
       code = '';
-      for (let i = 0; i < 6; i++) {
-        const randIndex = Math.floor(Math.random() * ROOM_CODE_ALPHABET.length);
-        code += ROOM_CODE_ALPHABET[randIndex];
+      const limit = 256 - (256 % ROOM_CODE_ALPHABET.length);
+      while (code.length < 6) {
+        for (const byte of crypto.randomBytes(6)) {
+          if (byte < limit && code.length < 6) code += ROOM_CODE_ALPHABET[byte];
+        }
       }
       attempts++;
     } while (this.roomsByCode.has(code) && attempts < 100);

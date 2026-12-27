@@ -235,16 +235,16 @@ export const LetterTile: React.FC<LetterTileProps> = ({
           transition={{ type: 'spring', stiffness: 550, damping: 22 }}
           className={`select-none leading-none transition-all ${
             isTransforming && activeStyle === 'electric'
-              ? 'text-brand-blue drop-shadow-[0_0_12px_rgba(64,92,255,0.9)]'
+              ? 'text-brand-blue'
               : isTransforming && activeStyle === 'burn'
-              ? 'text-brand-yellow drop-shadow-[0_0_10px_rgba(255,97,61,0.9)]'
+              ? 'text-brand-yellow'
               : isTransforming && activeStyle === 'eraser'
               ? 'opacity-80 blur-[0.3px]'
               : isTransforming && activeStyle === 'glitch'
               ? 'tracking-widest'
               : isChanged
-              ? 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]'
-              : 'text-brand-ink'
+              ? 'text-black'
+              : 'text-[#1C1C1E] dark:text-[#F5F5F7]'
           }`}
         >
           {displayLetter || ' '}

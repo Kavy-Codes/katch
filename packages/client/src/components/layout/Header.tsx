@@ -19,7 +19,7 @@ import {
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { useGameStore } from '../../stores/gameStore.js';
 import { useSettingsStore } from '../../stores/settingsStore.js';
-import { useAuthStore } from '../../stores/authStore.js';
+import { useProfileStore } from '../../stores/profileStore.js';
 import { sounds } from '../../lib/sounds.js';
 import { KatchMark } from './KatchMark.js';
 
@@ -93,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings, onOpenRules }) =
   } = useGameStore();
 
   const { isMuted, toggleMute, theme, toggleTheme, reducedMotion } = useSettingsStore();
-  const { profile, openProfile } = useAuthStore();
+  const { profile, openProfile } = useProfileStore();
   const animate = !reducedMotion;
 
   const handleExitClick = () => {
@@ -200,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSettings, onOpenRules }) =
               {/* Account sits dead center before the game starts */}
               <div className="absolute left-1/2 -translate-x-1/2">
                 <HeaderIconButton
-                  label="Player profile and account"
+                  label="Player profile"
                   animate={animate}
                   variants={rightItem}
                   onClick={() => {

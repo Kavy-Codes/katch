@@ -203,7 +203,7 @@ export const GameScreen: React.FC = () => {
 
               <h2 className="font-display font-bold text-lg sm:text-3xl tracking-tight text-brand-ink dark:text-brand-cream mt-0.5 sm:mt-1">
                 {isYourTurn ? (
-                  <span className="text-brand-orange drop-shadow-[0_2px_8px_rgba(255,97,61,0.25)]">
+                  <span className="text-brand-orange">
                     It's your turn!
                   </span>
                 ) : (

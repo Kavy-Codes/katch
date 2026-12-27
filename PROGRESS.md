@@ -47,8 +47,8 @@ This log chronicles all milestones, user requests, design updates, and architect
    - Added `inputMode="none"` and `pointer-events-none` to prevent native mobile software keyboards from popping up over on-screen keys.
 4. **Header Logo Update**:
    - Replaced redundant "K KATCH" with single tactile `[K]` tile leading into `ATCH`.
-5. **Google Profile & Authentication**:
-   - Built `authStore.ts` and `ProfileModal.tsx` with career stats (matches, wins, streak records, Google sign-in simulation).
+5. **Local Profile**:
+   - Built `profileStore.ts` and `ProfileModal.tsx` with personal records stored only in the browser. No accounts or sign-in.
 6. **Pre-Game Briefing Pop**:
    - Moved "How to play" off HomeScreen into a paused briefing pop prior to Solo Practice and embedded rules modal for room creation/joining.
 

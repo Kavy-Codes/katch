@@ -127,10 +127,10 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
                 <div key={`vert-${index}-${entry.word}`} className="relative flex items-center gap-3">
                   {/* Timeline Node Marker */}
                   <div
-                    className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black border-2 transition-all shrink-0 ${
+                    className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold border transition-all shrink-0 ${
                       isLatest
-                        ? 'bg-brand-orange text-white border-brand-orange shadow-[0_0_12px_rgba(255,97,61,0.6)] ring-2 ring-brand-orange/30 scale-105'
-                        : 'bg-brand-white dark:bg-[#24232B] text-brand-ink/70 dark:text-brand-cream/70 border-brand-ink/20 dark:border-white/20'
+                        ? 'bg-brand-orange text-black border-white/20 scale-105'
+                        : 'bg-white dark:bg-[#1C1C1E] text-[#1C1C1E]/70 dark:text-[#98989D] border-black/15 dark:border-white/15'
                     }`}
                   >
                     {index + 1}
@@ -138,10 +138,10 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
 
                   {/* Tile Row Card — Generous room, no text clipping */}
                   <div
-                    className={`flex-1 flex items-center justify-between px-3 py-2 sm:py-2.5 rounded-xl border-2 transition-all min-w-0 ${
+                    className={`flex-1 flex items-center justify-between px-3 py-2 sm:py-2.5 rounded-xl border transition-all min-w-0 ${
                       isLatest
-                        ? 'bg-brand-white dark:bg-[#2A2833] border-brand-orange shadow-md ring-1 ring-brand-orange/30'
-                        : 'bg-brand-cream/50 dark:bg-[#22202A] border-brand-ink/10 dark:border-white/10 hover:border-brand-ink/20'
+                        ? 'bg-white dark:bg-[#1C1C1E] border-brand-orange/60'
+                        : 'bg-black/[0.03] dark:bg-[#141416] border-black/10 dark:border-white/10 hover:border-white/20'
                     }`}
                   >
                     {/* Letter Tiles in Tray */}
@@ -149,10 +149,10 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
                       {entry.word.split('').map((char, charIdx) => (
                         <div
                           key={charIdx}
-                          className={`w-7.5 h-8.5 sm:w-8 sm:h-9 rounded-lg flex items-center justify-center font-display font-black text-sm select-none border transition-all ${
+                          className={`w-7.5 h-8.5 sm:w-8 sm:h-9 rounded-lg flex items-center justify-center font-display font-bold text-sm select-none border transition-all ${
                             charIdx === entry.changedIndex
-                              ? 'bg-brand-orange text-white border-brand-orange shadow-[0_2.5px_0_#BF3716]'
-                              : 'bg-white dark:bg-[#2C2A37] text-brand-ink dark:text-brand-cream border-brand-ink/15 dark:border-white/15 shadow-[0_2.5px_0_#C4B5A0] dark:shadow-[0_2.5px_0_#15141D]'
+                              ? 'bg-brand-orange text-black border-white/20'
+                              : 'bg-white dark:bg-[#2C2C2E] text-[#1C1C1E] dark:text-[#F5F5F7] border-black/10 dark:border-white/12'
                           }`}
                         >
                           {char}

@@ -60,7 +60,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => {
   const initialMotion = localStorage.getItem('katch_reduced_motion') === 'true';
   const savedVfx = localStorage.getItem('katch_vfx_style') as VFXStyleOption;
   const initialVfx = savedVfx || 'rotate'; // Default to auto-rotation!
-  const savedTheme = (localStorage.getItem('katch_theme') as ThemeMode) || 'light';
+  const savedTheme = (localStorage.getItem('katch_theme') as ThemeMode) || 'dark';
   const savedTyping = (localStorage.getItem('katch_typing_profile') as TypingSoundProfile) || 'thocky';
 
   // Apply initial theme to document root

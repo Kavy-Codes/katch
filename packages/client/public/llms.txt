@@ -1,0 +1,25 @@
+# Katch
+
+> Katch is a free word game you play in a browser. Change exactly one letter to make a new word before the timer runs out. Play a timed duel against another person or an offline practice chain by yourself. No download, account, or sign-up.
+
+Base URL: https://katch.puto.me/
+
+Katch is a short, tactile word ladder game for people looking for a game to play right now. A round takes a few minutes, works on desktop and mobile, and runs in the browser.
+
+- Words are checked against the ENABLE tournament word list.
+- Online duels use a six-character room code. Solo Practice works offline.
+- Classic Duel gives 30 seconds per turn. Speed Duel gives 15 seconds.
+- You may change only one letter per turn, and you cannot reuse a word from the current match.
+
+## Start here
+
+- [Katch home page](index.md): What the game is and where to play it.
+- [How to play Katch](how-to-play.md): Rules, game modes, and common questions.
+
+## Detailed reference
+
+- [Complete Katch reference](llms-full.txt): Every rule and fact in one plain-text file.
+
+## External resources
+
+- [Katch source code on GitHub](https://github.com/Kavy-Codes/katch)

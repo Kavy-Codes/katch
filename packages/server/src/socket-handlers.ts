@@ -3,6 +3,7 @@
 // Routes incoming Socket.IO events to RoomManager and GameController.
 // ============================================================================
 
+import { validateConfig } from '@katch/engine';
 import type { Server, Socket } from 'socket.io';
 import type { RoomManager } from './room-manager.js';
 import type { GameController } from './game-controller.js';
@@ -14,6 +15,19 @@ export function registerSocketHandlers(
   roomManager: RoomManager,
   gameController: GameController
 ): void {
+  // Per-connection event throttle. 60 events per minute is far above normal play.
+  let hits = 0;
+  let resetAt = Date.now() + 60_000;
+  socket.use((_packet, next) => {
+    const now = Date.now();
+    if (now >= resetAt) {
+      hits = 0;
+      resetAt = now + 60_000;
+    }
+    hits += 1;
+    next(hits > 60 ? new Error('RATE_LIMITED') : undefined);
+  });
+
   // 1. Create Room
   socket.on('room:create', ({ playerName, config }: CreateRoomPayload, callback) => {
     try {
@@ -100,9 +114,12 @@ export function registerSocketHandlers(
     const room = roomManager.getRoomByCode(session.roomCode);
     if (!room || room.gameState.phase !== 'LOBBY' || room.hostId !== session.playerId) return;
 
-    if (partialConfig.turnDuration) room.gameState.config.turnDuration = partialConfig.turnDuration;
-    if (partialConfig.wordLength) room.gameState.config.wordLength = partialConfig.wordLength;
-    if (partialConfig.mode) room.gameState.config.mode = partialConfig.mode;
+    if (!partialConfig || typeof partialConfig !== 'object') return;
+    const next = { ...room.gameState.config };
+    if (typeof partialConfig.turnDuration === 'number') next.turnDuration = partialConfig.turnDuration;
+    if (typeof partialConfig.wordLength === 'number') next.wordLength = partialConfig.wordLength;
+    if (typeof partialConfig.mode === 'string') next.mode = partialConfig.mode;
+    room.gameState.config = validateConfig(next);
 
     io.to(room.code).emit('lobby:update', {
       players: room.gameState.players,
@@ -172,10 +189,11 @@ export function registerSocketHandlers(
     if (!session) return;
     const room = roomManager.getRoomByCode(session.roomCode);
     if (!room) return;
+    if (typeof emoji !== 'string' || !/^[0-9a-f]{3,16}$/.test(emoji)) return;
     io.to(room.code).emit('game:reaction', {
       playerId: session.playerId,
       playerName: session.playerName,
-      emoji: String(emoji ?? ''),
+      emoji,
     });
   });
 

@@ -19,13 +19,15 @@ import {
   Play,
   X,
   CheckCircle2,
+  Share2,
+  Check,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { selectStartingWord, normalizeWord, findChangedIndex, type WordEntry } from '@katch/engine';
 import { isValidLexiconWord } from '../lib/offline-dictionary.js';
 import { useGameStore } from '../stores/gameStore.js';
 import { useSettingsStore } from '../stores/settingsStore.js';
-import { useAuthStore } from '../stores/authStore.js';
+import { useProfileStore } from '../stores/profileStore.js';
 import { WordDisplay } from '../components/game/WordDisplay.js';
 import { WordHistory } from '../components/game/WordHistory.js';
 import { WordInput } from '../components/game/WordInput.js';
@@ -35,6 +37,9 @@ import { VirtualKeyboard } from '../components/game/VirtualKeyboard.js';
 import { Button } from '../components/ui/Button.js';
 import { Card } from '../components/ui/Card.js';
 import { sounds, type TypingSoundProfile } from '../lib/sounds.js';
+import { practiceShareText, shareText } from '../lib/share.js';
+import { findNextWords } from '../lib/next-word.js';
+import { NextWordHint } from '../components/ui/NextWordHint.js';
 
 export const PracticeScreen: React.FC = () => {
   const {
@@ -51,7 +56,7 @@ export const PracticeScreen: React.FC = () => {
   } = useGameStore();
 
   const { typingProfile, setTypingProfile } = useSettingsStore();
-  const { recordGameResult } = useAuthStore();
+  const { recordGameResult } = useProfileStore();
 
   const WORD_LENGTH = 4;
   const TURN_DURATION = 30;
@@ -62,6 +67,8 @@ export const PracticeScreen: React.FC = () => {
   const [bestScore, setBestScore] = useState(practiceBest || 0);
   const [turnStartTime, setTurnStartTime] = useState(Date.now());
   const [isGameOver, setIsGameOver] = useState(false);
+  const [shareDone, setShareDone] = useState(false);
+  const [nextWords, setNextWords] = useState<string[]>([]);
   const [hasInputError, setHasInputError] = useState(false);
   const [showKeyboard, setShowKeyboard] = useState(true);
   const [typedBuffer, setTypedBuffer] = useState('');
@@ -228,6 +235,35 @@ export const PracticeScreen: React.FC = () => {
     sounds.playTypingSound(p, 'K');
   };
 
+  const handleShareStreak = async () => {
+    sounds.playClick();
+    try {
+      await shareText(practiceShareText(score, 4));
+      setShareDone(true);
+      window.setTimeout(() => setShareDone(false), 2200);
+    } catch {
+      // Dismissed share sheet.
+    }
+  };
+
+  useEffect(() => {
+    if (!isGameOver) {
+      setNextWords([]);
+      return;
+    }
+    let cancelled = false;
+    findNextWords(currentWord, [...history.map((entry) => entry.word), currentWord])
+      .then((words) => {
+        if (!cancelled) setNextWords(words);
+      })
+      .catch(() => {
+        // A failed hint must never break the game over screen.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isGameOver, currentWord, history]);
+
   const lastEntry = history[history.length - 1];
   const changedIndex = lastEntry ? lastEntry.changedIndex : -1;
 
@@ -365,10 +401,25 @@ export const PracticeScreen: React.FC = () => {
                 You forged a chain of <strong className="text-brand-orange font-bold">{score}</strong> words before the clock ran out!
               </p>
 
+              <NextWordHint stuckWord={currentWord} words={nextWords} />
+
               <div className="w-full flex flex-col gap-2.5 mt-2">
                 <Button size="lg" fullWidth variant="primary" onClick={handlePlayAgain}>
                   <RotateCcw className="w-4 h-4 mr-1" />
                   Try Again
+                </Button>
+                <Button size="md" fullWidth variant="secondary" onClick={handleShareStreak}>
+                  {shareDone ? (
+                    <>
+                      <Check className="w-4 h-4 mr-1" />
+                      Shared
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="w-4 h-4 mr-1" />
+                      Share my streak
+                    </>
+                  )}
                 </Button>
                 <Button size="md" fullWidth variant="ghost" onClick={() => setScreen('home')}>
                   Back to Home

@@ -3,32 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --color-orange: #FF613D;
-  --color-blue: #405CFF;
-  --color-yellow: #FFD84D;
-  --color-lime: #B8E66B;
-  --color-cream: #FFF6E6;
-  --color-ink: #24232B;
+  --color-orange: #FF9F0A;
+  --color-blue: #0A84FF;
+  --color-yellow: #FFD60A;
+  --color-lime: #30D158;
+  --color-cream: #F5F5F7;
+  --color-ink: #1C1C1E;
   --color-white: #FFFFFF;
 
-  --bg-deep: #FFF6E6;
-  --bg-base: #FFF6E6;
+  --bg-deep: #F5F5F7;
+  --bg-base: #F5F5F7;
   --bg-raised: #FFFFFF;
-  --bg-overlay: #F5EAD9;
+  --bg-overlay: #E5E5EA;
 
-  --accent-primary: #FF613D;
-  --accent-primary-hover: #E8522E;
-  --accent-secondary: #405CFF;
-  --accent-yellow: #FFD84D;
-  --accent-lime: #B8E66B;
+  --accent-primary: #FF9F0A;
+  --accent-primary-hover: #FFB340;
+  --accent-secondary: #0A84FF;
+  --accent-yellow: #FFD60A;
+  --accent-lime: #30D158;
 
-  --text-primary: #24232B;
-  --text-secondary: #5A5766;
-  --text-tertiary: #8E8A9C;
-  --text-disabled: #C4BFCE;
+  --text-primary: #1C1C1E;
+  --text-secondary: #636366;
+  --text-tertiary: #8E8E93;
+  --text-disabled: #AEAEB2;
 
-  --border-default: #EADDC9;
-  --border-emphasis: #24232B;
+  --border-default: rgba(0, 0, 0, 0.1);
+  --border-emphasis: #1C1C1E;
 }
 
 /* No sideways scroll on phones — the arena is a fixed-width stage. */
@@ -43,10 +43,7 @@
 
 body {
   background-color: #FFF6E6;
-  background-image: 
-    radial-gradient(#24232B10 1.5px, transparent 1.5px),
-    radial-gradient(circle at 50% 20%, #FFFBF5 0%, #FFF6E6 85%);
-  background-size: 24px 24px, 100% 100%;
+  background-image: radial-gradient(circle at 50% 20%, #FFFBF5 0%, #FFF6E6 85%);
   background-attachment: fixed;
   color: #24232B;
   min-height: 100vh;
@@ -70,87 +67,79 @@ body {
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #1C1B24;
+  background: #0A0A0A;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #3B3947;
+  background: #2C2C2E;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #FF613D;
+  background: #FF9F0A;
 }
 
-/* Tactile Pure White Tile Surface */
+/* Crisp Tactile Tile Surface (No chunky 3D lip) */
 .stone-tile-surface,
 .white-tile-surface {
   background: #FFFFFF;
-  border: 2px solid rgba(36, 35, 43, 0.12);
-  box-shadow: 
-    0 6px 0 #E5D5C0,
-    0 10px 18px rgba(36, 35, 43, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   border-radius: 14px;
-  color: #24232B;
-  transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: #1C1C1E;
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, border-color 0.15s ease;
   user-select: none;
 }
 
 .stone-tile-surface:hover,
 .white-tile-surface:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 8px 0 #E5D5C0,
-    0 14px 24px rgba(36, 35, 43, 0.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
 
-/* Transformed Letter Tile (Electric Orange) */
+/* Transformed Letter Tile (Apple System Orange) */
 .stone-tile-changed,
 .orange-tile-changed {
-  background: #FF613D;
-  border: 2px solid #E04B27;
-  box-shadow: 
-    0 6px 0 #BF3716,
-    0 12px 24px rgba(255, 97, 61, 0.35);
-  color: #FFFFFF !important;
+  background: #FF9F0A;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(255, 159, 10, 0.22);
+  color: #000000 !important;
   border-radius: 14px;
 }
 
-/* Small letter tiles (word ladder / chain history) match the squarish main tiles */
+/* Small letter tiles (word ladder / chain history) */
 .white-tile-surface.rounded-lg {
-  border-radius: 8px;
-  box-shadow: 0 3px 0 #E5D5C0, 0 5px 10px rgba(36, 35, 43, 0.07);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 .orange-tile-changed.rounded-lg {
-  border-radius: 8px;
-  box-shadow: 0 3px 0 #BF3716, 0 5px 10px rgba(255, 97, 61, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(255, 159, 10, 0.2);
 }
 html.dark .white-tile-surface.rounded-lg {
-  box-shadow: 0 3px 0 #121117, 0 5px 10px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
-/* Active / Selected Tile (Electric Blue) */
+/* Active / Selected Tile (Apple System Blue) */
 .stone-tile-active,
 .blue-tile-active {
-  border: 2.5px solid #405CFF;
-  box-shadow: 
-    0 6px 0 #E5D5C0,
-    0 0 20px rgba(64, 92, 255, 0.35);
+  border: 2px solid #0A84FF;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.22);
 }
 
 /* Arena Card Surfaces */
 .game-surface {
   background: #FFFFFF;
-  border: 2px solid #EADDC9;
-  box-shadow: 
-    0 12px 32px rgba(36, 35, 43, 0.08),
-    0 2px 6px rgba(36, 35, 43, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   border-radius: 20px;
 }
 
-/* Deep Ink Surfaces (Modals / Dark Panels) */
+/* Dark Panels */
 .game-surface-dark {
-  background: #24232B;
-  border: 2px solid #383644;
-  box-shadow: 0 16px 40px rgba(36, 35, 43, 0.25);
-  color: #FFFFFF;
+  background: #1C1C1E;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color: #F5F5F7;
   border-radius: 20px;
 }
 
@@ -163,88 +152,79 @@ html.dark .white-tile-surface.rounded-lg {
    Dark Mode Theme Overrides (Deep Ink Background & Surfaces)
    ========================================================================== */
 html.dark {
-  --color-cream: #24232B;
-  --color-ink: #FFF6E6;
+  --color-cream: #1C1C1E;
+  --color-ink: #F5F5F7;
 
-  --bg-deep: #191820;
-  --bg-base: #1F1D26;
-  --bg-raised: #282632;
-  --bg-overlay: #32303E;
+  --bg-deep: #000000;
+  --bg-base: #0A0A0A;
+  --bg-raised: #1C1C1E;
+  --bg-overlay: #2C2C2E;
 
-  --text-primary: #FFF6E6;
-  --text-secondary: #B4AFBF;
-  --text-tertiary: #847F92;
-  --text-disabled: #555262;
+  --text-primary: #F5F5F7;
+  --text-secondary: #98989D;
+  --text-tertiary: #636366;
+  --text-disabled: #48484A;
 
-  --border-default: #353342;
-  --border-emphasis: #FFF6E6;
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-emphasis: #F5F5F7;
 }
 
 html.dark body {
-  background-color: #191820;
-  background-image: 
-    radial-gradient(#FFF6E615 1.5px, transparent 1.5px),
-    radial-gradient(circle at 50% 20%, #24232B 0%, #15141A 85%);
-  color: #FFF6E6;
+  background-color: #000000;
+  background-image: none;
+  color: #F5F5F7;
 }
 
 html.dark .game-surface {
-  background: #24232B;
-  border: 2px solid rgba(255, 246, 230, 0.12);
-  box-shadow: 
-    0 16px 36px rgba(0, 0, 0, 0.4),
-    0 2px 6px rgba(0, 0, 0, 0.2);
-  color: #FFF6E6;
+  background: #1C1C1E;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  color: #F5F5F7;
 }
 
 html.dark .white-tile-surface,
 html.dark .stone-tile-surface {
-  background: #FFFFFF;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 
-    0 6px 0 #C4B5A0,
-    0 9px 0 rgba(0, 0, 0, 0.6),
-    0 16px 28px rgba(0, 0, 0, 0.75);
-  color: #24232B;
+  background: #1C1C1E;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+  color: #F5F5F7;
 }
 
 html.dark .white-tile-surface:hover,
 html.dark .stone-tile-surface:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 8px 0 #C4B5A0,
-    0 11px 0 rgba(0, 0, 0, 0.6),
-    0 20px 32px rgba(0, 0, 0, 0.85);
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.55);
 }
 
 html.dark .stone-tile-changed,
 html.dark .orange-tile-changed {
-  background: #FF613D;
-  border: 2px solid #FF8164;
-  box-shadow: 
-    0 6px 0 #BF3716,
-    0 9px 0 rgba(0, 0, 0, 0.6),
-    0 14px 28px rgba(255, 97, 61, 0.5);
-  color: #FFFFFF !important;
+  background: #FF9F0A;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 14px rgba(255, 159, 10, 0.22);
+  color: #000000 !important;
 }
 
 html.dark .stone-tile-active,
 html.dark .blue-tile-active {
-  border: 2.5px solid #405CFF;
-  box-shadow: 
-    0 6px 0 #2A3FB8,
-    0 9px 0 rgba(0, 0, 0, 0.6),
-    0 0 24px rgba(64, 92, 255, 0.5);
+  border: 2px solid #0A84FF;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25);
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #1F1D26;
+  background: #000000;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #3B3948;
+  background: #2C2C2E;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #504D60;
+  background: #FF9F0A;
 }
 
 /* ============================================================================
@@ -252,19 +232,17 @@ html.dark ::-webkit-scrollbar-thumb:hover {
    ============================================================================ */
 html.oled body {
   background-color: #000000 !important;
-  background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px) !important;
-  background-size: 24px 24px !important;
-  color: #F5F3F8 !important;
+  background-image: none !important;
+  color: #F5F5F7 !important;
 }
 
 html.oled .game-surface,
 html.oled aside,
 html.oled .bg-brand-white,
 html.oled .bg-white {
-  background-color: #09080E !important;
-  border-color: rgba(255, 255, 255, 0.09) !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.98) !important;
+  background-color: #111113 !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8) !important;
 }
 
 html.oled header {
@@ -273,42 +251,40 @@ html.oled header {
 
 html.oled .stone-tile-surface,
 html.oled .white-tile-surface {
-  background: #FFFFFF !important;
-  border: 2px solid rgba(255, 255, 255, 0.9) !important;
-  box-shadow: 
-    0 6px 0 #9A8A7A,
-    0 9px 0 #000000,
-    0 18px 36px rgba(0, 0, 0, 1) !important;
-  color: #121117 !important;
+  background: #1C1C1E !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.6) !important;
+  color: #F5F5F7 !important;
 }
 
 html.oled .stone-tile-surface:hover,
 html.oled .white-tile-surface:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 8px 0 #9A8A7A,
-    0 11px 0 #000000,
-    0 22px 42px rgba(0, 0, 0, 1) !important;
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.7) !important;
 }
 
 html.oled .stone-tile-changed,
 html.oled .orange-tile-changed {
-  background: #FF613D !important;
-  border: 2px solid #FF8164 !important;
-  box-shadow: 
-    0 6px 0 #9E2608,
-    0 9px 0 #000000,
-    0 16px 32px rgba(255, 97, 61, 0.55) !important;
-  color: #FFFFFF !important;
+  background: #FF9F0A !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 14px rgba(255, 159, 10, 0.22) !important;
+  color: #000000 !important;
 }
 
 html.oled ::-webkit-scrollbar-track {
   background: #000000 !important;
 }
 html.oled ::-webkit-scrollbar-thumb {
-  background: #25242C !important;
+  background: #2C2C2E !important;
 }
 html.oled ::-webkit-scrollbar-thumb:hover {
-  background: #FF613D !important;
+  background: #FF9F0A !important;
 }
 

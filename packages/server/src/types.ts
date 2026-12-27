@@ -21,6 +21,7 @@ export interface ClientSession {
   sessionToken: string;
   socketId: string;
   playerName: string;
+  issuedAt: number;
 }
 
 // Protocol Payloads

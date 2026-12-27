@@ -30,7 +30,7 @@ export const LoadingScreen: React.FC = () => (
     initial={{ opacity: 1 }}
     exit={{ opacity: 0, scale: 1.04 }}
     transition={{ duration: 0.38, ease: 'easeInOut' }}
-    className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 bg-brand-cream dark:bg-[#191820] select-none"
+    className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 bg-brand-cream dark:bg-black select-none"
   >
     {/* Tiles assemble one by one */}
     <motion.div
@@ -43,10 +43,10 @@ export const LoadingScreen: React.FC = () => (
         <motion.div
           key={i}
           variants={tileVariants}
-          className={`w-11 h-14 sm:w-14 sm:h-[72px] rounded-xl flex items-center justify-center font-display font-black text-2xl sm:text-3xl border-2 ${
+          className={`w-11 h-14 sm:w-14 sm:h-[72px] rounded-xl flex items-center justify-center font-display font-black text-2xl sm:text-3xl border ${
             i === 2
-              ? 'bg-brand-orange text-white border-brand-orange shadow-[0_5px_0_#BF3716]'
-              : 'bg-white text-brand-ink border-brand-ink/10 shadow-[0_5px_0_#E5D5C0] dark:bg-[#24232B] dark:text-brand-cream dark:border-white/10 dark:shadow-[0_5px_0_#121117]'
+              ? 'bg-brand-orange text-black border-white/20'
+              : 'bg-white text-[#1C1C1E] border-black/10 dark:bg-[#1C1C1E] dark:text-[#F5F5F7] dark:border-white/15'
           }`}
         >
           {char}

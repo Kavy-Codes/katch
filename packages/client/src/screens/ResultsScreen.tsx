@@ -12,10 +12,14 @@ import { Button } from '../components/ui/Button.js';
 import { Card } from '../components/ui/Card.js';
 import { WordHistory } from '../components/game/WordHistory.js';
 import { sounds } from '../lib/sounds.js';
+import { duelShareText, shareText } from '../lib/share.js';
+import { findNextWords } from '../lib/next-word.js';
+import { NextWordHint } from '../components/ui/NextWordHint.js';
 
 export const ResultsScreen: React.FC = () => {
   const { gameState, playerId, matchStats, resetGame } = useGameStore();
   const [copied, setCopied] = useState(false);
+  const [hintWords, setHintWords] = useState<string[]>([]);
 
   const isWinner = gameState?.winner === playerId;
   const winnerPlayer = gameState?.players.find(p => p.id === gameState.winner);
@@ -28,12 +32,30 @@ export const ResultsScreen: React.FC = () => {
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#FF613D', '#FFD84D', '#B8E66B', '#405CFF', '#FFFFFF'],
+        colors: ['#FF9F0A', '#FFD60A', '#30D158', '#0A84FF', '#FFFFFF'],
       });
     } else {
       sounds.playDefeat();
     }
   }, [isWinner]);
+
+  useEffect(() => {
+    if (!gameState || isWinner) {
+      setHintWords([]);
+      return;
+    }
+    let cancelled = false;
+    findNextWords(gameState.currentWord, gameState.wordHistory.map((entry) => entry.word))
+      .then((words) => {
+        if (!cancelled) setHintWords(words);
+      })
+      .catch(() => {
+        // A failed hint must never break the results screen.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [gameState, isWinner]);
 
   if (!gameState) return null;
 
@@ -42,15 +64,23 @@ export const ResultsScreen: React.FC = () => {
     transport.emit('game:rematch');
   };
 
-  const handleShareResult = () => {
+  const handleShareResult = async () => {
     sounds.playClick();
-    const durationSec = Math.round((matchStats?.durationMs || 0) / 1000);
-    const movesCount = gameState.wordHistory.length - 1;
-    const text = `🎮 Katch Word Battle\nWinner: ${winnerPlayer?.name || 'Draw'}!\nWords: ${movesCount} | Rounds: ${gameState.round} | Time: ${durationSec}s\nPlay now: ${window.location.origin}`;
+    const text = duelShareText({
+      wordLength: gameState.config.wordLength,
+      moves: Math.max(0, gameState.wordHistory.length - 1),
+      matchSeconds: Math.max(1, Math.round((matchStats?.durationMs || 0) / 1000)),
+      won: isWinner,
+      mode: gameState.config.mode,
+    });
 
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await shareText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // The player dismissed the native share sheet. Nothing to report.
+    }
   };
 
   return (
@@ -69,7 +99,7 @@ export const ResultsScreen: React.FC = () => {
 
         <h1 className="font-display font-bold text-3xl sm:text-4xl text-brand-ink mt-2">
           {isWinner ? (
-            <span className="text-brand-orange drop-shadow-[0_2px_8px_rgba(255,97,61,0.25)]">
+            <span className="text-brand-orange">
               Victory! You Won
             </span>
           ) : winnerPlayer ? (
@@ -118,6 +148,10 @@ export const ResultsScreen: React.FC = () => {
       <Card className="w-full text-left">
         <WordHistory history={gameState.wordHistory} />
       </Card>
+
+      {!isWinner && (
+        <NextWordHint stuckWord={gameState.currentWord} words={hintWords} />
+      )}
 
       {/* Action Buttons */}
       <div className="w-full flex flex-col gap-2.5 max-w-xs mt-1">

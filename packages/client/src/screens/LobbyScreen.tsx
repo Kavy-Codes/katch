@@ -69,7 +69,7 @@ export const LobbyScreen: React.FC = () => {
           Private Room Code
         </span>
         <div className="flex items-center gap-2">
-          <span className="font-mono font-extrabold text-5xl sm:text-6xl tracking-widest text-brand-orange drop-shadow-[0_4px_16px_rgba(255,97,61,0.25)]">
+          <span className="font-mono font-extrabold text-5xl sm:text-6xl tracking-widest text-brand-orange">
             {roomCode}
           </span>
         </div>

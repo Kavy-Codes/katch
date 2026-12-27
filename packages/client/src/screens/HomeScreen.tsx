@@ -20,7 +20,7 @@ export const HomeScreen: React.FC = () => {
       <KatchMark variant="big" className="max-w-full" />
 
       {/* Punchy Tagline */}
-      <h1 className="font-display font-black text-2xl sm:text-4xl tracking-tight text-brand-ink dark:text-brand-cream">
+      <h1 className="font-display font-bold text-2xl sm:text-4xl tracking-tight text-brand-ink dark:text-[#F5F5F7]">
         Turn-Based Word Duel
       </h1>
 
@@ -33,7 +33,7 @@ export const HomeScreen: React.FC = () => {
           onClick={() => setScreen('create')}
           className="text-base"
         >
-          <PlusCircle className="w-5 h-5 mr-1" />
+          <PlusCircle className="w-5 h-5" />
           Create Room & Invite
         </Button>
 
@@ -44,7 +44,7 @@ export const HomeScreen: React.FC = () => {
           onClick={() => setScreen('join')}
           className="text-base"
         >
-          <LogIn className="w-5 h-5 mr-1" />
+          <LogIn className="w-5 h-5" />
           Join With Code
         </Button>
 
@@ -54,16 +54,15 @@ export const HomeScreen: React.FC = () => {
           variant="ghost"
           onClick={() => setScreen('practice')}
         >
-          <Play className="w-4 h-4 mr-1 text-brand-orange" />
+          <Play className="w-4 h-4 text-brand-orange" />
           Solo Practice Mode
         </Button>
       </div>
 
-      {/* Lightweight Quick-Start Helper Note */}
-      <div className="flex items-center justify-center gap-2 text-xs font-medium text-text-tertiary">
-        <span className="w-1.5 h-1.5 rounded-full bg-brand-lime" />
-        <span>New to Katch? Full interactive guide pops up in Practice mode</span>
-      </div>
+      {/* Subtle subtitle */}
+      <p className="text-xs font-medium text-[#8E8E93]">
+        Change one letter at a time · Solo or 1v1
+      </p>
     </div>
   );
 };

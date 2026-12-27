@@ -10,57 +10,57 @@ export default {
     extend: {
       colors: {
         brand: {
-          orange: '#FF613D',     // Electric orange (Primary action, active move)
-          blue: '#405CFF',       // Electric blue (Player identity, secondary action)
-          yellow: '#FFD84D',     // Citrus yellow (Achievements, special moments)
-          lime: '#B8E66B',       // Fresh lime (Success, streaks)
-          cream: '#FFF6E6',      // Warm cream (Main light background)
-          ink: '#24232B',        // Deep ink (Text and dark surfaces)
-          white: '#FFFFFF',      // Pure white (Tiles and cards)
+          orange: '#FF9F0A',     // Apple System Orange (Primary action, active move)
+          blue: '#0A84FF',       // Apple System Blue (Selection, secondary semantic)
+          yellow: '#FFD60A',     // Apple System Yellow (Warnings, achievements)
+          lime: '#30D158',       // Apple System Green (Success, streaks)
+          cream: '#F5F5F7',      // Apple Light Neutral
+          ink: '#1C1C1E',        // Apple Dark Elevated Surface / Ink
+          white: '#FFFFFF',      // Pure white
         },
         bg: {
-          deep: '#FFF6E6',       // Main background: Warm cream
-          base: '#FFF6E6',       // Tabletop base
-          raised: '#FFFFFF',     // Cards & panels: Pure white
-          overlay: '#F7EFE1',    // Subtle elevated beige
-          ink: '#24232B',        // Deep dark surfaces
-          'ink-raised': '#312F3A',
+          deep: '#000000',       // Pure Black
+          base: '#0A0A0A',       // Near-black base
+          raised: '#1C1C1E',     // Apple SystemGray6 dark
+          overlay: '#2C2C2E',    // Apple SystemGray5 dark
+          ink: '#1C1C1E',
+          'ink-raised': '#2C2C2E',
         },
         accent: {
-          primary: '#FF613D',    // Electric orange
-          'primary-hover': '#E8522E',
-          'primary-muted': 'rgba(255, 97, 61, 0.15)',
-          blue: '#405CFF',       // Electric blue
-          'blue-hover': '#324BD9',
-          yellow: '#FFD84D',     // Citrus yellow
-          lime: '#B8E66B',       // Fresh lime
-          secondary: '#405CFF',  // Secondary: Electric blue
+          primary: '#FF9F0A',    // Apple System Orange
+          'primary-hover': '#FFB340',
+          'primary-muted': 'rgba(255, 159, 10, 0.16)',
+          blue: '#0A84FF',       // Apple System Blue
+          'blue-hover': '#409CFF',
+          yellow: '#FFD60A',     // Apple System Yellow
+          lime: '#30D158',       // Apple System Green
+          secondary: '#0A84FF',
         },
         status: {
-          success: '#B8E66B',
-          'success-bg': 'rgba(184, 230, 107, 0.2)',
-          warning: '#FFD84D',
-          'warning-bg': 'rgba(255, 216, 77, 0.2)',
-          danger: '#FF613D',
-          'danger-bg': 'rgba(255, 97, 61, 0.15)',
-          info: '#405CFF',
+          success: '#30D158',
+          'success-bg': 'rgba(48, 209, 88, 0.16)',
+          warning: '#FFD60A',
+          'warning-bg': 'rgba(255, 214, 10, 0.16)',
+          danger: '#FF453A',
+          'danger-bg': 'rgba(255, 69, 58, 0.16)',
+          info: '#0A84FF',
         },
         text: {
-          primary: '#24232B',    // Deep ink on light bg
-          secondary: '#5A5766',  // Medium slate ink
-          tertiary: '#8E8A9C',   // Light muted ink
-          disabled: '#BDB9C7',
-          inverse: '#FFFFFF',    // White text on dark/orange surfaces
+          primary: '#1C1C1E',
+          secondary: '#636366',
+          tertiary: '#8E8E93',
+          disabled: '#AEAEB2',
+          inverse: '#FFFFFF',
           white: '#FFFFFF',
-          ink: '#24232B',
+          ink: '#1C1C1E',
         },
         border: {
-          default: '#EADDC9',    // Warm cream border
-          subtle: '#F2E8DA',
-          emphasis: '#24232B',   // Deep ink border
-          accent: 'rgba(255, 97, 61, 0.4)',
-          orange: '#FF613D',
-          blue: '#405CFF',
+          default: 'rgba(255, 255, 255, 0.12)',
+          subtle: 'rgba(255, 255, 255, 0.08)',
+          emphasis: '#FFFFFF',
+          accent: 'rgba(255, 159, 10, 0.45)',
+          orange: '#FF9F0A',
+          blue: '#0A84FF',
         },
       },
       fontFamily: {
@@ -69,12 +69,12 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       boxShadow: {
-        tile: '0 6px 0 #E5D5C0, 0 8px 16px rgba(36, 35, 43, 0.06)',
-        'tile-pressed': '0 1px 0 #E5D5C0',
-        'tile-changed': '0 6px 0 #BF3716, 0 10px 20px rgba(255, 97, 61, 0.3)',
-        card: '0 12px 32px rgba(36, 35, 43, 0.08), 0 2px 6px rgba(36, 35, 43, 0.04)',
-        'card-ink': '0 16px 40px rgba(36, 35, 43, 0.25)',
-        popup: '0 20px 48px rgba(36, 35, 43, 0.18)',
+        tile: '0 2px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6)',
+        'tile-pressed': '0 1px 2px rgba(0, 0, 0, 0.12)',
+        'tile-changed': '0 4px 14px rgba(255, 159, 10, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
+        card: '0 8px 24px rgba(0, 0, 0, 0.28)',
+        'card-ink': '0 12px 32px rgba(0, 0, 0, 0.45)',
+        popup: '0 16px 40px rgba(0, 0, 0, 0.5)',
       },
     },
   },
