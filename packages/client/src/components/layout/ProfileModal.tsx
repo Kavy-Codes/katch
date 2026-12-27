@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Trophy, Flame, Check, Sparkles } from 'lucide-react';
+import { X, Trophy, Flame, Check, User } from 'lucide-react';
 import { useProfileStore, DEFAULT_AVATARS } from '../../stores/profileStore.js';
 import { sounds } from '../../lib/sounds.js';
 
@@ -42,7 +42,7 @@ export const ProfileModal: React.FC = () => {
           <div className="flex items-center justify-between pb-3 border-b-2 border-border-default dark:border-white/10">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl bg-brand-blue/15 text-brand-blue flex items-center justify-center">
-                <Sparkles className="w-4 h-4" />
+                <User className="w-4 h-4" />
               </div>
               <h2 className="font-display font-extrabold text-xl tracking-tight">
                 Your profile

@@ -11,7 +11,8 @@ import {
   VolumeX,
   Eye,
   User,
-  Sparkles,
+  Layers,
+  Wind,
   Flame,
   Eraser,
   Zap,
@@ -109,11 +110,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
   const EFFECTS_LIST: { id: VFXStyleOption; label: string; icon: React.ReactNode; color: string }[] = [
     { id: 'rotate', label: 'Auto-Rotate', icon: <RotateCw className="w-3.5 h-3.5" />, color: '#FC4C02' },
-    { id: 'pop', label: 'Pop & Reform', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FC4C02' },
+    { id: 'pop', label: 'Pop & Reform', icon: <Layers className="w-3.5 h-3.5" />, color: '#FC4C02' },
     { id: 'eraser', label: 'Real Eraser', icon: <Eraser className="w-3.5 h-3.5" />, color: '#38BDF8' },
     { id: 'electric', label: 'Electric Arc', icon: <Zap className="w-3.5 h-3.5" />, color: '#38BDF8' },
     { id: 'burn', label: 'Letter Burn', icon: <Flame className="w-3.5 h-3.5" />, color: '#FC4C02' },
-    { id: 'snap', label: 'Thanos Snap', icon: <Sparkles className="w-3.5 h-3.5" />, color: '#FACC15' },
+    { id: 'snap', label: 'Thanos Snap', icon: <Wind className="w-3.5 h-3.5" />, color: '#FACC15' },
     { id: 'ink', label: 'Ink Splash', icon: <Droplet className="w-3.5 h-3.5" />, color: '#22C55E' },
     { id: 'glitch', label: 'Pixel Glitch', icon: <Cpu className="w-3.5 h-3.5" />, color: '#38BDF8' },
     { id: 'portal', label: 'Portal Swap', icon: <Compass className="w-3.5 h-3.5" />, color: '#FACC15' },
@@ -207,7 +208,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-sm font-bold text-brand-ink dark:text-brand-cream">
-                  <Sparkles className="w-4 h-4 text-brand-orange" />
+                  <Layers className="w-4 h-4 text-brand-orange" />
                   <span>Word Transformation Library</span>
                 </div>
                 <span className="text-[11px] text-text-secondary dark:text-brand-cream/60">Click to preview</span>

@@ -12,7 +12,7 @@ import {
   Trophy,
   Keyboard,
   Volume2,
-  Sparkles,
+  Activity,
   Command,
   Zap,
   BookOpen,
@@ -435,7 +435,7 @@ export const PracticeScreen: React.FC = () => {
           <div className="bg-brand-white dark:bg-[#111113] border border-black/10 dark:border-white/10 rounded-3xl p-5 flex flex-col gap-3">
             <div className="flex items-center justify-between border-b-2 border-brand-ink/5 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-brand-orange" />
+                <Activity className="w-4 h-4 text-brand-orange" />
                 <span className="font-display font-extrabold text-xs uppercase tracking-wider text-brand-ink/80 dark:text-brand-cream/80">
                   Chain Status
                 </span>

@@ -7,7 +7,7 @@
 import React, { useRef, useEffect } from 'react';
 import type { WordEntry } from '@katch/engine';
 import { LetterTile } from './LetterTile.js';
-import { GitCommit, Sparkles } from 'lucide-react';
+import { GitCommit, Zap } from 'lucide-react';
 
 export interface WordHistoryProps {
   history: WordEntry[];
@@ -164,7 +164,7 @@ export const WordHistory: React.FC<WordHistoryProps> = ({
                     <div className="flex items-center gap-1.5 shrink-0 pl-2">
                       {isLatest && (
                         <span className="flex items-center gap-1 text-[10px] font-extrabold text-brand-orange uppercase whitespace-nowrap px-1.5 py-0.5 rounded bg-brand-orange/10">
-                          <Sparkles className="w-3 h-3" />
+                          <Zap className="w-3 h-3" />
                           Now
                         </span>
                       )}
