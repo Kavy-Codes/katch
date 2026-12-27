@@ -292,7 +292,7 @@ export const PracticeScreen: React.FC = () => {
         {/* Center Stage: The Main Arena — Aligned dead-center below KATCH */}
         <div className="w-full max-w-2xl mx-auto flex-1 flex flex-col items-center justify-between sm:justify-start min-h-0">
           {!isGameOver ? (
-            <div className="w-full flex-1 flex flex-col items-center justify-between sm:justify-start sm:game-surface sm:p-7 sm:shadow-card sm:rounded-3xl sm:gap-4 min-h-0">
+            <div className="w-full flex-1 flex flex-col items-center justify-between sm:justify-start sm:game-surface sm:p-7 sm:rounded-3xl sm:gap-4 min-h-0">
               <div className="text-center hidden sm:block">
                 <span className="text-[11px] uppercase font-bold tracking-widest text-brand-orange">
                   Solo Practice Arena

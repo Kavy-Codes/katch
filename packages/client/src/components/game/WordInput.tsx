@@ -134,12 +134,12 @@ export const WordInput: React.FC<WordInputProps> = ({
       {/* Visual Interactive Letter Slots */}
       <div
         onClick={handleSlotClick}
-        className={`w-full flex items-center justify-center gap-1.5 sm:gap-3 p-2 sm:p-3 rounded-2xl bg-white/90 dark:bg-[#1E1D26]/90 border-2 transition-all cursor-text select-none shadow-sm ${
+        className={`w-full flex items-center justify-center gap-1.5 sm:gap-3 p-2 sm:p-2.5 rounded-2xl bg-[#F4F4F5] dark:bg-[#0A0A0B] border transition-colors cursor-text select-none ${
           disabled
-            ? 'border-border-default dark:border-white/10 opacity-50 cursor-not-allowed'
+            ? 'border-black/[0.06] dark:border-white/[0.08] opacity-50 cursor-not-allowed'
             : hasError
-            ? 'border-brand-orange ring-2 ring-brand-orange/30'
-            : 'border-border-default dark:border-white/10 hover:border-brand-ink/40 dark:hover:border-white/30 focus-within:border-brand-orange focus-within:ring-2 focus-within:ring-brand-orange/20'
+            ? 'border-brand-orange ring-2 ring-brand-orange/25'
+            : 'border-black/[0.08] dark:border-white/[0.09] hover:border-black/20 dark:hover:border-white/20 focus-within:border-brand-orange focus-within:ring-2 focus-within:ring-brand-orange/15'
         }`}
       >
         {Array.from({ length: wordLength }).map((_, i) => {

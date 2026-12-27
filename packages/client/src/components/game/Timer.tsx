@@ -87,18 +87,18 @@ export const Timer: React.FC<TimerProps> = ({
             </filter>
           </defs>
 
-          {/* Background track (Warm Cream border) */}
+          {/* Background track */}
           <circle
             cx={size / 2}
             cy={size / 2}
             r={radius}
             stroke="currentColor"
-            className="text-[#EADDC9] dark:text-white/10"
+            className="text-black/[0.08] dark:text-white/10"
             strokeWidth={strokeWidth}
             fill="transparent"
           />
 
-          {/* Glowing progress arc */}
+          {/* Progress arc */}
           <circle
             cx={size / 2}
             cy={size / 2}
@@ -108,7 +108,6 @@ export const Timer: React.FC<TimerProps> = ({
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
             strokeLinecap="round"
-            filter="url(#timer-glow)"
             fill="transparent"
             style={{ transition: 'stroke-dashoffset 0.25s linear, stroke 0.3s ease' }}
           />

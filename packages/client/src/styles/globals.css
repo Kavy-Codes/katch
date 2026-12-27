@@ -31,9 +31,9 @@
   --border-emphasis: #111113;
 
   --tile-bg: #FFFFFF;
-  --tile-border: rgba(0, 0, 0, 0.12);
-  --tile-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --surface-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --tile-border: rgba(0, 0, 0, 0.1);
+  --tile-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
 /* No sideways scroll on phones — the arena is a fixed-width stage. */

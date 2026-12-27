@@ -92,7 +92,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
 
   return (
     <div 
-      className="w-full max-w-xl mx-auto flex flex-col gap-2 sm:gap-2.5 p-3.5 sm:p-4 bg-white/95 dark:bg-[#1E1D26]/95 border-2 border-border-default dark:border-white/10 rounded-3xl shadow-card backdrop-blur-sm select-none"
+      className="w-full max-w-xl mx-auto flex flex-col gap-2 sm:gap-2.5 p-3 sm:p-3.5 bg-[#F4F4F5] dark:bg-[#0A0A0B] border border-black/[0.06] dark:border-white/[0.08] rounded-3xl select-none"
       style={{ touchAction: 'manipulation' }}
     >
       {/* Row 1 */}
