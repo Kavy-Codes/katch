@@ -206,7 +206,7 @@ export const App: React.FC = () => {
   return (
     <LayoutGroup id="katch-shell">
       <AnimatePresence>{isLoading && <LoadingScreen />}</AnimatePresence>
-      <div className="h-[100dvh] max-h-[100dvh] overflow-hidden sm:h-auto sm:max-h-none sm:min-h-screen sm:overflow-visible bg-transparent text-text-primary dark:text-brand-cream flex flex-col font-sans selection:bg-brand-orange selection:text-white">
+      <div className="h-[100dvh] max-h-[100dvh] overflow-hidden sm:h-auto sm:max-h-none sm:min-h-screen sm:overflow-visible bg-[#F5F5F7] dark:bg-black text-[#111113] dark:text-[#F5F5F7] flex flex-col font-sans selection:bg-brand-orange selection:text-white transition-colors duration-150">
         {/* Master Top Navigation — Animates smoothly between screens */}
         <Header
           onOpenSettings={() => setIsSettingsOpen(true)}
