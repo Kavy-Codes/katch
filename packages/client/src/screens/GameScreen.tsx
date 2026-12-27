@@ -117,7 +117,7 @@ export const GameScreen: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-[1560px] mx-auto flex flex-col justify-between h-full p-2 sm:p-4 sm:h-auto sm:min-h-[calc(100vh-80px)] sm:gap-6 sm:py-4 sm:px-8 xl:px-12 select-none overflow-hidden sm:overflow-visible">
+    <div className="w-full max-w-[1560px] mx-auto flex flex-col justify-between h-full px-2 pt-2 pb-0 sm:p-4 sm:h-auto sm:min-h-[calc(100vh-80px)] sm:gap-6 sm:py-4 sm:px-8 xl:px-12 select-none overflow-hidden sm:overflow-visible">
       {/* Top: Players Duel Strip */}
       <div className="w-full grid grid-cols-2 gap-2 sm:gap-3 max-w-4xl mx-auto shrink-0 mb-1 sm:mb-0">
         {selfPlayer && (
@@ -265,7 +265,7 @@ export const GameScreen: React.FC = () => {
 
             {/* On-Screen Virtual Keyboard Docked Flush at Bottom */}
             {showKeyboard && isYourTurn && (
-              <div className="w-full shrink-0 pt-1 pb-1 sm:pb-0">
+              <div className="w-full shrink-0 pt-1 pb-0">
                 <VirtualKeyboard
                   disabled={!isYourTurn}
                   onKeyPress={(char) => {

@@ -92,11 +92,11 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
 
   return (
     <div 
-      className="w-full max-w-xl mx-auto flex flex-col gap-2 sm:gap-2.5 p-3 sm:p-3.5 bg-[#F4F4F5] dark:bg-[#0A0A0B] border border-black/[0.06] dark:border-white/[0.08] rounded-3xl select-none"
+      className="-mx-2 w-[calc(100%+1rem)] sm:mx-auto sm:w-full sm:max-w-xl flex flex-col gap-2 sm:gap-2.5 px-1.5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:p-3.5 bg-[#E5E5EA]/90 dark:bg-[#0D0D0F] sm:bg-[#F4F4F5] sm:dark:bg-[#0A0A0B] border-t border-black/[0.08] dark:border-white/[0.08] sm:border rounded-none sm:rounded-3xl select-none"
       style={{ touchAction: 'manipulation' }}
     >
       {/* Row 1 */}
-      <div className="flex justify-center gap-1.5 sm:gap-2 w-full">
+      <div className="flex justify-center gap-[5px] sm:gap-2 w-full">
         {ROWS[0].map((k) => {
           const pressed = isKeyPressed(k);
           return (
@@ -106,10 +106,10 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               disabled={disabled}
               onClick={() => handleKeyClick(k)}
               style={{ touchAction: 'manipulation' }}
-              className={`flex-1 min-w-0 h-[56px] sm:h-16 rounded-lg sm:rounded-xl font-display font-bold text-2xl sm:text-3xl transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
+              className={`flex-1 min-w-0 h-[54px] sm:h-16 rounded-[7px] sm:rounded-xl font-display font-semibold sm:font-bold text-[22px] sm:text-3xl transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 pressed
                   ? 'scale-95 bg-brand-orange text-white border-white/20'
-                  : 'bg-white dark:bg-[#18181B] hover:bg-black/5 dark:hover:bg-[#27272A] active:scale-95 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#F5F5F7]'
+                  : 'bg-white dark:bg-[#1C1C1F] hover:bg-black/5 dark:hover:bg-[#27272A] active:scale-95 border-transparent sm:border-black/10 dark:border-white/10 shadow-[0_1px_0_rgba(0,0,0,0.22)] dark:shadow-[0_1px_0_rgba(0,0,0,0.6)] sm:shadow-none text-[#111113] dark:text-[#F5F5F7]'
               }`}
             >
               {k}
@@ -119,7 +119,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
       </div>
 
       {/* Row 2 */}
-      <div className="flex justify-center gap-1.5 sm:gap-2 w-full px-1 sm:px-2">
+      <div className="flex justify-center gap-[5px] sm:gap-2 w-full px-[5%] sm:px-2">
         {ROWS[1].map((k) => {
           const pressed = isKeyPressed(k);
           return (
@@ -129,10 +129,10 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               disabled={disabled}
               onClick={() => handleKeyClick(k)}
               style={{ touchAction: 'manipulation' }}
-              className={`flex-1 min-w-0 h-[56px] sm:h-16 rounded-lg sm:rounded-xl font-display font-bold text-2xl sm:text-3xl transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
+              className={`flex-1 min-w-0 h-[54px] sm:h-16 rounded-[7px] sm:rounded-xl font-display font-semibold sm:font-bold text-[22px] sm:text-3xl transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 pressed
                   ? 'scale-95 bg-brand-orange text-white border-white/20'
-                  : 'bg-white dark:bg-[#18181B] hover:bg-black/5 dark:hover:bg-[#27272A] active:scale-95 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#F5F5F7]'
+                  : 'bg-white dark:bg-[#1C1C1F] hover:bg-black/5 dark:hover:bg-[#27272A] active:scale-95 border-transparent sm:border-black/10 dark:border-white/10 shadow-[0_1px_0_rgba(0,0,0,0.22)] dark:shadow-[0_1px_0_rgba(0,0,0,0.6)] sm:shadow-none text-[#111113] dark:text-[#F5F5F7]'
               }`}
             >
               {k}
@@ -142,7 +142,7 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
       </div>
 
       {/* Row 3 with BACKSPACE on Left and ENTER on Right (physical-dock standard) */}
-      <div className="flex justify-center gap-1.5 sm:gap-2 w-full">
+      <div className="flex justify-center gap-[5px] sm:gap-2 w-full">
         {/* Backspace */}
         {(() => {
           const backPressed = isKeyPressed('BACKSPACE');
@@ -153,14 +153,14 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               onClick={handleBackClick}
               style={{ touchAction: 'manipulation' }}
               aria-label="Backspace"
-              className={`flex-[1.5] min-w-0 h-[56px] sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
+              className={`flex-[1.45] min-w-0 h-[54px] sm:h-16 rounded-[7px] sm:rounded-2xl flex items-center justify-center transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 backPressed
                   ? 'scale-95 bg-brand-orange text-white border-white/20'
-                  : 'bg-black/5 dark:bg-[#111113] hover:bg-black/10 dark:hover:bg-[#18181B] active:scale-95 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#F5F5F7]'
+                  : 'bg-[#D1D1D6] dark:bg-[#141416] hover:bg-black/10 dark:hover:bg-[#18181B] active:scale-95 border-transparent sm:border-black/10 dark:border-white/10 shadow-[0_1px_0_rgba(0,0,0,0.22)] dark:shadow-[0_1px_0_rgba(0,0,0,0.6)] sm:shadow-none text-[#111113] dark:text-[#F5F5F7]'
               }`}
               title="Backspace"
             >
-              <Delete className="w-7 h-7" />
+              <Delete className="w-6 h-6 sm:w-7 sm:h-7" />
             </button>
           );
         })()}
@@ -174,10 +174,10 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               disabled={disabled}
               onClick={() => handleKeyClick(k)}
               style={{ touchAction: 'manipulation' }}
-              className={`flex-1 min-w-0 h-[56px] sm:h-16 rounded-lg sm:rounded-xl font-display font-bold text-2xl sm:text-3xl transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
+              className={`flex-1 min-w-0 h-[54px] sm:h-16 rounded-[7px] sm:rounded-xl font-display font-semibold sm:font-bold text-[22px] sm:text-3xl transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 pressed
                   ? 'scale-95 bg-brand-orange text-white border-white/20'
-                  : 'bg-white dark:bg-[#18181B] hover:bg-black/5 dark:hover:bg-[#27272A] active:scale-95 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#F5F5F7]'
+                  : 'bg-white dark:bg-[#1C1C1F] hover:bg-black/5 dark:hover:bg-[#27272A] active:scale-95 border-transparent sm:border-black/10 dark:border-white/10 shadow-[0_1px_0_rgba(0,0,0,0.22)] dark:shadow-[0_1px_0_rgba(0,0,0,0.6)] sm:shadow-none text-[#111113] dark:text-[#F5F5F7]'
               }`}
             >
               {k}
@@ -195,10 +195,10 @@ export const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
               onClick={handleTriggerSubmit}
               style={{ touchAction: 'manipulation' }}
               aria-label="Submit word"
-              className={`flex-[1.5] min-w-0 h-[56px] sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center font-display font-bold text-[11px] sm:text-sm tracking-wider uppercase transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
+              className={`flex-[1.45] min-w-0 h-[54px] sm:h-16 rounded-[7px] sm:rounded-2xl flex items-center justify-center font-display font-bold text-[11px] sm:text-sm tracking-wider uppercase transition-all duration-75 disabled:opacity-40 border select-none touch-manipulation ${
                 enterPressed
-                  ? 'scale-95 bg-[#60A5FA] border-white/20 text-white'
-                  : 'bg-brand-orange hover:bg-accent-primary-hover active:scale-95 border-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
+                  ? 'scale-95 bg-[#FF6320] border-white/20 text-white'
+                  : 'bg-brand-orange hover:bg-accent-primary-hover active:scale-95 border-white/15 text-white shadow-[0_1px_0_rgba(0,0,0,0.22)] sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
               }`}
               title="Submit Word"
             >

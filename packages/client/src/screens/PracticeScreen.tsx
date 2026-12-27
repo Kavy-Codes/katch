@@ -281,7 +281,7 @@ export const PracticeScreen: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-[1560px] mx-auto flex flex-col justify-between h-full p-2 sm:p-4 sm:h-auto sm:min-h-[calc(100vh-80px)] sm:gap-6 sm:py-4 sm:px-8 xl:px-12 select-none overflow-hidden sm:overflow-visible">
+    <div className="w-full max-w-[1560px] mx-auto flex flex-col justify-between h-full px-2 pt-2 pb-0 sm:p-4 sm:h-auto sm:min-h-[calc(100vh-80px)] sm:gap-6 sm:py-4 sm:px-8 xl:px-12 select-none overflow-hidden sm:overflow-visible">
       {/* Main 3-Column Desktop Layout (Symmetric Left + Center + Right so Arena aligns under KATCH logo) */}
       <div className="w-full flex-1 flex flex-col lg:grid lg:grid-cols-[290px_minmax(0,1fr)_290px] xl:grid-cols-[330px_minmax(0,1fr)_330px] gap-4 lg:gap-6 xl:gap-8 items-center lg:items-start min-h-0">
         {/* Left Wing: Word Chain History Rail */}
@@ -363,7 +363,7 @@ export const PracticeScreen: React.FC = () => {
 
               {/* On-Screen Keyboard — Docked Flush at Bottom */}
               {showKeyboard && (
-                <div className="w-full shrink-0 pt-1 pb-1 sm:pb-0">
+                <div className="w-full shrink-0 pt-1 pb-0">
                   <VirtualKeyboard
                     disabled={isGameOver || !isPracticeStarted}
                     onKeyPress={(char) => {
