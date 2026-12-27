@@ -25,8 +25,10 @@ jobs:
 
       - run: npm ci
 
-      # Generates src/generated/dictionary.ts from the ENABLE lexicon.
-      - run: npm run build --workspace=packages/edge
+      # Build shared engine types first, then generate dictionary.ts and typecheck edge.
+      - run: |
+          npm run build --workspace=packages/engine
+          npm run build --workspace=packages/edge
 
       - name: Deploy Worker + Durable Object (routes on katch.puto.me)
         uses: cloudflare/wrangler-action@v3
@@ -48,8 +50,10 @@ jobs:
 
       - run: npm ci
 
-      - name: Build client against the Worker transport
-        run: npm run build --workspace=packages/client
+      - name: Build engine and client against the Worker transport
+        run: |
+          npm run build --workspace=packages/engine
+          npm run build --workspace=packages/client
         env:
           VITE_TRANSPORT: worker
           VITE_WORKER_URL: https://katch-edge.kavyatiwari-me.workers.dev
