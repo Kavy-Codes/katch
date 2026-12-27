@@ -55,9 +55,9 @@ export default {
           ink: '#111113',
         },
         border: {
-          default: 'rgba(255, 255, 255, 0.12)',
-          subtle: 'rgba(255, 255, 255, 0.08)',
-          emphasis: '#FFFFFF',
+          default: 'rgba(0, 0, 0, 0.1)',
+          subtle: 'rgba(0, 0, 0, 0.06)',
+          emphasis: '#111113',
           accent: 'rgba(252, 76, 2, 0.45)',
           orange: '#FC4C02',
           blue: '#38BDF8',

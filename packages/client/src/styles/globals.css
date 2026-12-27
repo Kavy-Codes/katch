@@ -42,8 +42,8 @@
 }
 
 body {
-  background-color: #FFF6E6;
-  background-image: radial-gradient(circle at 50% 20%, #FFFBF5 0%, #FFF6E6 85%);
+  background-color: #F5F5F7;
+  background-image: none;
   background-attachment: fixed;
   color: #111113;
   min-height: 100vh;
@@ -231,7 +231,7 @@ html.dark ::-webkit-scrollbar-thumb:hover {
    OLED Black Mode (#000000 True Pitch Black)
    ============================================================================ */
 html.oled body {
-  background-color: #FFFFFF !important;
+  background-color: #000000 !important;
   background-image: none !important;
   color: #F5F5F7 !important;
 }
