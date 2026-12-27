@@ -36,8 +36,8 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary: 'bg-brand-orange text-white border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-accent-primary-hover',
-    secondary: 'bg-black/5 dark:bg-[#111113] text-brand-ink dark:text-[#F5F5F7] border border-black/10 dark:border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:bg-black/10 dark:hover:bg-[#27272A]',
-    ghost: 'bg-transparent text-brand-ink dark:text-[#F5F5F7] border border-black/10 dark:border-white/12 hover:bg-black/5 dark:hover:bg-white/[0.06]',
+    secondary: 'bg-white dark:bg-[#111113] text-[#111113] dark:text-[#F5F5F7] border border-black/12 dark:border-white/15 shadow-sm dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:bg-black/5 dark:hover:bg-[#27272A]',
+    ghost: 'bg-transparent text-[#111113] dark:text-[#F5F5F7] border border-black/12 dark:border-white/12 hover:bg-black/5 dark:hover:bg-white/[0.06]',
     danger: 'bg-[#EF4444] text-white border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:brightness-110',
   }[variant];
 

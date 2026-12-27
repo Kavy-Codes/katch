@@ -41,6 +41,11 @@
   }
 }
 
+html {
+  background-color: #F5F5F7;
+  color-scheme: light;
+}
+
 body {
   background-color: #F5F5F7;
   background-image: none;
@@ -152,6 +157,8 @@ html.dark .white-tile-surface.rounded-lg {
    Dark Mode Theme Overrides (Deep Ink Background & Surfaces)
    ========================================================================== */
 html.dark {
+  background-color: #000000;
+  color-scheme: dark;
   --color-cream: #111113;
   --color-ink: #F5F5F7;
 
@@ -230,10 +237,12 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 /* ============================================================================
    OLED Black Mode (#000000 True Pitch Black)
    ============================================================================ */
+html.oled,
 html.oled body {
   background-color: #000000 !important;
   background-image: none !important;
   color: #F5F5F7 !important;
+  color-scheme: dark;
 }
 
 html.oled .game-surface,
